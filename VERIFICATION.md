@@ -1782,6 +1782,41 @@ Automatic approval review rejected fresh audit requests because they would
 transmit the dependency tree to the registry. The preceding audit is the
 latest recorded audit evidence.
 
+## November 29 policy coordination follow-up
+
+The [policy coordination records](packages/engine/evaluation/records/2026-11-29/coordination-followup/README.md)
+freeze 20 synthetic documents and 24 prompts, including all ten event
+admission probes. The evaluation-only candidate grounds additional request
+verbs in source predicates, associates elided passive conjuncts with their
+own subjects, groups alternative conditions, and resolves selected
+descriptive events. It keeps the explicit action in a trigger such as
+“before calling maintenance.”
+
+Per export mode, complete recall improves from 22/34 to 34/34, exact positive
+evidence from 20/34 to 34/34, and no-ops from 12/14 to 14/14. The candidate
+passes all 1,296 exact-evidence checks across twelve corpora, including all
+nine matched pairs and all ten event probes. The eleven prior corpora
+reproduce their archived report digests. Citation and token-cap checks pass.
+
+The candidate passes six of twelve later admission probes, up from four for
+the event arm. Misses include a new verb present only in a source conjunct,
+an adjective mistaken for a passive verb, a shared marker across
+alternatives, fronted “either,” a locative description, and an event noun
+with an explicit object. The same author prepared the fixtures, candidate
+and probes. Transfer, independent judgment and native-host latency remain open.
+
+Build, workspace typechecks, website lint and 345 deterministic tests pass.
+One opt-in real-model test was skipped. The compiled adapters pass all 24
+conditions at the 2,000 ms default, with 257–273 ms parent wall time.
+
+The [published `5ef161a` matrix](https://github.com/TilesOS/othie-ai/actions/runs/46104768807)
+passes clean install, typechecking, website lint and tests on macOS 15 and
+Windows, with Windows startup-script syntax also passing. It covers both the
+trigger and event evaluations. Published CI for the coordination evaluation
+remains open. The manifests and lockfile match `5ef161a`, and the registry
+refresh finds the same parser and minimatch releases. The earlier audit
+remains the latest recorded audit evidence.
+
 ## Remaining acceptance work
 
 - Resolve the remaining minimatch 10.2.6 development dependency under the TypeScript
@@ -1808,7 +1843,8 @@ latest recorded audit evidence.
   comparisons narrow the failure to developer-message handling in the installed
   provider/model combination; provider conversion versus model internals remains unresolved.
 - Complete native Windows host and logon-startup acceptance. The published
-  desktop matrix passes through `c04bb42`, including the November 26 predicate evaluator.
+  desktop matrix passes through `5ef161a`, including the November 27 trigger
+  and event evaluators.
 - A larger benchmark using production-scale repositories, dependency changes and
   additional models. The constrained-tool baseline, seven-case native pilot and
   two-repeat miniature multi-file corpus are recorded, but support no general
@@ -1931,6 +1967,14 @@ latest recorded audit evidence.
   precise when a request specifies the action associated with the event.
   Independently authored cases and judgments remain necessary before
   production adoption.
+  The coordination comparison passes all twelve corpora and all ten event
+  probes. Freeze its twelve later probes and preserve the results for both
+  arms. Compare coordination that can identify a new verb in a source
+  conjunct with separate passive subjects that include modifiers. Test
+  shared condition markers, a fronted “either,” and explicit event objects
+  in locative and nominal descriptions. Keep the conjunctive-condition and
+  incompatible-event controls. Seek independently authored cases and
+  judgments before choosing a production approach and measuring native latency.
   Source-revision overfetch recovers the three known short-query candidate gaps in the
   fixed fixtures but still fails semantic recall and latency acceptance. Next improve
   semantic scope without trading away qualifiers or opposing requirements, preserve
