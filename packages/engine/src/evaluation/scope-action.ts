@@ -1,5 +1,5 @@
 import { meaningfulTerms } from "../retrieval/terms.js";
-import { eventLead, eventNoun, eventParticiple, eventPredicates, eventTriggers, eventTriggerStatus, eventVerb } from "./scope-event.js";
+import { eventLead, eventNoun, eventParticiple, eventPredicates, eventTriggerGroups, eventTriggers, eventTriggerStatus, eventVerb } from "./scope-event.js";
 import { positionRequest, positionSentence } from "./scope-position.js";
 import { maskQuotedRequestText } from "./scope-request.js";
 
@@ -7,6 +7,7 @@ const actionCue = /\b(?:obligations?|requirements?|permissions?)\s+(to|for)\s+|\
 const subjectCue = /^(?:explain|apply|enforce|implement)\s+/iu;
 const ruleVerb = /\b(must\s+not|shall\s+not|may\s+not|must|shall|may|requires?|prohibits?|forbids?|bans?|permits?|allows?)\s+/iu;
 const objectEnd = /\s+(?:before|after|if|unless|during|when|at|with|by|using|according\s+to)\s+|[,;.!?]/iu;
+const coordinatedObjectEnd = /\s+(?:(?:either\s+)?(?:only\s+after|provided\s+that|before|after|if|unless|during|when)|at|with|by|using|according\s+to)\s+|[,;.!?]/iu;
 const gerund = /ing$/u;
 const conditionMarker = /\b(only\s+after|provided\s+that|before|after|if|unless|during|when)\s+/giu;
 const leadingTrigger = new RegExp("^" + conditionMarker.source + "[^,]+,\\s*", "iu");
@@ -22,7 +23,7 @@ const introducedVerb = /^(?:then|to)\s+/iu;
 type Action = { verb: string; object: string[] };
 type Sentence = { source: string; text: string; index: number };
 type Trigger = { marker: string; terms: string[] };
-export type ActionScope = "action" | "predicate" | "trigger" | "event";
+export type ActionScope = "action" | "predicate" | "trigger" | "event" | "coordination";
 
 function objectWords(text: string) {
   return meaningfulTerms(text).map((word) => word.replace(/ies$/u, "y").replace(/(ss|ch|sh|x|ns)es$/u, "$1").replace(/(?<![su])s$/u, ""));
@@ -40,23 +41,24 @@ function actionParts(text: string) {
   return { verb: parts?.[1] ?? "", object: objectWords(parts?.[2] ?? "") };
 }
 
-function activeConjunct(phrase: string, expectedVerbs: readonly string[] = []) {
-  const predicate = phrase.replace(introducedVerb, "").split(objectEnd, 1)[0]!.trim();
+function activeConjunct(phrase: string, expectedVerbs: () => readonly string[] = () => [], end = objectEnd) {
+  const predicate = phrase.replace(introducedVerb, "").split(end, 1)[0]!.trim();
   const { verb, object } = actionParts(predicate);
   if (!verb || explicitObject.test(predicate)) return false;
   const forms = actionForms(verb);
   return introducedVerb.test(phrase) || explicitObject.test(predicate.slice(verb.length).trimStart())
-    || forms.some((form) => coordinationVerbs.has(form) || (object.length > 0 && expectedVerbs.includes(form)));
+    || forms.some((form) => coordinationVerbs.has(form)) || (object.length > 0 && forms.some((form) => expectedVerbs().includes(form)));
 }
 
-function requestedActions(text: string, scoped?: ReturnType<typeof eventLead>) {
+function requestedActions(text: string, scoped?: ReturnType<typeof eventLead>, supportedVerbs?: () => readonly string[]) {
   if (scoped) {
     const cue = [...scoped.body.matchAll(actionCue)].at(-1);
     if (cue) {
       const connector = (cue[1] ?? cue[2])?.toLowerCase();
       const body = scoped.body.slice(cue.index + cue[0].length);
-      const parts = eventPredicates(body, scoped.fronted, activeConjunct);
-      const actions = parts.map(({ phrase, triggers }) => ({ ...actionParts(phrase.split(objectEnd, 1)[0]!.trim()), triggers }));
+      const end = supportedVerbs ? coordinatedObjectEnd : objectEnd;
+      const parts = eventPredicates(body, scoped.fronted, (phrase) => activeConjunct(phrase, supportedVerbs, end), Boolean(supportedVerbs));
+      const actions = parts.map(({ phrase, triggers }) => ({ ...actionParts(phrase.split(end, 1)[0]!.trim()), triggers }));
       const shared = actions.at(-1)!.object;
       const requests = actions.map((action) => ({ ...action, object: action.object.length ? action.object : shared }));
       if (requests.every(({ verb, object }) => object.length && (connector === "to" || gerund.test(verb)))) {
@@ -155,16 +157,27 @@ function triggerStatus(requested: readonly Trigger[], asserted: readonly Trigger
   return contradicted ? "contradicted" : "unconfirmed";
 }
 
+function separatePassiveSubject(phrase: string) {
+  const words = (" " + phrase).split(coordinatedObjectEnd, 1)[0]!.trim().toLowerCase().split(/\s+/u);
+  // Require a nominal subject before the elided passive. A participle at
+  // the head of a conjunct continues to use the previous subject.
+  if (eventParticiple(words[0]!)) return undefined;
+  const index = words.findIndex((word, offset) => offset > 0 && eventParticiple(word));
+  if (index > 0) return { subject: words.slice(0, index).join(" "), verb: words[index]! };
+}
+
 function assertedAction({ text, source, index }: Sentence, scope: ActionScope, expectedVerbs: readonly string[] = []) {
   const predicates = scope !== "action";
-  const scoped = scope === "event" ? eventLead(text) : undefined;
+  const coordination = scope === "coordination";
+  const scoped = scope === "event" || coordination ? eventLead(text, coordination) : undefined;
+  const end = coordination ? coordinatedObjectEnd : objectEnd;
   const assertion = positionSentence(scoped?.body ?? (predicates ? text.replace(leadingTrigger, "") : text));
   const main = scoped?.body ?? assertion.main;
   const marker = ruleVerb.exec(main);
   const { position, standards } = assertion;
   if (!marker || !position) return [];
   const tail = main.slice(marker.index + marker[0].length);
-  const predicate = tail.split(objectEnd, 1)[0]!.trim();
+  const predicate = tail.split(end, 1)[0]!.trim();
   const nominalVerb = /^(?:requires?|prohibits?|forbids?|bans?|permits?|allows?)\s/iu.test(marker[0]);
   const complement = nominalVerb ? /^.+?\s+to\s+(.+)$/iu.exec(predicate)?.[1] : undefined;
   const passive = /^be\s+(\p{L}+)(?:\s|$)/iu.exec(predicate);
@@ -175,11 +188,15 @@ function assertedAction({ text, source, index }: Sentence, scope: ActionScope, e
       : complement ? tail.slice(predicate.length - complement.length) : tail;
     const parts = eventPredicates(body, scoped.fronted, passive
       ? (phrase) => eventParticiple(/^\p{L}+/u.exec(phrase.replace(/^be\s+/iu, "").toLowerCase())?.[0] ?? "")
-      : (phrase) => activeConjunct(phrase, expectedVerbs));
+        || (coordination && Boolean(separatePassiveSubject(phrase)))
+      : (phrase) => activeConjunct(phrase, () => expectedVerbs, end), coordination);
+    let subject = argument;
     const actions = parts.map(({ phrase, triggers }) => {
-      const parsed = actionParts(phrase.split(objectEnd, 1)[0]!.trim());
-      const action = passive ? { verb: eventVerb(parsed.verb), object: objectWords(argument) } : parsed;
-      return { ...action, ...ruleContext, triggers, definite: explicitObject.test(passive ? argument : phrase.slice(parsed.verb.length).trimStart()),
+      const parsed = actionParts(phrase.split(end, 1)[0]!.trim());
+      const distinct = passive && coordination ? separatePassiveSubject(phrase) : undefined;
+      if (distinct) subject = distinct.subject;
+      const action = passive ? { verb: eventVerb(distinct?.verb ?? parsed.verb), object: objectWords(subject) } : parsed;
+      return { ...action, ...ruleContext, triggers, definite: explicitObject.test(passive ? subject : phrase.slice(parsed.verb.length).trimStart()),
         nominalObject: nominalVerb && !complement && !gerund.test(action.verb) ? objectWords(predicate) : [] };
     });
     const shared = actions.at(-1)!.object;
@@ -204,14 +221,17 @@ function includesPhrase(words: readonly string[], phrase: readonly string[]) {
 export function actionAdmission(text: string, sentences: readonly Sentence[], scope: ActionScope,
   documents: readonly { name: string; text: string }[]) {
   const predicates = scope !== "action";
+  const coordination = scope === "coordination";
   const request = positionRequest(text);
   const unquoted = maskQuotedRequestText(text);
-  const scoped = scope === "event" ? eventLead(unquoted) : undefined;
+  const scoped = scope === "event" || coordination ? eventLead(unquoted, coordination) : undefined;
   const main = positionSentence(scoped?.body ?? (predicates ? unquoted.replace(leadingTrigger, "") : unquoted)).main;
-  const parsed = requestedActions(main, scoped);
+  let supportedVerbs: string[] | undefined;
+  const parsed = requestedActions(main, scoped, coordination ? () => supportedVerbs ??= sentences.flatMap((sentence) =>
+    assertedAction(sentence, scope).flatMap(({ verb }) => actionForms(verb))) : undefined);
   if (!parsed) return undefined;
 
-  const requestedTriggers = scoped ? eventTriggers(unquoted) : predicates ? triggers(unquoted) : [];
+  const requestedTriggers = scoped ? eventTriggers(unquoted, coordination) : predicates ? triggers(unquoted) : [];
   const expectedVerbs = scoped ? parsed.requests.flatMap(({ verb }) => actionForms(verb)) : [];
   const assertions = sentences.flatMap((sentence) => assertedAction(sentence, scope, expectedVerbs));
   const eligible = assertions.filter(({ position, standards }) =>
@@ -243,11 +263,14 @@ export function actionAdmission(text: string, sentences: readonly Sentence[], sc
     if (scoped) {
       const requested = ownTriggers ?? requestedTriggers;
       const candidates = bound.map((assertion) => {
-        const antecedents = requested.length ? eventAntecedents(assertion, documents) : [];
+        const antecedents = requested.length ? eventAntecedents(assertion, documents, coordination) : [];
         const expanded = antecedents.map(({ trigger }) => trigger);
-        const status = eventTriggerStatus(requested, [...assertion.triggers, ...expanded], sameActionEvent);
+        const status = coordination ? coordinatedTriggerStatus(requested, assertion.triggers, antecedents)
+          : eventTriggerStatus(requested, [...assertion.triggers, ...expanded], sameActionEvent);
         return { source: assertion.source, text: assertion.text, status, triggers: assertion.triggers,
-          matched_by: matchKind(assertion), ...(antecedents.length ? { antecedents } : {}) };
+          matched_by: matchKind(assertion), ...(antecedents.length ? {
+            antecedents: antecedents.map(({ text, trigger }) => ({ text, trigger })),
+          } : {}) };
       });
       const selected = candidates.filter(({ status }) => status === "matched");
       return { verb, object, matched_by: [...new Set(selected.map(({ matched_by }) => matched_by))],
@@ -288,7 +311,21 @@ function sameActionEvent(left: readonly string[], right: readonly string[]) {
 
 const sourceSentences = new Intl.Segmenter("en", { granularity: "sentence" });
 
-function eventAntecedents(assertion: ReturnType<typeof assertedAction>[number], documents: readonly { name: string; text: string }[]) {
+function coordinatedTriggerStatus(requested: readonly Trigger[], asserted: readonly Trigger[],
+  antecedents: ReturnType<typeof eventAntecedents>) {
+  const wanted = eventTriggerGroups(requested);
+  const found = eventTriggerGroups(asserted);
+  const statuses = wanted.flatMap((request) => found.map((group) => eventTriggerStatus(request, [
+    ...group, ...antecedents.filter(({ original }) => group.includes(original)).map(({ trigger }) => trigger),
+  ], sameActionEvent, true)));
+  if (statuses.includes("matched")) return "matched";
+  return statuses.every((status) => status === "contradicted") ? "contradicted" : "unconfirmed";
+}
+
+const descriptiveEvent = /^(.+?)\s+(\p{L}+)\s+(?:takes\s+place|occurs|is\s+performed)\b/iu;
+
+function eventAntecedents(assertion: ReturnType<typeof assertedAction>[number], documents: readonly { name: string; text: string }[],
+  coordination: boolean) {
   const nominal = assertion.triggers.filter((trigger) => eventNoun(trigger));
   if (!nominal.length || assertion.index === 0) return [];
   const document = documents.find(({ name }) => name === assertion.source);
@@ -298,9 +335,13 @@ function eventAntecedents(assertion: ReturnType<typeof assertedAction>[number], 
     const verb = eventNoun(trigger)!;
     for (const { segment } of earlier) {
       const text = segment.trim();
-      const matches = assertedAction({ source: assertion.source, text, index: 0 }, "event", [verb])
+      const matches = assertedAction({ source: assertion.source, text, index: 0 }, coordination ? "coordination" : "event", [verb])
         .filter((action) => action.object.length && actionForms(action.verb).includes(verb));
-      if (matches.length === 1) return [{ text, trigger: { marker: trigger.marker, terms: [verb, ...matches[0]!.object] } }];
+      const described = coordination ? descriptiveEvent.exec(text) : undefined;
+      const object = matches.length === 1 ? matches[0]!.object
+        : described && eventNoun({ marker: trigger.marker, terms: [described[2]!.toLowerCase()] }) === verb
+          ? objectWords(described[1]!) : [];
+      if (object.length && matches.length < 2) return [{ text, original: trigger, trigger: { marker: trigger.marker, terms: [verb, ...object] } }];
       if (matches.length > 1) break;
     }
     return [];

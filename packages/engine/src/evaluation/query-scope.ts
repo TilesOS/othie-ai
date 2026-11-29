@@ -37,6 +37,7 @@ import { scopeActionCases, scopeActionDocuments } from "./scope-action-cases.js"
 import { scopePredicateCases, scopePredicateDocuments } from "./scope-predicate-cases.js";
 import { scopeTriggerCases, scopeTriggerDocuments } from "./scope-trigger-cases.js";
 import { scopeEventCases, scopeEventDocuments } from "./scope-event-cases.js";
+import { scopeCoordinationCases, scopeCoordinationDocuments } from "./scope-coordination-cases.js";
 import { subjectAdmission } from "./scope-subject.js";
 
 export const queryScopeStrategies = ["lexical", "drop-request", "mask-call-arguments"] as const;
@@ -57,6 +58,7 @@ const actionStrategy = "request-action";
 const predicateStrategy = "request-predicate";
 const triggerStrategy = "request-trigger";
 const eventStrategy = "request-event";
+const coordinationStrategy = "request-coordination";
 const standalone = {
   "scope-transfer": { name: "transfer", documents: scopeTransferDocuments, cases: scopeTransferCases },
   "scope-reference": { name: "reference", documents: scopeReferenceDocuments, cases: scopeReferenceCases },
@@ -68,9 +70,10 @@ const standalone = {
   "scope-predicate": { name: "predicate", documents: scopePredicateDocuments, cases: scopePredicateCases },
   "scope-trigger": { name: "trigger", documents: scopeTriggerDocuments, cases: scopeTriggerCases },
   "scope-event": { name: "event", documents: scopeEventDocuments, cases: scopeEventCases },
+  "scope-coordination": { name: "coordination", documents: scopeCoordinationDocuments, cases: scopeCoordinationCases },
 };
 const extendedCorpora = ["qualified-bindings", ...Object.keys(standalone)];
-const candidates = ["assertion-subject", "scope-reference", "scope-request", "scope-subject", "scope-position", "scope-action", "scope-predicate", "scope-trigger", "scope-event"];
+const candidates = ["assertion-subject", "scope-reference", "scope-request", "scope-subject", "scope-position", "scope-action", "scope-predicate", "scope-trigger", "scope-event", "scope-coordination"];
 
 /** Shadow interventions only. None is used by production retrieval. */
 export function queryScopeTerms(query: string, strategy: QueryScopeStrategy): string[] {
@@ -161,7 +164,8 @@ type TermDiagnostic = {
 export async function runQueryScope(options: ReturnType<typeof queryScopeOptions>) {
   const fixture = Object.hasOwn(standalone, options.corpus) ? standalone[options.corpus as keyof typeof standalone] : undefined;
   const extended = Boolean(fixture) || options.corpus === "qualified-bindings";
-  const compareEvents = options.candidate === "scope-event";
+  const compareCoordination = options.candidate === "scope-coordination";
+  const compareEvents = options.candidate === "scope-event" || compareCoordination;
   const compareTriggers = options.candidate === "scope-trigger" || compareEvents;
   const comparePredicates = options.candidate === "scope-predicate" || compareTriggers;
   const compareActions = options.candidate === "scope-action" || comparePredicates;
@@ -218,6 +222,9 @@ export async function runQueryScope(options: ReturnType<typeof queryScopeOptions
     ...(compareEvents ? { event_candidate: { protocol: "scope-event-v1", strategy: eventStrategy,
       output: "event-candidates.json", intervention: "Associate triggers with individual actions, expand nominal events from earlier source sentences, and preserve explicit opposing conditions.",
       limitations: "Heuristic coordination and bounded event equivalence. Source evidence remains verbatim. Explicit policy comparisons retain the prior admission path." } } : {}),
+    ...(compareCoordination ? { coordination_candidate: { protocol: "scope-coordination-v1", strategy: coordinationStrategy,
+      output: "coordination-candidates.json", intervention: "Ground unfamiliar conjunct verbs in source assertions, bind separate passive subjects, and compare alternate trigger groups and directional event shorthand.",
+      limitations: "Bounded English coordination, descriptive event forms, and lexical equivalence. No independent applicability or native latency acceptance." } } : {}),
     ...(options.diagnostics ? { diagnostics: { protocol: "scope-term-ablation-v1", strategy: "qualified-bindings",
       output: "term-diagnostics.json", intervention: "Each document-matching query term alone and with that term removed; all original terms retained otherwise. Exact word matching; no expected labels enter probe generation.",
       limitations: "Descriptive sentence overlaps and fixed-store retrieval interventions, not assertion classification or an applicability strategy. Disclaimers and negative rules remain verbatim. Ranking/packing can affect source changes. Shared engine cache; component times are not comparable latency measurements. Baseline scores and CLI acceptance are unchanged." } } : {}),
@@ -241,6 +248,7 @@ export async function runQueryScope(options: ReturnType<typeof queryScopeOptions
   const predicateResults: SubjectResult<typeof predicateStrategy>[] = [];
   const triggerResults: SubjectResult<typeof triggerStrategy>[] = [];
   const eventResults: SubjectResult<typeof eventStrategy>[] = [];
+  const coordinationResults: SubjectResult<typeof coordinationStrategy>[] = [];
   try {
     for (let repeat = 0; repeat < options.repeats; repeat++) for (const mode of ["excerpts", "rules_only"] as const) {
       const data = join(root, `${repeat}-${mode}`), docs = join(data, "docs");
@@ -362,6 +370,12 @@ export async function runQueryScope(options: ReturnType<typeof queryScopeOptions
           const result = await evaluateAdmission(scenario, eventStrategy, start, terms, assertions, admitted);
           eventResults.push({ ...result, clauses, admitted });
         }
+        if (compareCoordination) for (const scenario of orderedCases) {
+          const start = performance.now();
+          const { clauses, terms, assertions, admitted } = subjectAdmission(scenario.query, documents, "coordination");
+          const result = await evaluateAdmission(scenario, coordinationStrategy, start, terms, assertions, admitted);
+          coordinationResults.push({ ...result, clauses, admitted });
+        }
         // Run after all baseline rows so supplementary work cannot warm their compiler cache.
         if (options.diagnostics) for (const scenario of orderedCases) {
           const baseline = results.find((row) => row.id === scenario.id && row.repeat === repeat && row.mode === mode && row.strategy === "qualified-bindings")!;
@@ -464,6 +478,11 @@ export async function runQueryScope(options: ReturnType<typeof queryScopeOptions
         scores: scoresFor(eventResults, [eventStrategy]),
         subsets: Object.fromEntries(Object.entries(groups).map(([name, ids]) => [name,
           scoresFor(eventResults.filter((row) => ids.has(row.id)), [eventStrategy])])),
+      });
+      if (compareCoordination) await save("coordination-candidates.json", { protocol: "scope-coordination-v1", rows: coordinationResults,
+        scores: scoresFor(coordinationResults, [coordinationStrategy]),
+        subsets: Object.fromEntries(Object.entries(groups).map(([name, ids]) => [name,
+          scoresFor(coordinationResults.filter((row) => ids.has(row.id)), [coordinationStrategy])])),
       });
     }
     return summary;

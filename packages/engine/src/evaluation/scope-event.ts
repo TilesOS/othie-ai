@@ -15,7 +15,7 @@ const irregular: ReadonlyMap<string, string> = new Map([
   ["sent", "send"], ["set", "set"], ["written", "write"],
 ]);
 
-export type EventTrigger = { marker: string; terms: string[] };
+export type EventTrigger = { marker: string; terms: string[]; alternative?: true };
 
 export function eventVerb(word: string) {
   return irregular.get(word) ?? word;
@@ -25,22 +25,43 @@ export function eventParticiple(word: string) {
   return /(?:ed|en)$/u.test(word) || irregular.has(word);
 }
 
-export function eventTriggers(text: string): EventTrigger[] {
+export function eventTriggers(text: string, coordination = false): EventTrigger[] {
   const markers = [...text.matchAll(marker)];
   return markers.flatMap((match, index) => {
-    const body = text.slice(match.index + match[0].length, markers[index + 1]?.index)
-      .split(/[,;.!?]/u, 1)[0]!.replace(/\s+and\s*$/iu, "");
+    const between = text.slice(match.index + match[0].length, markers[index + 1]?.index);
+    const body = between.split(/[,;.!?]/u, 1)[0]!
+      .replace(coordination ? /\s+(?:and|or)\s*$/iu : /\s+and\s*$/iu, "");
     const terms = body.toLowerCase().match(/[\p{L}\p{N}]+/gu)?.filter((word) => !/^(?:a|an|the)$/u.test(word)) ?? [];
-    return terms.length ? [{ marker: match[1]!.toLowerCase().replace(/\s+/gu, " "), terms }] : [];
+    const alternative = coordination && /\s+or\s*$/iu.test(text.slice(0, match.index));
+    return terms.length ? [{ marker: match[1]!.toLowerCase().replace(/\s+/gu, " "), terms,
+      ...(alternative ? { alternative: true as const } : {}) }] : [];
   });
 }
 
-export function eventLead(text: string) {
+export function eventLead(text: string, coordination = false) {
   const prefix = leading.exec(text)?.[0] ?? "";
-  return { body: text.slice(prefix.length), fronted: eventTriggers(prefix) };
+  return { body: text.slice(prefix.length), fronted: eventTriggers(prefix, coordination) };
 }
 
-export function eventPredicates(body: string, fronted: EventTrigger[], startsAction: (phrase: string) => boolean) {
+export function eventTriggerGroups(triggers: readonly EventTrigger[]) {
+  const groups: EventTrigger[][] = [[]];
+  for (const trigger of triggers) {
+    if (trigger.alternative && groups.at(-1)!.length) groups.push([]);
+    groups.at(-1)!.push(trigger);
+  }
+  return groups;
+}
+
+function combineTriggers(fronted: EventTrigger[], local: EventTrigger[]) {
+  if (!fronted.length || !local.length) return [...fronted, ...local];
+  return eventTriggerGroups(fronted).flatMap((lead, leadIndex) => eventTriggerGroups(local).flatMap((conditions, index) =>
+    [...lead, ...conditions].map(({ marker, terms }, offset) => ({
+      marker, terms, ...(!offset && (leadIndex || index) ? { alternative: true as const } : {}),
+    }))));
+}
+
+export function eventPredicates(body: string, fronted: EventTrigger[], startsAction: (phrase: string) => boolean,
+  coordination = false) {
   const parts = [];
   let start = 0;
   for (const boundary of body.matchAll(conjunction)) {
@@ -50,14 +71,15 @@ export function eventPredicates(body: string, fronted: EventTrigger[], startsAct
     start = next;
   }
   parts.push(body.slice(start).trim());
-  const local = parts.map(eventTriggers);
+  const local = parts.map((phrase) => eventTriggers(phrase, coordination));
   // A trailing condition can govern the entire coordinated series. An
   // earlier explicit condition takes precedence for its own action.
   const shared = local.at(-1)!;
-  return parts.map((phrase, index) => ({
-    phrase: phrase.replace(/^(?:then|to|be)\s+/iu, ""),
-    triggers: [...fronted, ...(local[index]!.length ? local[index]! : shared)],
-  }));
+  return parts.map((phrase, index) => {
+    const own = local[index]!.length ? local[index]! : shared;
+    return { phrase: phrase.replace(/^(?:then|to|be)\s+/iu, ""),
+      triggers: coordination ? combineTriggers(fronted, own) : [...fronted, ...own] };
+  });
 }
 
 export function eventNoun(trigger: EventTrigger) {
@@ -66,18 +88,21 @@ export function eventNoun(trigger: EventTrigger) {
 
 function normalizedEvent(terms: readonly string[]) {
   if (terms.join(" ") === "clean up") return "cleaning";
-  // "Before maintenance" can refer to contacting maintenance. Keep the
-  // normalization narrow so other verbs involving maintenance stay distinct.
-  if (terms.join(" ") === "calling maintenance") return "maintenance";
   return terms.map((word) => eventWords.get(word) ?? word).join(" ");
 }
 
 export function eventTriggerStatus(
   requested: readonly EventTrigger[], asserted: readonly EventTrigger[],
   sameEvent: (left: readonly string[], right: readonly string[]) => boolean,
+  directional = false,
 ) {
-  const same = (left: EventTrigger, right: EventTrigger) =>
-    normalizedEvent(left.terms) === normalizedEvent(right.terms) || sameEvent(left.terms, right.terms);
+  const same = (left: EventTrigger, right: EventTrigger) => {
+    const wanted = normalizedEvent(left.terms);
+    const found = normalizedEvent(right.terms);
+    return wanted === found || (wanted === "maintenance" && found === "calling maintenance")
+      || (!directional && wanted === "calling maintenance" && found === "maintenance")
+      || sameEvent(left.terms, right.terms);
+  };
   const contradictory = (request: EventTrigger, assertion: EventTrigger) => {
     const { marker: wanted } = request, { marker: found } = assertion;
     const opposite = (positive.test(wanted) && found === "unless") || (wanted === "unless" && positive.test(found));
