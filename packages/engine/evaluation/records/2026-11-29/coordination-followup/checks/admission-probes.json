@@ -1,0 +1,35 @@
+{
+  "protocol": "scope-coordination-admission-probes-v1",
+  "limitations": "Same-author probes written after the candidate commit. Score exact source admission before packing.",
+  "documents": [
+    { "name": "casting-tools.md", "text": "Operators must clean casting dies and hone tool edges after rinsing." },
+    { "name": "red-sleeves.md", "text": "Labels must be kept flat and red sleeves stored upright after transit." },
+    { "name": "loading-check.md", "text": "Staff must check the loading dock after loading." },
+    { "name": "unloading-check.md", "text": "Staff must check the loading dock after unloading." },
+    { "name": "tray-check.md", "text": "Staff must check the loading dock after moving the trays." },
+    { "name": "restock-labels.md", "text": "Staff must print stock labels after cleaning and before restocking." },
+    { "name": "maintenance-labels.md", "text": "Staff must print stock labels after maintenance." },
+    { "name": "cleaning-labels.md", "text": "Staff must print stock labels after cleaning." },
+    { "name": "mixer-pad.md", "text": "The north station is where mixer calibration takes place. Staff must wipe the pad after calibration." },
+    { "name": "scale-plate.md", "text": "Scale calibration occurs every Friday. Staff must wipe the plate after calibration." },
+    { "name": "press-log.md", "text": "Before loading or after unloading, staff must update the press log if the scanner fails." },
+    { "name": "gate-log.md", "text": "Either before loading or after unloading, staff must update the gate log if the scanner fails." },
+    { "name": "cart-table.md", "text": "Staff must check the cart table before inspecting the chute." },
+    { "name": "obsolete-map.md", "text": "Staff must log cart codes before calling maintenance." },
+    { "name": "new-map.md", "text": "Staff must log cart codes before inspecting maintenance equipment." }
+  ],
+  "rows": [
+    { "id": "unfamiliar-verb-only-in-source-conjunct", "query": "Explain the requirements to clean casting dies after rinsing and hone tool edges after rinsing.", "expected_sources": ["casting-tools.md"] },
+    { "id": "passive-subject-adjective", "query": "Explain the requirement to store red sleeves after transit.", "expected_sources": ["red-sleeves.md"] },
+    { "id": "linked-verb-object-noop", "query": "Explain the requirement to hone casting dies after rinsing.", "expected_sources": [] },
+    { "id": "shared-marker-alternatives", "query": "Explain the requirement to check the loading dock after loading or unloading.", "expected_sources": ["loading-check.md", "unloading-check.md"] },
+    { "id": "conjunction-with-alternative", "query": "Explain the requirement to print stock labels after cleaning and before restocking or after maintenance.", "expected_sources": ["maintenance-labels.md", "restock-labels.md"] },
+    { "id": "locative-descriptive-antecedent", "query": "Explain the requirement to wipe the pad after calibrating the mixer.", "expected_sources": ["mixer-pad.md"] },
+    { "id": "affirmative-descriptive-antecedent", "query": "Explain the requirement to wipe the plate after calibrating the scale.", "expected_sources": ["scale-plate.md"] },
+    { "id": "fronted-alternatives-and-local-trigger", "query": "After unloading, explain the requirement to update the press log if the scanner fails.", "expected_sources": ["press-log.md"] },
+    { "id": "fronted-either-alternatives", "query": "Before loading, explain the requirement to update the gate log if the scanner fails.", "expected_sources": ["gate-log.md"] },
+    { "id": "fronted-alternative-with-incompatible-local-trigger", "query": "Before loading, explain the requirement to update the press log unless the scanner fails.", "expected_sources": [] },
+    { "id": "nominal-event-with-object", "query": "Explain the requirement to check the cart table before chute inspection.", "expected_sources": ["cart-table.md"] },
+    { "id": "non-equivalent-explicit-maintenance-action", "query": "Explain the requirement to log cart codes before calling maintenance.", "expected_sources": ["obsolete-map.md"] }
+  ]
+}
