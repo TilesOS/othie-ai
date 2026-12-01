@@ -1,0 +1,106 @@
+{
+  "protocol": "sharc-single-snippet-admission-v1",
+  "dataset": "ShARC (Saeidi et al., EMNLP 2018)",
+  "split_file": "sharc_test.json",
+  "split_sha256": "eeef242e769576c9fb1f66063cebffe20d593a846c214430da8d9178e41a604e",
+  "total_instances": 8276,
+  "unique_context_free_pairs": 753,
+  "result_sha256": "980dfd47f45ff19a0051c68cfb8a505899d1d91c12991ccba11c7a8334dd15c3",
+  "labels": "Treat only Irrelevant as a no-op. Yes, No and follow-up questions indicate a relevant snippet.",
+  "input": "Question and associated snippet only. Include all rows with empty scenario and history and collapse byte-identical question/snippet pairs.",
+  "all": {
+    "lexical-overlap": {
+      "recall": {
+        "correct": 238,
+        "total": 251
+      },
+      "no_op": {
+        "correct": 418,
+        "total": 502
+      }
+    },
+    "event": {
+      "recall": {
+        "correct": 238,
+        "total": 251
+      },
+      "no_op": {
+        "correct": 418,
+        "total": 502
+      }
+    },
+    "coordination": {
+      "recall": {
+        "correct": 238,
+        "total": 251
+      },
+      "no_op": {
+        "correct": 418,
+        "total": 502
+      }
+    },
+    "composition": {
+      "recall": {
+        "correct": 238,
+        "total": 251
+      },
+      "no_op": {
+        "correct": 418,
+        "total": 502
+      }
+    }
+  },
+  "with_lexical_overlap": {
+    "lexical-overlap": {
+      "recall": {
+        "correct": 238,
+        "total": 238
+      },
+      "no_op": {
+        "correct": 0,
+        "total": 84
+      }
+    },
+    "event": {
+      "recall": {
+        "correct": 238,
+        "total": 238
+      },
+      "no_op": {
+        "correct": 0,
+        "total": 84
+      }
+    },
+    "coordination": {
+      "recall": {
+        "correct": 238,
+        "total": 238
+      },
+      "no_op": {
+        "correct": 0,
+        "total": 84
+      }
+    },
+    "composition": {
+      "recall": {
+        "correct": 238,
+        "total": 238
+      },
+      "no_op": {
+        "correct": 0,
+        "total": 84
+      }
+    }
+  },
+  "structured_action_pairs": {
+    "event": 0,
+    "coordination": 0,
+    "composition": 0
+  },
+  "disagreements_with_lexical_overlap": {
+    "event": 0,
+    "coordination": 0,
+    "composition": 0
+  },
+  "changes_from_coordination": []
+}

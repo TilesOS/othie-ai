@@ -34,6 +34,25 @@ The [verbatim evidence](composition-evidence.jsonl) contains both export modes
 for each new prompt. The [verifier](verify-evidence.mjs) recomputes evidence
 checks and admission and compares archived report digests.
 
+## Independent wording check
+
+The ShARC test split supplies human-authored questions, policy snippets,
+and relevance judgments. The check uses the 753 unique question/snippet
+pairs with empty scenario and history. A published “Irrelevant” answer calls
+for rejecting the snippet. “Yes,” “No,” and follow-up questions indicate
+the snippet is relevant. The diagnostic supplies each question and its
+associated snippet and scores admission before packing.
+[ShARC data](https://sharc-data.github.io/data.html) · [Saeidi et al., EMNLP 2018](https://aclanthology.org/D18-1233/)
+
+The event, coordination, and composition arms agree with simple meaningful-term
+overlap on all 753 pairs. Each retains 238/251 relevant snippets and rejects
+418/502 irrelevant snippets. All 84 irrelevant snippets with term overlap are
+admitted. The structured action path runs on zero pairs, so this result measures
+the fallback on natural questions. Structured coordination still needs
+independently authored judgments in the forms it handles. The
+[run record](checks/sharc-admission.json) gives the split digest and results.
+The [probe](probe-sharc.mjs) can replay them from the published split.
+
 ## Workspace and desktop checks
 
 Build, workspace typechecks, website lint, and 348 deterministic tests pass.
@@ -83,3 +102,10 @@ node packages/engine/evaluation/records/2026-12-01/composition-followup/probe-pa
 ```
 
 Both candidate parser checks exit 1 for the two mismatches.
+
+```sh
+sharc_dir=$(mktemp -d)
+curl -fsSL https://sharc-data.github.io/data/sharc1-official.zip -o "$sharc_dir/sharc1-official.zip"
+unzip -p "$sharc_dir/sharc1-official.zip" sharc1-official/json/sharc_test.json > "$sharc_dir/sharc_test.json"
+node packages/engine/evaluation/records/2026-12-01/composition-followup/probe-sharc.mjs "$sharc_dir/sharc_test.json"
+```
