@@ -1,6 +1,9 @@
 const marker = /\b(only\s+after|provided\s+that|before|after|if|unless|during|when)\s+/giu;
 const conjunction = /,\s*(?:and\s+)?|\s+and\s+/giu;
 const leading = new RegExp("^" + marker.source + "[^,]+,\\s*", "iu");
+const conditionHead = "^(?:either\\s+)?" + marker.source;
+const eitherLeading = new RegExp(conditionHead + "[^,]+,\\s*", "iu");
+const conditionStart = new RegExp(conditionHead, "iu");
 const positive = /^(?:if|when|provided that)$/u;
 const time = /^(?:before|after|during|only after)$/u;
 const eventNouns: ReadonlyMap<string, string> = new Map([
@@ -16,6 +19,7 @@ const irregular: ReadonlyMap<string, string> = new Map([
 ]);
 
 export type EventTrigger = { marker: string; terms: string[]; alternative?: true };
+type EventScope = boolean | "composition";
 
 export function eventVerb(word: string) {
   return irregular.get(word) ?? word;
@@ -25,21 +29,27 @@ export function eventParticiple(word: string) {
   return /(?:ed|en)$/u.test(word) || irregular.has(word);
 }
 
-export function eventTriggers(text: string, coordination = false): EventTrigger[] {
+export function eventTriggers(text: string, coordination: EventScope = false): EventTrigger[] {
   const markers = [...text.matchAll(marker)];
   return markers.flatMap((match, index) => {
     const between = text.slice(match.index + match[0].length, markers[index + 1]?.index);
     const body = between.split(/[,;.!?]/u, 1)[0]!
       .replace(coordination ? /\s+(?:and|or)\s*$/iu : /\s+and\s*$/iu, "");
-    const terms = body.toLowerCase().match(/[\p{L}\p{N}]+/gu)?.filter((word) => !/^(?:a|an|the)$/u.test(word)) ?? [];
     const alternative = coordination && /\s+or\s*$/iu.test(text.slice(0, match.index));
-    return terms.length ? [{ marker: match[1]!.toLowerCase().replace(/\s+/gu, " "), terms,
-      ...(alternative ? { alternative: true as const } : {}) }] : [];
+    const condition = match[1]!.toLowerCase().replace(/\s+/gu, " ");
+    const normalized = body.trim().toLowerCase();
+    const events = coordination === "composition" && time.test(condition)
+      && /^\p{L}+ing(?:\s+or\s+\p{L}+ing)+$/u.test(normalized)
+      ? normalized.split(/\s+or\s+/u) : [normalized];
+    return events.flatMap((event, offset) => {
+      const terms = event.match(/[\p{L}\p{N}]+/gu)?.filter((word) => !/^(?:a|an|the)$/u.test(word)) ?? [];
+      return terms.length ? [{ marker: condition, terms, ...(alternative || offset ? { alternative: true as const } : {}) }] : [];
+    });
   });
 }
 
-export function eventLead(text: string, coordination = false) {
-  const prefix = leading.exec(text)?.[0] ?? "";
+export function eventLead(text: string, coordination: EventScope = false) {
+  const prefix = (coordination === "composition" ? eitherLeading : leading).exec(text)?.[0] ?? "";
   return { body: text.slice(prefix.length), fronted: eventTriggers(prefix, coordination) };
 }
 
@@ -61,12 +71,13 @@ function combineTriggers(fronted: EventTrigger[], local: EventTrigger[]) {
 }
 
 export function eventPredicates(body: string, fronted: EventTrigger[], startsAction: (phrase: string) => boolean,
-  coordination = false) {
+  coordination: EventScope = false) {
   const parts = [];
   let start = 0;
   for (const boundary of body.matchAll(conjunction)) {
     const next = boundary.index + boundary[0].length;
-    if (!startsAction(body.slice(next))) continue;
+    const rest = body.slice(next);
+    if ((coordination === "composition" && conditionStart.test(rest)) || !startsAction(rest)) continue;
     parts.push(body.slice(start, boundary.index).trim());
     start = next;
   }
@@ -84,6 +95,11 @@ export function eventPredicates(body: string, fronted: EventTrigger[], startsAct
 
 export function eventNoun(trigger: EventTrigger) {
   return trigger.terms.length === 1 ? eventNouns.get(trigger.terms[0]!) : undefined;
+}
+
+export function explicitNominalEvent(terms: readonly string[]) {
+  const verb = terms.length > 1 ? eventNouns.get(terms.at(-1)!) : undefined;
+  return verb ? [verb, ...terms.slice(0, -1)] : terms;
 }
 
 function normalizedEvent(terms: readonly string[]) {
