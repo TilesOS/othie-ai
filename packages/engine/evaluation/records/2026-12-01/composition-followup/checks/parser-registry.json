@@ -1,0 +1,8 @@
+{
+  "registry": "https://registry.npmjs.org/",
+  "parser_latest": "8.74.0",
+  "parser_canary": "8.74.1-alpha.7",
+  "minimatch_latest": "11.0.10",
+  "minimatch_latest_10": "10.2.6",
+  "minimatch_latest_integrity": "sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw=="
+}

@@ -1,0 +1,34 @@
+{
+  "protocol": "scope-composition-admission-probes-v1",
+  "limitations": "Same-author probes written after the candidate commit. Score exact source admission before packing.",
+  "documents": [
+    { "name": "blade-guide.md", "text": "Staff must inspect the blade and deburr guide rails after cooling." },
+    { "name": "damaged-covers.md", "text": "Denser labels must be kept flat and damaged red covers stored upright after drying." },
+    { "name": "decorated-covers.md", "text": "Blue labels must be kept flat and decorated covers stored upright after drying." },
+    { "name": "intake-chute.md", "text": "Staff must clear the cart before inspecting the intake chute." },
+    { "name": "intake-filters.md", "text": "Staff must wipe the tray before intake filter replacement." },
+    { "name": "conveyor.md", "text": "At the west station, calibration of the conveyor takes place. Staff must wipe the belt after calibration." },
+    { "name": "drive-cart.md", "text": "Staff must move the drive cart after calibration or rinsing or drying." },
+    { "name": "bay-gate.md", "text": "Staff must lower the bay gate after raising the barrier or lowering the platform." },
+    { "name": "port-cap.md", "text": "Staff must check the port cap after washing and drying." },
+    { "name": "channel-log.md", "text": "Staff must update the channel log either before loading or after unloading, provided that the scanner fails." },
+    { "name": "front-desk.md", "text": "Staff must update the visitor log before closing." },
+    { "name": "service-desk.md", "text": "Staff must update the visitor log after opening." },
+    { "name": "locked-panel.md", "text": "Staff must not remove the panel after inspecting the cable." }
+  ],
+  "rows": [
+    { "id": "ground-new-verb-and-bare-object", "query": "Explain the requirements to inspect the blade after cooling and deburr guide rails after cooling.", "expected_sources": ["blade-guide.md"] },
+    { "id": "source-conjunct-swapped-object", "query": "Explain the requirement to deburr the blade after cooling.", "expected_sources": [] },
+    { "id": "multiple-passive-subject-modifiers", "query": "Explain the requirement to store damaged red covers after drying.", "expected_sources": ["damaged-covers.md"] },
+    { "id": "requested-verb-is-only-a-modifier", "query": "Explain the requirement to decorate blue labels after drying.", "expected_sources": [] },
+    { "id": "nominal-event-of-object", "query": "Explain the requirement to clear the cart before inspection of the intake chute.", "expected_sources": ["intake-chute.md"] },
+    { "id": "nominal-event-in-source", "query": "Explain the requirement to wipe the tray before replacing intake filters.", "expected_sources": ["intake-filters.md"] },
+    { "id": "locative-event-with-postnominal-object", "query": "Explain the requirement to wipe the belt after calibrating the conveyor.", "expected_sources": ["conveyor.md"] },
+    { "id": "shared-marker-mixed-nominal-and-gerund", "query": "Explain the requirement to move the drive cart after drying.", "expected_sources": ["drive-cart.md"] },
+    { "id": "shared-marker-distinct-event-objects", "query": "Explain the requirement to lower the bay gate after lowering the platform.", "expected_sources": ["bay-gate.md"] },
+    { "id": "shared-marker-conjunctive-events", "query": "Explain the requirement to check the port cap after washing and after drying.", "expected_sources": ["port-cap.md"] },
+    { "id": "trailing-precondition-governs-both-alternatives", "query": "Before loading, explain the requirement to update the channel log if the scanner fails.", "expected_sources": ["channel-log.md"] },
+    { "id": "fronted-either-in-request", "query": "Either before closing or after opening, explain the requirement to update the visitor log.", "expected_sources": ["front-desk.md", "service-desk.md"] },
+    { "id": "explicit-event-preserves-prohibition", "query": "Explain the prohibition on removing the panel after cable inspection.", "expected_sources": ["locked-panel.md"] }
+  ]
+}

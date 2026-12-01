@@ -1,0 +1,11 @@
+{
+  "workflow": "ci.yml",
+  "branch": "main",
+  "latest_published_run": {
+    "head_sha": "5ef161a1d89c2678eb0276397cefdfb989ab5740",
+    "conclusion": "success",
+    "url": "https://github.com/TilesOS/othie-ai/actions/runs/46104768807"
+  },
+  "coordination_revision": "09d946d665fea6cb2d6b8f077b952097357ce2bf",
+  "coordination_runs": []
+}
