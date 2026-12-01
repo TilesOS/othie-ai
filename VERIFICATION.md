@@ -1,6 +1,6 @@
 # Othie verification
 
-Updated November 27, 2026 on macOS with Node.js 24.18.0. The preceding October 14
+Updated December 1, 2026 on macOS with Node.js 24.18.0. The October 14
 combined verification ran on Linux with Node.js 24.19.0. Earlier model and native-host
 observations below were also recorded on macOS with Node.js 24.18.0. The deterministic suite uses
 synthetic documents and provider fixtures; it requires no model training or downloads.
@@ -12,7 +12,7 @@ synthetic documents and provider fixtures; it requires no model training or down
 | `npm ci --no-audit` | November 18 clean installation passes with the updated lockfile |
 | `npm run build` | All workspaces pass and Next.js 16.4.6 exports the website routes |
 | `npm run typecheck` | All workspaces pass |
-| `npm test` | November 27 workspace run passes 342 deterministic tests and skips one opt-in real-model test |
+| `npm test` | December 1 workspace run passes 348 deterministic tests and skips one opt-in real-model test |
 | MCP/lifecycle/cross-host and latency tests within `npm test` | Eight engine process tests pass |
 | November 21 compiled hook latency evaluator, three repeats | 24/24 delivery and default 2,000 ms gates pass; parent process wall time 257–285 ms on the synthetic lexical workload |
 | Combined-history strict evaluator checks | Fresh engine 14/14, including stall controls; actual-default normal paths 8/8 |
@@ -75,6 +75,10 @@ synthetic documents and provider fixtures; it requires no model training or down
 | November 27 compiled hook latency evaluator, three repeats | 24/24 delivery and default 2,000 ms gates pass. Parent process wall time is 261–285 ms on the synthetic lexical workload. |
 | November 27 policy event evaluation | 1,200/1,200 frozen exact-evidence gates and all nine matched pairs pass. Five of ten later admission probes pass. |
 | November 27 event follow-up compiled hook latency, three repeats | 24/24 delivery and default 2,000 ms gates pass. Parent process wall time is 262–282 ms on the synthetic lexical workload. |
+| December 1 policy composition evaluation | 1,400/1,400 frozen exact-evidence checks and all nine matched pairs pass. Six of 13 later probes pass, compared with two for the coordination arm. |
+| December 1 ShARC source-admission check | On 753 independently authored pairs, all three arms match meaningful-term overlap. They retain 238/251 relevant snippets and reject 418/502 irrelevant snippets. The structured action path is inactive. |
+| December 1 parser compatibility | Installed parser passes 30/30. Minimatch 11.0.10 with either the installed parser or canary 8.74.1-alpha.7 passes 28/30, with both astral filename decisions reversed. |
+| December 1 compiled hook latency, three repeats | 24/24 delivery and default 2,000 ms gates pass. Parent process wall time is 258–307 ms on the synthetic lexical workload. |
 | November 10 prior-history CI inspection/retry | `ed3dcdb` passes Windows installation, typechecks, lint, tests and startup syntax; macOS cancelled without steps in both the initial run and one requested retry; macOS remains open |
 | November 2 prior-history CI inspection | `5937f7c` passes macOS and Windows installation, typechecks/tests and Windows startup syntax |
 | `npm run lint --workspace=@othie/website` | Pass |
@@ -87,7 +91,7 @@ synthetic documents and provider fixtures; it requires no model training or down
 | `git diff --check` | Pass |
 | `npm audit` and `npm audit --omit=dev` | November 27 refresh reports seven moderate development entries and zero production findings. Parser remediation still needs compatible file admission. |
 
-The full suite comprises 193 engine, 30 shared-hook, 102 website, 10 Codex, and seven
+The full suite comprises 199 engine, 30 shared-hook, 102 website, 10 Codex, and seven
 Claude Code tests. Process tests require access to local Unix sockets or Windows named
 pipes; they were run with local socket access outside the restricted command sandbox.
 
@@ -1817,6 +1821,53 @@ remains open. The manifests and lockfile match `5ef161a`, and the registry
 refresh finds the same parser and minimatch releases. The earlier audit
 remains the latest recorded audit evidence.
 
+## December 1 policy composition follow-up
+
+The evaluation freezes 22 synthetic documents and 26 prompts, including
+all 12 November 29 probes. The composition candidate grounds unfamiliar
+verbs in matching request and source predicates, distinguishes modified
+passive subjects, and resolves selected shared temporal markers, fronted
+alternatives, and explicit nominal events.
+
+Per export mode, complete recall and exact evidence improve from 16/34
+to 34/34, with 18/18 no-ops for both arms. The composition arm passes
+1,400 exact-evidence gates across 13 corpora. It passes all nine matched
+pairs and all 12 November 29 probes in their original document set. The
+12 prior corpora reproduce their archived report digests. Citation and
+token-cap gates pass.
+
+The new candidate passes 6/13 later admission probes, compared with
+2/13 for the coordination arm. Failures include a passive modifier read
+as an action, postnominal event objects, shared markers with mixed event
+forms or distinct objects, and a trailing prerequisite that applies to
+both alternatives. The same author prepared these fixtures and probes.
+[Composition records](packages/engine/evaluation/records/2026-12-01/composition-followup/README.md)
+
+An independent wording check uses 753 unique question/snippet pairs from
+the labeled ShARC test split, restricted to examples with empty scenario
+and history. Event, coordination, and composition agree with simple
+meaningful-term overlap on every pair. Each retains 238/251 relevant
+snippets and rejects 418/502 irrelevant snippets. All 84 irrelevant pairs
+with term overlap are admitted, and no pair enters the structured action
+path. This measures the fallback on natural questions. Independent
+judgments for the structured matcher remain open.
+[ShARC results](packages/engine/evaluation/records/2026-12-01/composition-followup/checks/sharc-admission.json) ·
+[Published study](https://aclanthology.org/D18-1233/)
+
+Build, workspace typechecks, website lint and 348 deterministic tests
+pass. One opt-in real-model test was skipped. The compiled adapters pass
+all 24 default-deadline conditions with 258–307 ms parent wall time.
+The latest published desktop CI covers `5ef161a`. GitHub Actions returns
+no run for the November 29 coordination revision.
+[Local adapter run](packages/engine/evaluation/records/2026-12-01/composition-followup/checks/default-latency.json) ·
+[Published matrix](https://github.com/TilesOS/othie-ai/actions/runs/46104768807)
+
+Minimatch 11.0.10 repeats both astral filename reversals with the installed
+parser and with canary 8.74.1-alpha.7. The installed parser and minimatch
+10.2.6 pass all 30 judgments. The manifests and lockfile match `5ef161a`.
+The November 27 audit remains the latest audit evidence.
+[Parser compatibility records](packages/engine/evaluation/records/2026-12-01/composition-followup/README.md#parser-compatibility)
+
 ## Remaining acceptance work
 
 - Resolve the remaining minimatch 10.2.6 development dependency under the TypeScript
@@ -1825,8 +1876,9 @@ remains the latest recorded audit evidence.
   8.74.0 and canary 8.74.1-alpha.0 both pass 28/30 controls with minimatch
   11.0.9. The November 25 canary 8.74.1-alpha.2 and November 26 canary
   8.74.1-alpha.7 reproduce the same two reversed astral filename admission decisions.
-  The November 27 registry refresh finds the same canary and 10.2.6 as the
-  newest minimatch 10.x release.
+  The December 1 check reproduces both reversals with minimatch 11.0.10
+  under both the installed parser and the same canary. Version 10.2.6 remains
+  the newest minimatch 10.x release.
   Preserve file-admission behavior or explicitly review the change before
   adopting it. The full audit retains seven moderate development
   entries after the Next.js patch. The production audit reports zero findings.
@@ -1844,7 +1896,8 @@ remains the latest recorded audit evidence.
   provider/model combination; provider conversion versus model internals remains unresolved.
 - Complete native Windows host and logon-startup acceptance. The published
   desktop matrix passes through `5ef161a`, including the November 27 trigger
-  and event evaluators.
+  and event evaluators. The November 29 coordination and December 1
+  composition revisions still need published CI.
 - A larger benchmark using production-scale repositories, dependency changes and
   additional models. The constrained-tool baseline, seven-case native pilot and
   two-repeat miniature multi-file corpus are recorded, but support no general
@@ -1975,6 +2028,17 @@ remains the latest recorded audit evidence.
   in locative and nominal descriptions. Keep the conjunctive-condition and
   incompatible-event controls. Seek independently authored cases and
   judgments before choosing a production approach and measuring native latency.
+  The composition comparison passes all 13 corpora and all 12 coordination
+  probes. Freeze its 13 later probes. Compare passive subject parsing that
+  keeps adjectival participles within the subject, event nouns with trailing
+  object phrases, and shared condition markers across conjunctive and
+  disjunctive event phrases. Check that a trailing prerequisite governs
+  both alternatives where the sentence requires it.
+  The ShARC replay identifies a distinct failure on natural questions
+  that fall through to lexical overlap. Measure changes to that fallback
+  on independent questions with overlapping irrelevant sources. Retain
+  ShARC as a fixed comparison and use separately authored policy requests
+  with structured action judgments to check coordination transfer.
   Source-revision overfetch recovers the three known short-query candidate gaps in the
   fixed fixtures but still fails semantic recall and latency acceptance. Next improve
   semantic scope without trading away qualifiers or opposing requirements, preserve
