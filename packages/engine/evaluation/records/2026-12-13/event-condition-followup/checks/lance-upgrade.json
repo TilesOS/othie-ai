@@ -1,0 +1,29 @@
+{
+  "protocol": "othie-lance-upgrade-v1",
+  "lockfile_sha256": "16c20d5c06b6fe36f96e4c4d5d4f9c82f3c046bd29b2d18306f56f313d8ce86a",
+  "seed": {
+    "version": "0.38.0",
+    "mode": "seed",
+    "full_text": "pass",
+    "vectors": "pass"
+  },
+  "reopen_and_append": {
+    "version": "0.42.1",
+    "mode": "reopen",
+    "full_text": "pass",
+    "vectors": "pass"
+  },
+  "rejected_tar_override": {
+    "onnxruntime_node": "1.19.2",
+    "baseline": {
+      "tar": "7.5.22",
+      "selected": "libonnxruntime_providers_shared.so",
+      "streamed_archive": "pass"
+    },
+    "candidate": {
+      "tar": "8.1.8",
+      "streamed_archive": "fail",
+      "error": "TypeError: list needs input, or file and fs"
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "protocol": "othie-dependency-audit-v1",
+  "recorded_date": "2026-12-14",
+  "lockfile_sha256": "16c20d5c06b6fe36f96e4c4d5d4f9c82f3c046bd29b2d18306f56f313d8ce86a",
+  "previous_production": {
+    "cross-spawn": "critical",
+    "tar": "high"
+  },
+  "installed": {
+    "cross_spawn": "7.1.2",
+    "lancedb": "0.42.1",
+    "onnxruntime_node": "1.30.0",
+    "tar_present": false
+  },
+  "all": {
+    "counts": {
+      "info": 0,
+      "low": 0,
+      "moderate": 7,
+      "high": 0,
+      "critical": 0,
+      "total": 7
+    },
+    "entries": {
+      "@typescript-eslint/eslint-plugin": {
+        "severity": "moderate",
+        "nodes": [
+          "node_modules/@typescript-eslint/eslint-plugin"
+        ]
+      },
+      "@typescript-eslint/parser": {
+        "severity": "moderate",
+        "nodes": [
+          "node_modules/@typescript-eslint/parser"
+        ]
+      },
+      "@typescript-eslint/type-utils": {
+        "severity": "moderate",
+        "nodes": [
+          "node_modules/@typescript-eslint/type-utils"
+        ]
+      },
+      "@typescript-eslint/typescript-estree": {
+        "severity": "moderate",
+        "nodes": [
+          "node_modules/@typescript-eslint/typescript-estree"
+        ]
+      },
+      "@typescript-eslint/utils": {
+        "severity": "moderate",
+        "nodes": [
+          "node_modules/@typescript-eslint/utils"
+        ]
+      },
+      "minimatch": {
+        "severity": "moderate",
+        "nodes": [
+          "node_modules/minimatch"
+        ]
+      },
+      "typescript-eslint": {
+        "severity": "moderate",
+        "nodes": [
+          "node_modules/typescript-eslint"
+        ]
+      }
+    }
+  },
+  "production": {
+    "counts": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "entries": {}
+  }
+}
