@@ -39,6 +39,7 @@ import { scopeTriggerCases, scopeTriggerDocuments } from "./scope-trigger-cases.
 import { scopeEventCases, scopeEventDocuments } from "./scope-event-cases.js";
 import { scopeCoordinationCases, scopeCoordinationDocuments } from "./scope-coordination-cases.js";
 import { scopeCompositionCases, scopeCompositionDocuments } from "./scope-composition-cases.js";
+import { scopeEventConditionCases, scopeEventConditionDocuments } from "./scope-event-condition-cases.js";
 import { subjectAdmission } from "./scope-subject.js";
 
 export const queryScopeStrategies = ["lexical", "drop-request", "mask-call-arguments"] as const;
@@ -61,6 +62,7 @@ const triggerStrategy = "request-trigger";
 const eventStrategy = "request-event";
 const coordinationStrategy = "request-coordination";
 const compositionStrategy = "request-composition";
+const eventConditionStrategy = "request-event-condition";
 const standalone = {
   "scope-transfer": { name: "transfer", documents: scopeTransferDocuments, cases: scopeTransferCases },
   "scope-reference": { name: "reference", documents: scopeReferenceDocuments, cases: scopeReferenceCases },
@@ -74,9 +76,10 @@ const standalone = {
   "scope-event": { name: "event", documents: scopeEventDocuments, cases: scopeEventCases },
   "scope-coordination": { name: "coordination", documents: scopeCoordinationDocuments, cases: scopeCoordinationCases },
   "scope-composition": { name: "composition", documents: scopeCompositionDocuments, cases: scopeCompositionCases },
+  "scope-event-condition": { name: "event_condition", documents: scopeEventConditionDocuments, cases: scopeEventConditionCases },
 };
 const extendedCorpora = ["qualified-bindings", ...Object.keys(standalone)];
-const candidates = ["assertion-subject", "scope-reference", "scope-request", "scope-subject", "scope-position", "scope-action", "scope-predicate", "scope-trigger", "scope-event", "scope-coordination", "scope-composition"];
+const candidates = ["assertion-subject", "scope-reference", "scope-request", "scope-subject", "scope-position", "scope-action", "scope-predicate", "scope-trigger", "scope-event", "scope-coordination", "scope-composition", "scope-event-condition"];
 
 /** Shadow interventions only. None is used by production retrieval. */
 export function queryScopeTerms(query: string, strategy: QueryScopeStrategy): string[] {
@@ -167,7 +170,8 @@ type TermDiagnostic = {
 export async function runQueryScope(options: ReturnType<typeof queryScopeOptions>) {
   const fixture = Object.hasOwn(standalone, options.corpus) ? standalone[options.corpus as keyof typeof standalone] : undefined;
   const extended = Boolean(fixture) || options.corpus === "qualified-bindings";
-  const compareComposition = options.candidate === "scope-composition";
+  const compareEventConditions = options.candidate === "scope-event-condition";
+  const compareComposition = options.candidate === "scope-composition" || compareEventConditions;
   const compareCoordination = options.candidate === "scope-coordination" || compareComposition;
   const compareEvents = options.candidate === "scope-event" || compareCoordination;
   const compareTriggers = options.candidate === "scope-trigger" || compareEvents;
@@ -232,6 +236,9 @@ export async function runQueryScope(options: ReturnType<typeof queryScopeOptions
     ...(compareComposition ? { composition_candidate: { protocol: "scope-composition-v1", strategy: compositionStrategy,
       output: "composition-candidates.json", intervention: "Ground unfamiliar source conjuncts in requested action-object pairs, resolve passive subjects with modifiers, and compare shared temporal markers and explicit nominal events.",
       limitations: "Bounded English constructions, bare temporal alternatives, and lexical event equivalence. No independent applicability or native latency acceptance." } } : {}),
+    ...(compareEventConditions ? { event_condition_candidate: { protocol: "scope-event-condition-v1", strategy: eventConditionStrategy,
+      output: "event-condition-candidates.json", intervention: "Resolve participial subject modifiers, postnominal event objects, shared temporal markers, and prerequisites on explicit alternatives.",
+      limitations: "Bounded English constructions and lexical event equivalence. Tested on synthetic sources before and after packing." } } : {}),
     ...(options.diagnostics ? { diagnostics: { protocol: "scope-term-ablation-v1", strategy: "qualified-bindings",
       output: "term-diagnostics.json", intervention: "Each document-matching query term alone and with that term removed; all original terms retained otherwise. Exact word matching; no expected labels enter probe generation.",
       limitations: "Descriptive sentence overlaps and fixed-store retrieval interventions, not assertion classification or an applicability strategy. Disclaimers and negative rules remain verbatim. Ranking/packing can affect source changes. Shared engine cache; component times are not comparable latency measurements. Baseline scores and CLI acceptance are unchanged." } } : {}),
@@ -257,6 +264,7 @@ export async function runQueryScope(options: ReturnType<typeof queryScopeOptions
   const eventResults: SubjectResult<typeof eventStrategy>[] = [];
   const coordinationResults: SubjectResult<typeof coordinationStrategy>[] = [];
   const compositionResults: SubjectResult<typeof compositionStrategy>[] = [];
+  const eventConditionResults: SubjectResult<typeof eventConditionStrategy>[] = [];
   try {
     for (let repeat = 0; repeat < options.repeats; repeat++) for (const mode of ["excerpts", "rules_only"] as const) {
       const data = join(root, `${repeat}-${mode}`), docs = join(data, "docs");
@@ -390,6 +398,12 @@ export async function runQueryScope(options: ReturnType<typeof queryScopeOptions
           const result = await evaluateAdmission(scenario, compositionStrategy, start, terms, assertions, admitted);
           compositionResults.push({ ...result, clauses, admitted });
         }
+        if (compareEventConditions) for (const scenario of orderedCases) {
+          const start = performance.now();
+          const { clauses, terms, assertions, admitted } = subjectAdmission(scenario.query, documents, "event-condition");
+          const result = await evaluateAdmission(scenario, eventConditionStrategy, start, terms, assertions, admitted);
+          eventConditionResults.push({ ...result, clauses, admitted });
+        }
         // Run after all baseline rows so supplementary work cannot warm their compiler cache.
         if (options.diagnostics) for (const scenario of orderedCases) {
           const baseline = results.find((row) => row.id === scenario.id && row.repeat === repeat && row.mode === mode && row.strategy === "qualified-bindings")!;
@@ -502,6 +516,11 @@ export async function runQueryScope(options: ReturnType<typeof queryScopeOptions
         scores: scoresFor(compositionResults, [compositionStrategy]),
         subsets: Object.fromEntries(Object.entries(groups).map(([name, ids]) => [name,
           scoresFor(compositionResults.filter((row) => ids.has(row.id)), [compositionStrategy])])),
+      });
+      if (compareEventConditions) await save("event-condition-candidates.json", { protocol: "scope-event-condition-v1", rows: eventConditionResults,
+        scores: scoresFor(eventConditionResults, [eventConditionStrategy]),
+        subsets: Object.fromEntries(Object.entries(groups).map(([name, ids]) => [name,
+          scoresFor(eventConditionResults.filter((row) => ids.has(row.id)), [eventConditionStrategy])])),
       });
     }
     return summary;

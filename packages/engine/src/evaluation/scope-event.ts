@@ -6,6 +6,8 @@ const eitherLeading = new RegExp(conditionHead + "[^,]+,\\s*", "iu");
 const conditionStart = new RegExp(conditionHead, "iu");
 const positive = /^(?:if|when|provided that)$/u;
 const time = /^(?:before|after|during|only after)$/u;
+const eventJoin = /\s+(and|or)\s+/u;
+const eventHead = /^(\p{L}+)(?:\s|$)/u;
 const eventNouns: ReadonlyMap<string, string> = new Map([
   ["calibration", "calibrate"], ["inspection", "inspect"], ["replacement", "replace"],
 ]);
@@ -19,7 +21,7 @@ const irregular: ReadonlyMap<string, string> = new Map([
 ]);
 
 export type EventTrigger = { marker: string; terms: string[]; alternative?: true };
-type EventScope = boolean | "composition";
+export type EventScope = boolean | "composition" | "event-condition";
 
 export function eventVerb(word: string) {
   return irregular.get(word) ?? word;
@@ -29,27 +31,55 @@ export function eventParticiple(word: string) {
   return /(?:ed|en)$/u.test(word) || irregular.has(word);
 }
 
+function startsSharedEvent(phrase: string) {
+  const head = eventHead.exec(phrase)?.[1] ?? "";
+  return head.endsWith("ing") || eventNouns.has(head);
+}
+
+function sharedMarkerEvents(body: string) {
+  const [first, ...tail] = body.split(eventJoin);
+  const events = [{ event: first!, alternative: false }];
+  for (let index = 0; index < tail.length; index += 2) {
+    const phrase = tail[index + 1]!;
+    if (startsSharedEvent(phrase)) {
+      events.push({ event: phrase, alternative: tail[index] === "or" });
+    } else {
+      events.at(-1)!.event += ` ${tail[index]} ${phrase}`;
+    }
+  }
+  return events;
+}
+
 export function eventTriggers(text: string, coordination: EventScope = false): EventTrigger[] {
   const markers = [...text.matchAll(marker)];
-  return markers.flatMap((match, index) => {
+  const common: EventTrigger[] = [];
+  const triggers = markers.flatMap((match, index) => {
     const between = text.slice(match.index + match[0].length, markers[index + 1]?.index);
     const body = between.split(/[,;.!?]/u, 1)[0]!
       .replace(coordination ? /\s+(?:and|or)\s*$/iu : /\s+and\s*$/iu, "");
     const alternative = coordination && /\s+or\s*$/iu.test(text.slice(0, match.index));
     const condition = match[1]!.toLowerCase().replace(/\s+/gu, " ");
     const normalized = body.trim().toLowerCase();
-    const events = coordination === "composition" && time.test(condition)
+    const events = coordination === "event-condition" && time.test(condition) ? sharedMarkerEvents(normalized)
+      : coordination === "composition" && time.test(condition)
       && /^\p{L}+ing(?:\s+or\s+\p{L}+ing)+$/u.test(normalized)
-      ? normalized.split(/\s+or\s+/u) : [normalized];
-    return events.flatMap((event, offset) => {
+      ? normalized.split(/\s+or\s+/u).map((event, offset) => ({ event, alternative: offset > 0 }))
+      : [{ event: normalized, alternative: false }];
+    const matched = events.flatMap(({ event, alternative: sharedAlternative }, offset) => {
       const terms = event.match(/[\p{L}\p{N}]+/gu)?.filter((word) => !/^(?:a|an|the)$/u.test(word)) ?? [];
-      return terms.length ? [{ marker: condition, terms, ...(alternative || offset ? { alternative: true as const } : {}) }] : [];
+      return terms.length ? [{ marker: condition, terms, ...((!offset && alternative) || sharedAlternative ? { alternative: true as const } : {}) }] : [];
     });
+    if (coordination === "event-condition" && !time.test(condition) && /\beither\b[^,]+,\s*$/iu.test(text.slice(0, match.index))) {
+      common.push(...matched);
+      return [];
+    }
+    return matched;
   });
+  return combineTriggers(triggers, common);
 }
 
 export function eventLead(text: string, coordination: EventScope = false) {
-  const prefix = (coordination === "composition" ? eitherLeading : leading).exec(text)?.[0] ?? "";
+  const prefix = (typeof coordination === "string" ? eitherLeading : leading).exec(text)?.[0] ?? "";
   return { body: text.slice(prefix.length), fronted: eventTriggers(prefix, coordination) };
 }
 
@@ -77,7 +107,12 @@ export function eventPredicates(body: string, fronted: EventTrigger[], startsAct
   for (const boundary of body.matchAll(conjunction)) {
     const next = boundary.index + boundary[0].length;
     const rest = body.slice(next);
-    if ((coordination === "composition" && conditionStart.test(rest)) || !startsAction(rest)) continue;
+    if ((typeof coordination === "string" && conditionStart.test(rest)) || !startsAction(rest)) continue;
+    if (coordination === "event-condition" && boundary[0].trim().toLowerCase() === "and"
+      && startsSharedEvent(rest.toLowerCase())) {
+      const previous = eventTriggers(body.slice(start, boundary.index), coordination).at(-1);
+      if (previous && time.test(previous.marker)) continue;
+    }
     parts.push(body.slice(start, boundary.index).trim());
     start = next;
   }
@@ -97,7 +132,9 @@ export function eventNoun(trigger: EventTrigger) {
   return trigger.terms.length === 1 ? eventNouns.get(trigger.terms[0]!) : undefined;
 }
 
-export function explicitNominalEvent(terms: readonly string[]) {
+export function explicitNominalEvent(terms: readonly string[], postnominal = false) {
+  const leadingVerb = postnominal && terms[1] === "of" && terms.length > 2 ? eventNouns.get(terms[0]!) : undefined;
+  if (leadingVerb) return [leadingVerb, ...terms.slice(2)];
   const verb = terms.length > 1 ? eventNouns.get(terms.at(-1)!) : undefined;
   return verb ? [verb, ...terms.slice(0, -1)] : terms;
 }
