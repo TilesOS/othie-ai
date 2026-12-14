@@ -1,0 +1,65 @@
+{
+  "run": 46581137678,
+  "head_sha": "6ccd44ef6f631a581f5fef8ed7dff114131a876e",
+  "workflow": "Desktop verification",
+  "conclusion": "success",
+  "url": "https://github.com/TilesOS/othie-ai/actions/runs/46581137678",
+  "jobs": [
+    {
+      "id": 142415701247,
+      "name": "desktop (macos-15)",
+      "conclusion": "success",
+      "url": "https://github.com/TilesOS/othie-ai/actions/runs/46581137678/job/142415701247",
+      "steps": [
+        {
+          "name": "Run npm ci",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run typecheck",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run lint --workspace=@othie/website",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm test",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check Windows startup script syntax",
+          "conclusion": "skipped"
+        }
+      ]
+    },
+    {
+      "id": 142415701597,
+      "name": "desktop (windows-latest)",
+      "conclusion": "success",
+      "url": "https://github.com/TilesOS/othie-ai/actions/runs/46581137678/job/142415701597",
+      "steps": [
+        {
+          "name": "Run npm ci",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run typecheck",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run lint --workspace=@othie/website",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm test",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check Windows startup script syntax",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ]
+}

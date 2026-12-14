@@ -1,6 +1,6 @@
 # Othie verification
 
-Updated December 1, 2026 on macOS with Node.js 24.18.0. The October 14
+Updated December 14, 2026 on macOS with Node.js 24.18.0. The October 14
 combined verification ran on Linux with Node.js 24.19.0. Earlier model and native-host
 observations below were also recorded on macOS with Node.js 24.18.0. The deterministic suite uses
 synthetic documents and provider fixtures; it requires no model training or downloads.
@@ -9,10 +9,10 @@ synthetic documents and provider fixtures; it requires no model training or down
 
 | Check | Result |
 | --- | --- |
-| `npm ci --no-audit` | November 18 clean installation passes with the updated lockfile |
+| `npm ci --no-audit --no-fund` | December 14 clean installation passes with the updated lockfile |
 | `npm run build` | All workspaces pass and Next.js 16.4.6 exports the website routes |
 | `npm run typecheck` | All workspaces pass |
-| `npm test` | December 1 workspace run passes 348 deterministic tests and skips one opt-in real-model test |
+| `npm test` | December 14 workspace run passes 351 deterministic tests and skips one opt-in real-model test |
 | MCP/lifecycle/cross-host and latency tests within `npm test` | Eight engine process tests pass |
 | November 21 compiled hook latency evaluator, three repeats | 24/24 delivery and default 2,000 ms gates pass; parent process wall time 257–285 ms on the synthetic lexical workload |
 | Combined-history strict evaluator checks | Fresh engine 14/14, including stall controls; actual-default normal paths 8/8 |
@@ -79,6 +79,12 @@ synthetic documents and provider fixtures; it requires no model training or down
 | December 1 ShARC source-admission check | On 753 independently authored pairs, all three arms match meaningful-term overlap. They retain 238/251 relevant snippets and reject 418/502 irrelevant snippets. The structured action path is inactive. |
 | December 1 parser compatibility | Installed parser passes 30/30. Minimatch 11.0.10 with either the installed parser or canary 8.74.1-alpha.7 passes 28/30, with both astral filename decisions reversed. |
 | December 1 compiled hook latency, three repeats | 24/24 delivery and default 2,000 ms gates pass. Parent process wall time is 258–307 ms on the synthetic lexical workload. |
+| December 13 policy event condition evaluation | 1,496/1,496 frozen exact-evidence checks across 14 corpora and all nine matched pairs pass. Seven of 10 later probes pass, compared with four for composition. |
+| December 13 ShARC fallback comparison | Two exact terms reject 74/84 overlapping irrelevant test snippets and lose 37 relevant snippets. The event condition matcher is inactive throughout both splits. |
+| December 13 parser compatibility | The installed parser passes 30/30. Minimatch 11.0.13 passes 28/30 with the installed parser, stable 8.75.0 and canary 8.75.1-alpha.19. Both astral filename decisions still reverse. |
+| December 13 published desktop CI | `6ccd44e` passes install, typecheck, lint, and tests on macOS and Windows. Windows startup-script syntax passes. |
+| December 14 LanceDB storage compatibility | LanceDB 0.42.1 reopens a full-text and vector index seeded by 0.38.0, writes additional rows, and retrieves both old and new rows. |
+| December 14 compiled hook latency, three repeats | 24/24 delivery and default 2,000 ms gates pass. Parent process wall time is 269–389 ms on the synthetic lexical workload. |
 | November 10 prior-history CI inspection/retry | `ed3dcdb` passes Windows installation, typechecks, lint, tests and startup syntax; macOS cancelled without steps in both the initial run and one requested retry; macOS remains open |
 | November 2 prior-history CI inspection | `5937f7c` passes macOS and Windows installation, typechecks/tests and Windows startup syntax |
 | `npm run lint --workspace=@othie/website` | Pass |
@@ -89,9 +95,9 @@ synthetic documents and provider fixtures; it requires no model training or down
 | Fixed recorded-input applicability replay, three repeats | 96/96 valid decisions; eight queries vary; pre-packing diagnostics 23/32, 22/32, 21/32; 77/96 calls miss the hook deadline |
 | Recorded-input replay with actual 2,000 ms generation deadline | 7/32 valid responses; 25 failed attempts return without decisions around the deadline; pre-packing diagnostics 4/32; fails acceptance |
 | `git diff --check` | Pass |
-| `npm audit` and `npm audit --omit=dev` | November 27 refresh reports seven moderate development entries and zero production findings. Parser remediation still needs compatible file admission. |
+| `npm audit` and `npm audit --omit=dev` | December 14 audit of the updated lockfile reports seven moderate development entries and zero production findings. Parser remediation still needs compatible file admission. |
 
-The full suite comprises 199 engine, 30 shared-hook, 102 website, 10 Codex, and seven
+The full suite comprises 202 engine, 30 shared-hook, 102 website, 10 Codex, and seven
 Claude Code tests. Process tests require access to local Unix sockets or Windows named
 pipes; they were run with local socket access outside the restricted command sandbox.
 
@@ -1868,6 +1874,66 @@ parser and with canary 8.74.1-alpha.7. The installed parser and minimatch
 The November 27 audit remains the latest audit evidence.
 [Parser compatibility records](packages/engine/evaluation/records/2026-12-01/composition-followup/README.md#parser-compatibility)
 
+## December 13 policy event condition and ShARC follow-up
+
+The evaluation freezes the 13 later composition probes and adds 11 controls.
+It retains participial subject modifiers, recognizes postnominal event objects,
+extends shared temporal markers across conjunctive and disjunctive events, and
+applies a trailing prerequisite to both branches of explicit alternatives.
+
+In each export mode, positive recall and exact evidence improve from 16/32 to
+32/32, and no-ops improve from 12/16 to 16/16. Across all 14 corpora the
+candidate passes 1,496/1,496 exact-evidence checks, all nine matched pairs,
+and all 13 earlier probes in their original document set. The 13 historical
+output digests reproduce, including the comparison arms. Citations and the
+500-token cap pass throughout. The candidate passes seven of 10 later probes,
+compared with four for composition. It still misses a prerequisite shared by
+alternatives without “either” and a shared prerequisite with two conditions.
+It also admits a false positive by reading a gerund-shaped object noun as a
+new event. The same author prepared these fixtures and probes.
+[Event condition records](packages/engine/evaluation/records/2026-12-13/event-condition-followup/README.md)
+
+On the fixed ShARC test split, the two-term filter rejects 492/502 irrelevant
+snippets and retains 201/251 relevant ones. The baseline rejects 418/502 and
+retains 238/251. A filter with dev-derived term frequencies retains 218/251
+and rejects 473/502. Singular normalization reaches 240/251 recall and
+405/502 rejections. All variants trade recall for rejection. No pair in either
+split exercises structured action matching. Independent structured judgments
+remain open. [ShARC results](packages/engine/evaluation/records/2026-12-13/event-condition-followup/checks/sharc-fallback.json)
+
+Published desktop CI for `6ccd44e` verifies the November 29 coordination and
+December 1 composition commits on macOS and Windows. It also passes the
+Windows startup-script syntax check. The December 13 evaluation and later
+dependency changes still need published CI.
+[Published run](https://github.com/TilesOS/othie-ai/actions/runs/46581137678) ·
+[Job records](packages/engine/evaluation/records/2026-12-13/event-condition-followup/checks/ci-6ccd44e.json)
+
+Minimatch 11.0.13 reproduces both astral filename reversals with the installed
+parser, stable 8.75.0, and canary 8.75.1-alpha.19. The installed parser with
+minimatch 10.2.6 passes all 30 judgments. The parser edition in the workspace
+retains its existing minimatch dependency.
+[Parser compatibility records](packages/engine/evaluation/records/2026-12-13/event-condition-followup/README.md#parser-compatibility)
+
+## December 14 production dependency follow-up
+
+The production audit of the prior lockfile flagged `cross-spawn` and the
+optional `tar` dependency. `cross-spawn` moves to 7.1.2 within the existing
+dependency ranges. A trial `tar` 8.1.8 override fails ONNX Runtime 1.19.2's
+archive streaming call. LanceDB 0.42.1 brings in ONNX Runtime 1.30.0 through
+its upstream dependency graph and removes `tar` from the lockfile.
+[Cross-spawn advisory](https://github.com/advisories/GHSA-w3gc-668g-rf8f) ·
+[Tar advisory](https://github.com/advisories/GHSA-25mm-r35j-6hgm)
+
+A clean installation passes. A macOS storage probe reopens a full-text and
+vector index written by LanceDB 0.38.0, appends new records, and retrieves old
+and new records through the engine. The updated production audit returns zero
+findings. The full audit retains seven moderate development entries on the
+TypeScript ESLint dependency chain. Build, typecheck, website lint, and 351
+deterministic tests pass with the new lockfile. The 14-corpus replay reproduces
+all 1,496 exact-evidence results and the archived comparison digests.
+[Storage probe](packages/engine/evaluation/records/2026-12-13/event-condition-followup/checks/lance-upgrade.json) ·
+[Audit results](packages/engine/evaluation/records/2026-12-13/event-condition-followup/checks/dependency-audit.json)
+
 ## Remaining acceptance work
 
 - Resolve the remaining minimatch 10.2.6 development dependency under the TypeScript
@@ -1877,11 +1943,13 @@ The November 27 audit remains the latest audit evidence.
   11.0.9. The November 25 canary 8.74.1-alpha.2 and November 26 canary
   8.74.1-alpha.7 reproduce the same two reversed astral filename admission decisions.
   The December 1 check reproduces both reversals with minimatch 11.0.10
-  under both the installed parser and the same canary. Version 10.2.6 remains
-  the newest minimatch 10.x release.
+  under both the installed parser and the same canary. The December 13
+  comparison with minimatch 11.0.13 also reproduces both reversals under the
+  installed, stable, and canary parsers. Version 10.2.6 remains the newest
+  minimatch 10.x release.
   Preserve file-admission behavior or explicitly review the change before
-  adopting it. The full audit retains seven moderate development
-  entries after the Next.js patch. The production audit reports zero findings.
+  adopting it. The December 14 full audit retains seven moderate development
+  entries. The production audit of the updated lockfile reports zero findings.
   November 7 traces establish level-one-only calls and prior globstar rejection
   on the checked parser path, plus an inactive branch under current website lint;
   these guards refine exposure assessment without clearing the package finding.
@@ -1895,9 +1963,8 @@ The November 27 audit remains the latest audit evidence.
   comparisons narrow the failure to developer-message handling in the installed
   provider/model combination; provider conversion versus model internals remains unresolved.
 - Complete native Windows host and logon-startup acceptance. The published
-  desktop matrix passes through `5ef161a`, including the November 27 trigger
-  and event evaluators. The November 29 coordination and December 1
-  composition revisions still need published CI.
+  desktop matrix passes through `6ccd44e`, including the coordination and
+  composition evaluators. The December 13 follow-up still needs published CI.
 - A larger benchmark using production-scale repositories, dependency changes and
   additional models. The constrained-tool baseline, seven-case native pilot and
   two-repeat miniature multi-file corpus are recorded, but support no general
@@ -2039,6 +2106,14 @@ The November 27 audit remains the latest audit evidence.
   on independent questions with overlapping irrelevant sources. Retain
   ShARC as a fixed comparison and use separately authored policy requests
   with structured action judgments to check coordination transfer.
+  The event condition comparison passes 14 frozen corpora and the 13
+  composition probes. Freeze its 10 later probes. Test noun and event roles
+  within shared-marker lists, prerequisites on alternatives that omit
+  “either,” and multiple conditions on a shared prerequisite. Preserve
+  examples where each branch has its own prerequisite. Two-term and
+  frequency filters on ShARC improve rejection while losing relevant
+  snippets. Compare an admission rule that uses a question's subject in
+  context and preserves recall on the fixed dev and test splits.
   Source-revision overfetch recovers the three known short-query candidate gaps in the
   fixed fixtures but still fails semantic recall and latency acceptance. Next improve
   semantic scope without trading away qualifiers or opposing requirements, preserve

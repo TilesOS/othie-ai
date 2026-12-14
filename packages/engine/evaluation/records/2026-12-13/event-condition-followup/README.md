@@ -1,6 +1,6 @@
 # Policy event condition evaluation
 
-Recorded December 13, 2026 on macOS with Node.js 24.18.0. Commit `90f2593`
+Recorded December 13–14, 2026 on macOS with Node.js 24.18.0. Commit `90f2593`
 freezes 19 synthetic documents and 24 prompts, including all 13 December 1
 admission probes. Commit `37b414c` adds the evaluation-only event condition
 arm. It keeps participial modifiers in passive subjects, binds objects
@@ -56,6 +56,45 @@ snippets while recovering one. Singular normalization recovers two relevant
 snippets and admits 13 new irrelevant snippets. Every variant trades recall
 against rejection, so fallback acceptance remains open. [Run record](checks/sharc-fallback.json)
 
+## Parser compatibility
+
+The installed TypeScript ESLint parser 8.70.0 and minimatch 10.2.6 pass all
+30 project-service filename admission controls. Minimatch 11.0.13 scores
+28/30 with the installed parser, parser 8.75.0, and canary 8.75.1-alpha.19.
+All three substitutions reverse both astral filename decisions. The newer
+parsers use TypeScript 6.0.3 in the isolated runs. The workspace keeps the
+existing parser and matcher.
+[Installed parser](checks/parser-baseline.json) · [Isolated matcher](checks/parser-minimatch.json) ·
+[Stable parser](checks/parser-stable.json) · [Canary parser](checks/parser-canary.json)
+
+## Desktop verification
+
+Published GitHub Actions for `6ccd44e` passes clean install, typecheck, lint,
+and tests on macOS 15 and Windows. Windows startup syntax also passes.
+The December 13–14 commits still need published desktop CI.
+[Published run](https://github.com/TilesOS/othie-ai/actions/runs/46581137678) · [Job records](checks/ci-6ccd44e.json)
+
+The compiled hook baseline passes all 24 delivery and 2,000 ms deadline
+checks over three repeats with 269–389 ms parent process wall time. Native-host
+latency acceptance remains open.
+[Compiled adapter results](checks/default-latency.json)
+
+## Production dependency verification
+
+The prior lockfile's production audit reports a critical entry for
+`cross-spawn` and a high entry for `tar`. The lockfile moves `cross-spawn`
+to 7.1.2. LanceDB 0.42.1 brings in ONNX Runtime 1.30.0, whose installer uses
+`adm-zip`, and the new lockfile drops `tar`. A trial substitution of `tar`
+8.1.8 failed the valid archive probe with ONNX Runtime 1.19.2's streaming API.
+[Cross-spawn advisory](https://github.com/advisories/GHSA-w3gc-668g-rf8f) ·
+[Tar advisory](https://github.com/advisories/GHSA-25mm-r35j-6hgm)
+
+The clean install passes, and a macOS probe retrieves both old and new
+full-text and vector rows after opening an index created with LanceDB 0.38.0.
+The production audit reports zero findings. The full audit reports seven
+moderate development entries on the TypeScript ESLint chain.
+[Storage probe results](checks/lance-upgrade.json) · [Audit results](checks/dependency-audit.json)
+
 ## Replay
 
 ```sh
@@ -84,3 +123,22 @@ done
 node packages/engine/evaluation/records/2026-12-13/event-condition-followup/probe-sharc-fallback.mjs \
   "$sharc_dir/sharc_dev.json" "$sharc_dir/sharc_test.json"
 ```
+
+```sh
+record=packages/engine/evaluation/records/2026-12-13/event-condition-followup
+for parser in 8.75.0 8.75.1-alpha.19; do
+  parser_dir=$(mktemp -d)
+  npm install --prefix "$parser_dir" --ignore-scripts --no-audit --no-fund --save-exact \
+    minimatch@11.0.13 "@typescript-eslint/parser@$parser" typescript@6.0.3
+  node "$record/../../2026-12-01/composition-followup/probe-parser-canary.mjs" "$parser_dir"
+done
+node "$record/../../2026-11-06/parser-glob-followup/probe-parser.mjs" baseline
+node "$record/../../2026-11-06/parser-glob-followup/probe-parser.mjs" candidate "$parser_dir"
+```
+
+The stable, canary, and isolated matcher commands exit 1 for the two mismatches.
+
+Run `probe-lance-upgrade.mjs seed` from a built checkout with LanceDB 0.38.0
+and a fresh temporary directory. Run the same probe with `reopen` and that
+directory after installing 0.42.1. The archive probe `probe-onnx-tar.mjs`
+records behavior on the corresponding older ONNX Runtime installation.
