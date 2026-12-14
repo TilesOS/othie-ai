@@ -1,0 +1,197 @@
+{
+  "protocol": "sharc-fallback-comparison-v1",
+  "input": "Distinct question/snippet pairs with empty scenario and history. Score only Irrelevant as a no-op.",
+  "selection": "Fixed comparisons. Selective arm accepts two inflected matches or one term appearing in at most 5% of dev-only snippets. Unseen terms have frequency zero. No label enters the frequency calculation.",
+  "frequency_snippets": 68,
+  "duplicate_pairs_across_splits": 0,
+  "scores": {
+    "dev": {
+      "split_sha256": "0eec74dd58bedab89d52eb1cc9eb0282196c890c49fad72fd31d7682e15b590b",
+      "instances": 2270,
+      "unique_context_free_pairs": 207,
+      "decisions_sha256": "b8f40a930346b01cee6d11437b4c0fee50bd2029bfc731200c4f31fc9956d7b2",
+      "structured_action_pairs": 0,
+      "candidate_disagreements_with_lexical_overlap": 0,
+      "strategies": {
+        "lexical-overlap": {
+          "recall": {
+            "correct": 69,
+            "total": 69
+          },
+          "no_op": {
+            "correct": 118,
+            "total": 138
+          },
+          "overlapping_no_op": {
+            "correct": 0,
+            "total": 20
+          },
+          "exact_mixed_questions": {
+            "correct": 7,
+            "total": 9
+          },
+          "lost_relevant": 0,
+          "recovered_relevant": 0,
+          "newly_admitted_irrelevant": 0
+        },
+        "two-exact-terms": {
+          "recall": {
+            "correct": 56,
+            "total": 69
+          },
+          "no_op": {
+            "correct": 134,
+            "total": 138
+          },
+          "overlapping_no_op": {
+            "correct": 16,
+            "total": 20
+          },
+          "exact_mixed_questions": {
+            "correct": 9,
+            "total": 9
+          },
+          "lost_relevant": 13,
+          "recovered_relevant": 0,
+          "newly_admitted_irrelevant": 0
+        },
+        "inflected-overlap": {
+          "recall": {
+            "correct": 69,
+            "total": 69
+          },
+          "no_op": {
+            "correct": 116,
+            "total": 138
+          },
+          "overlapping_no_op": {
+            "correct": 0,
+            "total": 20
+          },
+          "exact_mixed_questions": {
+            "correct": 7,
+            "total": 9
+          },
+          "lost_relevant": 0,
+          "recovered_relevant": 0,
+          "newly_admitted_irrelevant": 2
+        },
+        "selective-inflected-overlap": {
+          "recall": {
+            "correct": 63,
+            "total": 69
+          },
+          "no_op": {
+            "correct": 133,
+            "total": 138
+          },
+          "overlapping_no_op": {
+            "correct": 15,
+            "total": 20
+          },
+          "exact_mixed_questions": {
+            "correct": 9,
+            "total": 9
+          },
+          "lost_relevant": 6,
+          "recovered_relevant": 0,
+          "newly_admitted_irrelevant": 0
+        }
+      }
+    },
+    "test": {
+      "split_sha256": "eeef242e769576c9fb1f66063cebffe20d593a846c214430da8d9178e41a604e",
+      "instances": 8276,
+      "unique_context_free_pairs": 753,
+      "decisions_sha256": "e1233ab4907d2e6ff8fe2dcbb7825d4403ed40fb8bccc7bbe7e364b5566eb69b",
+      "structured_action_pairs": 0,
+      "candidate_disagreements_with_lexical_overlap": 0,
+      "strategies": {
+        "lexical-overlap": {
+          "recall": {
+            "correct": 238,
+            "total": 251
+          },
+          "no_op": {
+            "correct": 418,
+            "total": 502
+          },
+          "overlapping_no_op": {
+            "correct": 0,
+            "total": 84
+          },
+          "exact_mixed_questions": {
+            "correct": 60,
+            "total": 86
+          },
+          "lost_relevant": 0,
+          "recovered_relevant": 0,
+          "newly_admitted_irrelevant": 0
+        },
+        "two-exact-terms": {
+          "recall": {
+            "correct": 201,
+            "total": 251
+          },
+          "no_op": {
+            "correct": 492,
+            "total": 502
+          },
+          "overlapping_no_op": {
+            "correct": 74,
+            "total": 84
+          },
+          "exact_mixed_questions": {
+            "correct": 67,
+            "total": 86
+          },
+          "lost_relevant": 37,
+          "recovered_relevant": 0,
+          "newly_admitted_irrelevant": 0
+        },
+        "inflected-overlap": {
+          "recall": {
+            "correct": 240,
+            "total": 251
+          },
+          "no_op": {
+            "correct": 405,
+            "total": 502
+          },
+          "overlapping_no_op": {
+            "correct": 0,
+            "total": 84
+          },
+          "exact_mixed_questions": {
+            "correct": 56,
+            "total": 86
+          },
+          "lost_relevant": 0,
+          "recovered_relevant": 2,
+          "newly_admitted_irrelevant": 13
+        },
+        "selective-inflected-overlap": {
+          "recall": {
+            "correct": 218,
+            "total": 251
+          },
+          "no_op": {
+            "correct": 473,
+            "total": 502
+          },
+          "overlapping_no_op": {
+            "correct": 58,
+            "total": 84
+          },
+          "exact_mixed_questions": {
+            "correct": 65,
+            "total": 86
+          },
+          "lost_relevant": 21,
+          "recovered_relevant": 1,
+          "newly_admitted_irrelevant": 3
+        }
+      }
+    }
+  }
+}
