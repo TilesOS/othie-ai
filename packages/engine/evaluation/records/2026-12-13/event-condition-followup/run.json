@@ -1,0 +1,2546 @@
+{
+  "protocol": "scope-event-condition-v1",
+  "fixture_revision": "90f2593",
+  "source_revision": "37b414c",
+  "corpora": {
+    "qualified-bindings": {
+      "fixture_sha256": "6c40036709f097cdc9564b1e99cb2dab0de27b96aa77669e0885505a027df638",
+      "composition_sha256": "60335b937cf57ad575f590876029246fe1d71200f4eedd659bb8a88771934198",
+      "event_condition_sha256": "85d1dacc26b5e7ba3e3a878badef463c308a1356fc852f06c5ced61266c0c1ae",
+      "exact": 360,
+      "rows": 360,
+      "scores": [
+        {
+          "mode": "excerpts",
+          "strategy": "request-composition",
+          "positive": {
+            "correct": 98,
+            "total": 98
+          },
+          "no_op": {
+            "correct": 82,
+            "total": 82
+          },
+          "combined": {
+            "correct": 180,
+            "total": 180
+          },
+          "positive_exact": {
+            "correct": 98,
+            "total": 98
+          },
+          "positive_with_additional_sources": {
+            "count": 0,
+            "total": 98
+          },
+          "positive_source_precision": {
+            "relevant": 120,
+            "retrieved": 120
+          },
+          "citations_exact": true,
+          "caps_passed": true,
+          "gates": {
+            "positive_recall": true,
+            "positive_exact": true,
+            "no_op": true,
+            "citations_exact": true,
+            "token_caps": true,
+            "accepted": true
+          }
+        },
+        {
+          "mode": "rules_only",
+          "strategy": "request-composition",
+          "positive": {
+            "correct": 98,
+            "total": 98
+          },
+          "no_op": {
+            "correct": 82,
+            "total": 82
+          },
+          "combined": {
+            "correct": 180,
+            "total": 180
+          },
+          "positive_exact": {
+            "correct": 98,
+            "total": 98
+          },
+          "positive_with_additional_sources": {
+            "count": 0,
+            "total": 98
+          },
+          "positive_source_precision": {
+            "relevant": 120,
+            "retrieved": 120
+          },
+          "citations_exact": true,
+          "caps_passed": true,
+          "gates": {
+            "positive_recall": true,
+            "positive_exact": true,
+            "no_op": true,
+            "citations_exact": true,
+            "token_caps": true,
+            "accepted": true
+          }
+        },
+        {
+          "mode": "excerpts",
+          "strategy": "request-event-condition",
+          "positive": {
+            "correct": 98,
+            "total": 98
+          },
+          "no_op": {
+            "correct": 82,
+            "total": 82
+          },
+          "combined": {
+            "correct": 180,
+            "total": 180
+          },
+          "positive_exact": {
+            "correct": 98,
+            "total": 98
+          },
+          "positive_with_additional_sources": {
+            "count": 0,
+            "total": 98
+          },
+          "positive_source_precision": {
+            "relevant": 120,
+            "retrieved": 120
+          },
+          "citations_exact": true,
+          "caps_passed": true,
+          "gates": {
+            "positive_recall": true,
+            "positive_exact": true,
+            "no_op": true,
+            "citations_exact": true,
+            "token_caps": true,
+            "accepted": true
+          }
+        },
+        {
+          "mode": "rules_only",
+          "strategy": "request-event-condition",
+          "positive": {
+            "correct": 98,
+            "total": 98
+          },
+          "no_op": {
+            "correct": 82,
+            "total": 82
+          },
+          "combined": {
+            "correct": 180,
+            "total": 180
+          },
+          "positive_exact": {
+            "correct": 98,
+            "total": 98
+          },
+          "positive_with_additional_sources": {
+            "count": 0,
+            "total": 98
+          },
+          "positive_source_precision": {
+            "relevant": 120,
+            "retrieved": 120
+          },
+          "citations_exact": true,
+          "caps_passed": true,
+          "gates": {
+            "positive_recall": true,
+            "positive_exact": true,
+            "no_op": true,
+            "citations_exact": true,
+            "token_caps": true,
+            "accepted": true
+          }
+        }
+      ]
+    },
+    "scope-transfer": {
+      "fixture_sha256": "b75e3cd14868c0ef9cec37ceede352a5f153676b384ec687d89d9b3c2a7f952f",
+      "composition_sha256": "cc98548052dd5380deed29a727638e119930d4afb42f1cfa2801dab5284cf7ff",
+      "event_condition_sha256": "de3045d78c5b5043da055c60df28b388a872e138fba96530bf5255315c9557a8",
+      "exact": 120,
+      "rows": 120,
+      "scores": [
+        {
+          "mode": "excerpts",
+          "strategy": "request-composition",
+          "positive": {
+            "correct": 34,
+            "total": 34
+          },
+          "no_op": {
+            "correct": 26,
+            "total": 26
+          },
+          "combined": {
+            "correct": 60,
+            "total": 60
+          },
+          "positive_exact": {
+            "correct": 34,
+            "total": 34
+          },
+          "positive_with_additional_sources": {
+            "count": 0,
+            "total": 34
+          },
+          "positive_source_precision": {
+            "relevant": 42,
+            "retrieved": 42
+          },
+          "citations_exact": true,
+          "caps_passed": true,
+          "gates": {
+            "positive_recall": true,
+            "positive_exact": true,
+            "no_op": true,
+            "citations_exact": true,
+            "token_caps": true,
+            "accepted": true
+          }
+        },
+        {
+          "mode": "rules_only",
+          "strategy": "request-composition",
+          "positive": {
+            "correct": 34,
+            "total": 34
+          },
+          "no_op": {
+            "correct": 26,
+            "total": 26
+          },
+          "combined": {
+            "correct": 60,
+            "total": 60
+          },
+          "positive_exact": {
+            "correct": 34,
+            "total": 34
+          },
+          "positive_with_additional_sources": {
+            "count": 0,
+            "total": 34
+          },
+          "positive_source_precision": {
+            "relevant": 42,
+            "retrieved": 42
+          },
+          "citations_exact": true,
+          "caps_passed": true,
+          "gates": {
+            "positive_recall": true,
+            "positive_exact": true,
+            "no_op": true,
+            "citations_exact": true,
+            "token_caps": true,
+            "accepted": true
+          }
+        },
+        {
+          "mode": "excerpts",
+          "strategy": "request-event-condition",
+          "positive": {
+            "correct": 34,
+            "total": 34
+          },
+          "no_op": {
+            "correct": 26,
+            "total": 26
+          },
+          "combined": {
+            "correct": 60,
+            "total": 60
+          },
+          "positive_exact": {
+            "correct": 34,
+            "total": 34
+          },
+          "positive_with_additional_sources": {
+            "count": 0,
+            "total": 34
+          },
+          "positive_source_precision": {
+            "relevant": 42,
+            "retrieved": 42
+          },
+          "citations_exact": true,
+          "caps_passed": true,
+          "gates": {
+            "positive_recall": true,
+            "positive_exact": true,
+            "no_op": true,
+            "citations_exact": true,
+            "token_caps": true,
+            "accepted": true
+          }
+        },
+        {
+          "mode": "rules_only",
+          "strategy": "request-event-condition",
+          "positive": {
+            "correct": 34,
+            "total": 34
+          },
+          "no_op": {
+            "correct": 26,
+            "total": 26
+          },
+          "combined": {
+            "correct": 60,
+            "total": 60
+          },
+          "positive_exact": {
+            "correct": 34,
+            "total": 34
+          },
+          "positive_with_additional_sources": {
+            "count": 0,
+            "total": 34
+          },
+          "positive_source_precision": {
+            "relevant": 42,
+            "retrieved": 42
+          },
+          "citations_exact": true,
+          "caps_passed": true,
+          "gates": {
+            "positive_recall": true,
+            "positive_exact": true,
+            "no_op": true,
+            "citations_exact": true,
+            "token_caps": true,
+            "accepted": true
+          }
+        }
+      ]
+    },
+    "scope-reference": {
+      "fixture_sha256": "c5b52aafb4db9ecb27daadd08ad2cb58d467beab3e6b41b17ee274248e7e4aef",
+      "composition_sha256": "89abb5476eefa93da29a6dd7041644a4cad186f0fca3716f0baf879fc86cd8df",
+      "event_condition_sha256": "f81f6018304f9bd471749cfe348f8fad54cb23c1e610d4f7da7bc3d48b8f76a3",
+      "exact": 80,
+      "rows": 80,
+      "scores": [
+        {
+          "mode": "excerpts",
+          "strategy": "request-composition",
+          "positive": {
+            "correct": 24,
+            "total": 24
+          },
+          "no_op": {
+            "correct": 16,
+            "total": 16
+          },
+          "combined": {
+            "correct": 40,
+            "total": 40
+          },
+          "positive_exact": {
+            "correct": 24,
+            "total": 24
+          },
+          "positive_with_additional_sources": {
+            "count": 0,
+            "total": 24
+          },
+          "positive_source_precision": {
+            "relevant": 36,
+            "retrieved": 36
+          },
+          "citations_exact": true,
+          "caps_passed": true,
+          "gates": {
+            "positive_recall": true,
+            "positive_exact": true,
+            "no_op": true,
+            "citations_exact": true,
+            "token_caps": true,
+            "accepted": true
+          }
+        },
+        {
+          "mode": "rules_only",
+          "strategy": "request-composition",
+          "positive": {
+            "correct": 24,
+            "total": 24
+          },
+          "no_op": {
+            "correct": 16,
+            "total": 16
+          },
+          "combined": {
+            "correct": 40,
+            "total": 40
+          },
+          "positive_exact": {
+            "correct": 24,
+            "total": 24
+          },
+          "positive_with_additional_sources": {
+            "count": 0,
+            "total": 24
+          },
+          "positive_source_precision": {
+            "relevant": 36,
+            "retrieved": 36
+          },
+          "citations_exact": true,
+          "caps_passed": true,
+          "gates": {
+            "positive_recall": true,
+            "positive_exact": true,
+            "no_op": true,
+            "citations_exact": true,
+            "token_caps": true,
+            "accepted": true
+          }
+        },
+        {
+          "mode": "excerpts",
+          "strategy": "request-event-condition",
+          "positive": {
+            "correct": 24,
+            "total": 24
+          },
+          "no_op": {
+            "correct": 16,
+            "total": 16
+          },
+          "combined": {
+            "correct": 40,
+            "total": 40
+          },
+          "positive_exact": {
+            "correct": 24,
+            "total": 24
+          },
+          "positive_with_additional_sources": {
+            "count": 0,
+            "total": 24
+          },
+          "positive_source_precision": {
+            "relevant": 36,
+            "retrieved": 36
+          },
+          "citations_exact": true,
+          "caps_passed": true,
+          "gates": {
+            "positive_recall": true,
+            "positive_exact": true,
+            "no_op": true,
+            "citations_exact": true,
+            "token_caps": true,
+            "accepted": true
+          }
+        },
+        {
+          "mode": "rules_only",
+          "strategy": "request-event-condition",
+          "positive": {
+            "correct": 24,
+            "total": 24
+          },
+          "no_op": {
+            "correct": 16,
+            "total": 16
+          },
+          "combined": {
+            "correct": 40,
+            "total": 40
+          },
+          "positive_exact": {
+            "correct": 24,
+            "total": 24
+          },
+          "positive_with_additional_sources": {
+            "count": 0,
+            "total": 24
+          },
+          "positive_source_precision": {
+            "relevant": 36,
+            "retrieved": 36
+          },
+          "citations_exact": true,
+          "caps_passed": true,
+          "gates": {
+            "positive_recall": true,
+            "positive_exact": true,
+            "no_op": true,
+            "citations_exact": true,
+            "token_caps": true,
+            "accepted": true
+          }
+        }
+      ]
+    },
+    "scope-contrast": {
+      "fixture_sha256": "d8df8117f2755b42f0d9515b590168e9e18c1630196ec79fd47651cf20da4d76",
+      "composition_sha256": "015982ebbb9d186c9a0d5f63ca1444a4fe12be5af920d3b58de4ed780d00ad2f",
+      "event_condition_sha256": "54db271c5a9d3473c30ab9411ecc42c7630e9590b398c1087b24fb66f7f08c95",
+      "exact": 72,
+      "rows": 72,
+      "scores": [
+        {
+          "mode": "excerpts",
+          "strategy": "request-composition",
+          "positive": {
+            "correct": 20,
+            "total": 20
+          },
+          "no_op": {
+            "correct": 16,
+            "total": 16
+          },
+          "combined": {
+            "correct": 36,
+            "total": 36
+          },
+          "positive_exact": {
+            "correct": 20,
+            "total": 20
+          },
+          "positive_with_additional_sources": {
+            "count": 0,
+            "total": 20
+          },
+          "positive_source_precision": {
+            "relevant": 26,
+            "retrieved": 26
+          },
+          "citations_exact": true,
+          "caps_passed": true,
+          "gates": {
+            "positive_recall": true,
+            "positive_exact": true,
+            "no_op": true,
+            "citations_exact": true,
+            "token_caps": true,
+            "accepted": true
+          }
+        },
+        {
+          "mode": "rules_only",
+          "strategy": "request-composition",
+          "positive": {
+            "correct": 20,
+            "total": 20
+          },
+          "no_op": {
+            "correct": 16,
+            "total": 16
+          },
+          "combined": {
+            "correct": 36,
+            "total": 36
+          },
+          "positive_exact": {
+            "correct": 20,
+            "total": 20
+          },
+          "positive_with_additional_sources": {
+            "count": 0,
+            "total": 20
+          },
+          "positive_source_precision": {
+            "relevant": 26,
+            "retrieved": 26
+          },
+          "citations_exact": true,
+          "caps_passed": true,
+          "gates": {
+            "positive_recall": true,
+            "positive_exact": true,
+            "no_op": true,
+            "citations_exact": true,
+            "token_caps": true,
+            "accepted": true
+          }
+        },
+        {
+          "mode": "excerpts",
+          "strategy": "request-event-condition",
+          "positive": {
+            "correct": 20,
+            "total": 20
+          },
+          "no_op": {
+            "correct": 16,
+            "total": 16
+          },
+          "combined": {
+            "correct": 36,
+            "total": 36
+          },
+          "positive_exact": {
+            "correct": 20,
+            "total": 20
+          },
+          "positive_with_additional_sources": {
+            "count": 0,
+            "total": 20
+          },
+          "positive_source_precision": {
+            "relevant": 26,
+            "retrieved": 26
+          },
+          "citations_exact": true,
+          "caps_passed": true,
+          "gates": {
+            "positive_recall": true,
+            "positive_exact": true,
+            "no_op": true,
+            "citations_exact": true,
+            "token_caps": true,
+            "accepted": true
+          }
+        },
+        {
+          "mode": "rules_only",
+          "strategy": "request-event-condition",
+          "positive": {
+            "correct": 20,
+            "total": 20
+          },
+          "no_op": {
+            "correct": 16,
+            "total": 16
+          },
+          "combined": {
+            "correct": 36,
+            "total": 36
+          },
+          "positive_exact": {
+            "correct": 20,
+            "total": 20
+          },
+          "positive_with_additional_sources": {
+            "count": 0,
+            "total": 20
+          },
+          "positive_source_precision": {
+            "relevant": 26,
+            "retrieved": 26
+          },
+          "citations_exact": true,
+          "caps_passed": true,
+          "gates": {
+            "positive_recall": true,
+            "positive_exact": true,
+            "no_op": true,
+            "citations_exact": true,
+            "token_caps": true,
+            "accepted": true
+          }
+        }
+      ]
+    },
+    "scope-request": {
+      "fixture_sha256": "0a2548409e940d19324f5b54d8449eb73f7ef5e5f688fd0042c53e1601dd2dcf",
+      "composition_sha256": "0b12dc4303ac42d14351d9381947dc81341001ccb5820a4224c6b8940ac27849",
+      "event_condition_sha256": "d0eed93e8c256a1fca8754a49c6f633f475efaecf1e77f59f35d2a36df4e8430",
+      "exact": 72,
+      "rows": 72,
+      "scores": [
+        {
+          "mode": "excerpts",
+          "strategy": "request-composition",
+          "positive": {
+            "correct": 26,
+            "total": 26
+          },
+          "no_op": {
+            "correct": 10,
+            "total": 10
+          },
+          "combined": {
+            "correct": 36,
+            "total": 36
+          },
+          "positive_exact": {
+            "correct": 26,
+            "total": 26
+          },
+          "positive_with_additional_sources": {
+            "count": 0,
+            "total": 26
+          },
+          "positive_source_precision": {
+            "relevant": 32,
+            "retrieved": 32
+          },
+          "citations_exact": true,
+          "caps_passed": true,
+          "gates": {
+            "positive_recall": true,
+            "positive_exact": true,
+            "no_op": true,
+            "citations_exact": true,
+            "token_caps": true,
+            "accepted": true
+          }
+        },
+        {
+          "mode": "rules_only",
+          "strategy": "request-composition",
+          "positive": {
+            "correct": 26,
+            "total": 26
+          },
+          "no_op": {
+            "correct": 10,
+            "total": 10
+          },
+          "combined": {
+            "correct": 36,
+            "total": 36
+          },
+          "positive_exact": {
+            "correct": 26,
+            "total": 26
+          },
+          "positive_with_additional_sources": {
+            "count": 0,
+            "total": 26
+          },
+          "positive_source_precision": {
+            "relevant": 32,
+            "retrieved": 32
+          },
+          "citations_exact": true,
+          "caps_passed": true,
+          "gates": {
+            "positive_recall": true,
+            "positive_exact": true,
+            "no_op": true,
+            "citations_exact": true,
+            "token_caps": true,
+            "accepted": true
+          }
+        },
+        {
+          "mode": "excerpts",
+          "strategy": "request-event-condition",
+          "positive": {
+            "correct": 26,
+            "total": 26
+          },
+          "no_op": {
+            "correct": 10,
+            "total": 10
+          },
+          "combined": {
+            "correct": 36,
+            "total": 36
+          },
+          "positive_exact": {
+            "correct": 26,
+            "total": 26
+          },
+          "positive_with_additional_sources": {
+            "count": 0,
+            "total": 26
+          },
+          "positive_source_precision": {
+            "relevant": 32,
+            "retrieved": 32
+          },
+          "citations_exact": true,
+          "caps_passed": true,
+          "gates": {
+            "positive_recall": true,
+            "positive_exact": true,
+            "no_op": true,
+            "citations_exact": true,
+            "token_caps": true,
+            "accepted": true
+          }
+        },
+        {
+          "mode": "rules_only",
+          "strategy": "request-event-condition",
+          "positive": {
+            "correct": 26,
+            "total": 26
+          },
+          "no_op": {
+            "correct": 10,
+            "total": 10
+          },
+          "combined": {
+            "correct": 36,
+            "total": 36
+          },
+          "positive_exact": {
+            "correct": 26,
+            "total": 26
+          },
+          "positive_with_additional_sources": {
+            "count": 0,
+            "total": 26
+          },
+          "positive_source_precision": {
+            "relevant": 32,
+            "retrieved": 32
+          },
+          "citations_exact": true,
+          "caps_passed": true,
+          "gates": {
+            "positive_recall": true,
+            "positive_exact": true,
+            "no_op": true,
+            "citations_exact": true,
+            "token_caps": true,
+            "accepted": true
+          }
+        }
+      ]
+    },
+    "scope-subject": {
+      "fixture_sha256": "e2e429b65b3c77f5e1e9f96ae95715829cdb8f8c55fea7f926f5de37a5cb66bd",
+      "composition_sha256": "1f98b23731e4d6b3dc8aec1c9d54bf9a8d0fe51963ebcfb6cf684b98ea987823",
+      "event_condition_sha256": "afdfa45661c162a5177889577b14ccd957f58adfd96e51ba944f0caace72b1d4",
+      "exact": 72,
+      "rows": 72,
+      "scores": [
+        {
+          "mode": "excerpts",
+          "strategy": "request-composition",
+          "positive": {
+            "correct": 28,
+            "total": 28
+          },
+          "no_op": {
+            "correct": 8,
+            "total": 8
+          },
+          "combined": {
+            "correct": 36,
+            "total": 36
+          },
+          "positive_exact": {
+            "correct": 28,
+            "total": 28
+          },
+          "positive_with_additional_sources": {
+            "count": 0,
+            "total": 28
+          },
+          "positive_source_precision": {
+            "relevant": 38,
+            "retrieved": 38
+          },
+          "citations_exact": true,
+          "caps_passed": true,
+          "gates": {
+            "positive_recall": true,
+            "positive_exact": true,
+            "no_op": true,
+            "citations_exact": true,
+            "token_caps": true,
+            "accepted": true
+          }
+        },
+        {
+          "mode": "rules_only",
+          "strategy": "request-composition",
+          "positive": {
+            "correct": 28,
+            "total": 28
+          },
+          "no_op": {
+            "correct": 8,
+            "total": 8
+          },
+          "combined": {
+            "correct": 36,
+            "total": 36
+          },
+          "positive_exact": {
+            "correct": 28,
+            "total": 28
+          },
+          "positive_with_additional_sources": {
+            "count": 0,
+            "total": 28
+          },
+          "positive_source_precision": {
+            "relevant": 38,
+            "retrieved": 38
+          },
+          "citations_exact": true,
+          "caps_passed": true,
+          "gates": {
+            "positive_recall": true,
+            "positive_exact": true,
+            "no_op": true,
+            "citations_exact": true,
+            "token_caps": true,
+            "accepted": true
+          }
+        },
+        {
+          "mode": "excerpts",
+          "strategy": "request-event-condition",
+          "positive": {
+            "correct": 28,
+            "total": 28
+          },
+          "no_op": {
+            "correct": 8,
+            "total": 8
+          },
+          "combined": {
+            "correct": 36,
+            "total": 36
+          },
+          "positive_exact": {
+            "correct": 28,
+            "total": 28
+          },
+          "positive_with_additional_sources": {
+            "count": 0,
+            "total": 28
+          },
+          "positive_source_precision": {
+            "relevant": 38,
+            "retrieved": 38
+          },
+          "citations_exact": true,
+          "caps_passed": true,
+          "gates": {
+            "positive_recall": true,
+            "positive_exact": true,
+            "no_op": true,
+            "citations_exact": true,
+            "token_caps": true,
+            "accepted": true
+          }
+        },
+        {
+          "mode": "rules_only",
+          "strategy": "request-event-condition",
+          "positive": {
+            "correct": 28,
+            "total": 28
+          },
+          "no_op": {
+            "correct": 8,
+            "total": 8
+          },
+          "combined": {
+            "correct": 36,
+            "total": 36
+          },
+          "positive_exact": {
+            "correct": 28,
+            "total": 28
+          },
+          "positive_with_additional_sources": {
+            "count": 0,
+            "total": 28
+          },
+          "positive_source_precision": {
+            "relevant": 38,
+            "retrieved": 38
+          },
+          "citations_exact": true,
+          "caps_passed": true,
+          "gates": {
+            "positive_recall": true,
+            "positive_exact": true,
+            "no_op": true,
+            "citations_exact": true,
+            "token_caps": true,
+            "accepted": true
+          }
+        }
+      ]
+    },
+    "scope-position": {
+      "fixture_sha256": "28fc7f8b07192e7dee7ecb2ca4a5cb7c2cb11fb7fd1d1c3a06458ae817d5cfdd",
+      "composition_sha256": "027497651ab3d2c4be33829149b0894fec608a912791460407c3bc828a9fa99e",
+      "event_condition_sha256": "32d7729cb34c9af547f232049e428904839f73f44f3171c596ed0c95e6c316b7",
+      "exact": 72,
+      "rows": 72,
+      "scores": [
+        {
+          "mode": "excerpts",
+          "strategy": "request-composition",
+          "positive": {
+            "correct": 34,
+            "total": 34
+          },
+          "no_op": {
+            "correct": 2,
+            "total": 2
+          },
+          "combined": {
+            "correct": 36,
+            "total": 36
+          },
+          "positive_exact": {
+            "correct": 34,
+            "total": 34
+          },
+          "positive_with_additional_sources": {
+            "count": 0,
+            "total": 34
+          },
+          "positive_source_precision": {
+            "relevant": 44,
+            "retrieved": 44
+          },
+          "citations_exact": true,
+          "caps_passed": true,
+          "gates": {
+            "positive_recall": true,
+            "positive_exact": true,
+            "no_op": true,
+            "citations_exact": true,
+            "token_caps": true,
+            "accepted": true
+          }
+        },
+        {
+          "mode": "rules_only",
+          "strategy": "request-composition",
+          "positive": {
+            "correct": 34,
+            "total": 34
+          },
+          "no_op": {
+            "correct": 2,
+            "total": 2
+          },
+          "combined": {
+            "correct": 36,
+            "total": 36
+          },
+          "positive_exact": {
+            "correct": 34,
+            "total": 34
+          },
+          "positive_with_additional_sources": {
+            "count": 0,
+            "total": 34
+          },
+          "positive_source_precision": {
+            "relevant": 44,
+            "retrieved": 44
+          },
+          "citations_exact": true,
+          "caps_passed": true,
+          "gates": {
+            "positive_recall": true,
+            "positive_exact": true,
+            "no_op": true,
+            "citations_exact": true,
+            "token_caps": true,
+            "accepted": true
+          }
+        },
+        {
+          "mode": "excerpts",
+          "strategy": "request-event-condition",
+          "positive": {
+            "correct": 34,
+            "total": 34
+          },
+          "no_op": {
+            "correct": 2,
+            "total": 2
+          },
+          "combined": {
+            "correct": 36,
+            "total": 36
+          },
+          "positive_exact": {
+            "correct": 34,
+            "total": 34
+          },
+          "positive_with_additional_sources": {
+            "count": 0,
+            "total": 34
+          },
+          "positive_source_precision": {
+            "relevant": 44,
+            "retrieved": 44
+          },
+          "citations_exact": true,
+          "caps_passed": true,
+          "gates": {
+            "positive_recall": true,
+            "positive_exact": true,
+            "no_op": true,
+            "citations_exact": true,
+            "token_caps": true,
+            "accepted": true
+          }
+        },
+        {
+          "mode": "rules_only",
+          "strategy": "request-event-condition",
+          "positive": {
+            "correct": 34,
+            "total": 34
+          },
+          "no_op": {
+            "correct": 2,
+            "total": 2
+          },
+          "combined": {
+            "correct": 36,
+            "total": 36
+          },
+          "positive_exact": {
+            "correct": 34,
+            "total": 34
+          },
+          "positive_with_additional_sources": {
+            "count": 0,
+            "total": 34
+          },
+          "positive_source_precision": {
+            "relevant": 44,
+            "retrieved": 44
+          },
+          "citations_exact": true,
+          "caps_passed": true,
+          "gates": {
+            "positive_recall": true,
+            "positive_exact": true,
+            "no_op": true,
+            "citations_exact": true,
+            "token_caps": true,
+            "accepted": true
+          }
+        }
+      ]
+    },
+    "scope-action": {
+      "fixture_sha256": "ae50768d6f35a1663dfc26d7c8895ac4f08f50e3592c980a357a5a6771f4f7cc",
+      "composition_sha256": "ba431a84001c6690ed00ac74cbf078bf668e60dcaf471259ca43eb8db20a6967",
+      "event_condition_sha256": "984cabc77273d73e5ac41bf800c189a5c4d9b5e10c96165f393350bbda20ac71",
+      "exact": 72,
+      "rows": 72,
+      "scores": [
+        {
+          "mode": "excerpts",
+          "strategy": "request-composition",
+          "positive": {
+            "correct": 28,
+            "total": 28
+          },
+          "no_op": {
+            "correct": 8,
+            "total": 8
+          },
+          "combined": {
+            "correct": 36,
+            "total": 36
+          },
+          "positive_exact": {
+            "correct": 28,
+            "total": 28
+          },
+          "positive_with_additional_sources": {
+            "count": 0,
+            "total": 28
+          },
+          "positive_source_precision": {
+            "relevant": 34,
+            "retrieved": 34
+          },
+          "citations_exact": true,
+          "caps_passed": true,
+          "gates": {
+            "positive_recall": true,
+            "positive_exact": true,
+            "no_op": true,
+            "citations_exact": true,
+            "token_caps": true,
+            "accepted": true
+          }
+        },
+        {
+          "mode": "rules_only",
+          "strategy": "request-composition",
+          "positive": {
+            "correct": 28,
+            "total": 28
+          },
+          "no_op": {
+            "correct": 8,
+            "total": 8
+          },
+          "combined": {
+            "correct": 36,
+            "total": 36
+          },
+          "positive_exact": {
+            "correct": 28,
+            "total": 28
+          },
+          "positive_with_additional_sources": {
+            "count": 0,
+            "total": 28
+          },
+          "positive_source_precision": {
+            "relevant": 34,
+            "retrieved": 34
+          },
+          "citations_exact": true,
+          "caps_passed": true,
+          "gates": {
+            "positive_recall": true,
+            "positive_exact": true,
+            "no_op": true,
+            "citations_exact": true,
+            "token_caps": true,
+            "accepted": true
+          }
+        },
+        {
+          "mode": "excerpts",
+          "strategy": "request-event-condition",
+          "positive": {
+            "correct": 28,
+            "total": 28
+          },
+          "no_op": {
+            "correct": 8,
+            "total": 8
+          },
+          "combined": {
+            "correct": 36,
+            "total": 36
+          },
+          "positive_exact": {
+            "correct": 28,
+            "total": 28
+          },
+          "positive_with_additional_sources": {
+            "count": 0,
+            "total": 28
+          },
+          "positive_source_precision": {
+            "relevant": 34,
+            "retrieved": 34
+          },
+          "citations_exact": true,
+          "caps_passed": true,
+          "gates": {
+            "positive_recall": true,
+            "positive_exact": true,
+            "no_op": true,
+            "citations_exact": true,
+            "token_caps": true,
+            "accepted": true
+          }
+        },
+        {
+          "mode": "rules_only",
+          "strategy": "request-event-condition",
+          "positive": {
+            "correct": 28,
+            "total": 28
+          },
+          "no_op": {
+            "correct": 8,
+            "total": 8
+          },
+          "combined": {
+            "correct": 36,
+            "total": 36
+          },
+          "positive_exact": {
+            "correct": 28,
+            "total": 28
+          },
+          "positive_with_additional_sources": {
+            "count": 0,
+            "total": 28
+          },
+          "positive_source_precision": {
+            "relevant": 34,
+            "retrieved": 34
+          },
+          "citations_exact": true,
+          "caps_passed": true,
+          "gates": {
+            "positive_recall": true,
+            "positive_exact": true,
+            "no_op": true,
+            "citations_exact": true,
+            "token_caps": true,
+            "accepted": true
+          }
+        }
+      ]
+    },
+    "scope-predicate": {
+      "fixture_sha256": "749051726c79bede01bbe2d2f256256a6cd43176ef30f6f0eba9628afe44e763",
+      "composition_sha256": "b788453aab063703786048679877799c7900571ff801a8566694c1bd559578ce",
+      "event_condition_sha256": "e5fa03cb4129a635587ed480385c8250b646fff58e287a6e5a0e32494ecb8e3c",
+      "exact": 88,
+      "rows": 88,
+      "scores": [
+        {
+          "mode": "excerpts",
+          "strategy": "request-composition",
+          "positive": {
+            "correct": 34,
+            "total": 34
+          },
+          "no_op": {
+            "correct": 10,
+            "total": 10
+          },
+          "combined": {
+            "correct": 44,
+            "total": 44
+          },
+          "positive_exact": {
+            "correct": 34,
+            "total": 34
+          },
+          "positive_with_additional_sources": {
+            "count": 0,
+            "total": 34
+          },
+          "positive_source_precision": {
+            "relevant": 38,
+            "retrieved": 38
+          },
+          "citations_exact": true,
+          "caps_passed": true,
+          "gates": {
+            "positive_recall": true,
+            "positive_exact": true,
+            "no_op": true,
+            "citations_exact": true,
+            "token_caps": true,
+            "accepted": true
+          }
+        },
+        {
+          "mode": "rules_only",
+          "strategy": "request-composition",
+          "positive": {
+            "correct": 34,
+            "total": 34
+          },
+          "no_op": {
+            "correct": 10,
+            "total": 10
+          },
+          "combined": {
+            "correct": 44,
+            "total": 44
+          },
+          "positive_exact": {
+            "correct": 34,
+            "total": 34
+          },
+          "positive_with_additional_sources": {
+            "count": 0,
+            "total": 34
+          },
+          "positive_source_precision": {
+            "relevant": 38,
+            "retrieved": 38
+          },
+          "citations_exact": true,
+          "caps_passed": true,
+          "gates": {
+            "positive_recall": true,
+            "positive_exact": true,
+            "no_op": true,
+            "citations_exact": true,
+            "token_caps": true,
+            "accepted": true
+          }
+        },
+        {
+          "mode": "excerpts",
+          "strategy": "request-event-condition",
+          "positive": {
+            "correct": 34,
+            "total": 34
+          },
+          "no_op": {
+            "correct": 10,
+            "total": 10
+          },
+          "combined": {
+            "correct": 44,
+            "total": 44
+          },
+          "positive_exact": {
+            "correct": 34,
+            "total": 34
+          },
+          "positive_with_additional_sources": {
+            "count": 0,
+            "total": 34
+          },
+          "positive_source_precision": {
+            "relevant": 38,
+            "retrieved": 38
+          },
+          "citations_exact": true,
+          "caps_passed": true,
+          "gates": {
+            "positive_recall": true,
+            "positive_exact": true,
+            "no_op": true,
+            "citations_exact": true,
+            "token_caps": true,
+            "accepted": true
+          }
+        },
+        {
+          "mode": "rules_only",
+          "strategy": "request-event-condition",
+          "positive": {
+            "correct": 34,
+            "total": 34
+          },
+          "no_op": {
+            "correct": 10,
+            "total": 10
+          },
+          "combined": {
+            "correct": 44,
+            "total": 44
+          },
+          "positive_exact": {
+            "correct": 34,
+            "total": 34
+          },
+          "positive_with_additional_sources": {
+            "count": 0,
+            "total": 34
+          },
+          "positive_source_precision": {
+            "relevant": 38,
+            "retrieved": 38
+          },
+          "citations_exact": true,
+          "caps_passed": true,
+          "gates": {
+            "positive_recall": true,
+            "positive_exact": true,
+            "no_op": true,
+            "citations_exact": true,
+            "token_caps": true,
+            "accepted": true
+          }
+        }
+      ]
+    },
+    "scope-trigger": {
+      "fixture_sha256": "ed49af80f7480d8cf666dd3204632833c6f2775f3721c3666c757c0cf362084b",
+      "composition_sha256": "af7a271066d8c061d70e699a853f1ff95b7df1f7503b9cd1c09e4e9893a71da3",
+      "event_condition_sha256": "ce5dbf3de342c9f4502b82cfb5c0e109a43dca2c466dbe2f3b7fa1db6b7e6ed0",
+      "exact": 88,
+      "rows": 88,
+      "scores": [
+        {
+          "mode": "excerpts",
+          "strategy": "request-composition",
+          "positive": {
+            "correct": 30,
+            "total": 30
+          },
+          "no_op": {
+            "correct": 14,
+            "total": 14
+          },
+          "combined": {
+            "correct": 44,
+            "total": 44
+          },
+          "positive_exact": {
+            "correct": 30,
+            "total": 30
+          },
+          "positive_with_additional_sources": {
+            "count": 0,
+            "total": 30
+          },
+          "positive_source_precision": {
+            "relevant": 34,
+            "retrieved": 34
+          },
+          "citations_exact": true,
+          "caps_passed": true,
+          "gates": {
+            "positive_recall": true,
+            "positive_exact": true,
+            "no_op": true,
+            "citations_exact": true,
+            "token_caps": true,
+            "accepted": true
+          }
+        },
+        {
+          "mode": "rules_only",
+          "strategy": "request-composition",
+          "positive": {
+            "correct": 30,
+            "total": 30
+          },
+          "no_op": {
+            "correct": 14,
+            "total": 14
+          },
+          "combined": {
+            "correct": 44,
+            "total": 44
+          },
+          "positive_exact": {
+            "correct": 30,
+            "total": 30
+          },
+          "positive_with_additional_sources": {
+            "count": 0,
+            "total": 30
+          },
+          "positive_source_precision": {
+            "relevant": 34,
+            "retrieved": 34
+          },
+          "citations_exact": true,
+          "caps_passed": true,
+          "gates": {
+            "positive_recall": true,
+            "positive_exact": true,
+            "no_op": true,
+            "citations_exact": true,
+            "token_caps": true,
+            "accepted": true
+          }
+        },
+        {
+          "mode": "excerpts",
+          "strategy": "request-event-condition",
+          "positive": {
+            "correct": 30,
+            "total": 30
+          },
+          "no_op": {
+            "correct": 14,
+            "total": 14
+          },
+          "combined": {
+            "correct": 44,
+            "total": 44
+          },
+          "positive_exact": {
+            "correct": 30,
+            "total": 30
+          },
+          "positive_with_additional_sources": {
+            "count": 0,
+            "total": 30
+          },
+          "positive_source_precision": {
+            "relevant": 34,
+            "retrieved": 34
+          },
+          "citations_exact": true,
+          "caps_passed": true,
+          "gates": {
+            "positive_recall": true,
+            "positive_exact": true,
+            "no_op": true,
+            "citations_exact": true,
+            "token_caps": true,
+            "accepted": true
+          }
+        },
+        {
+          "mode": "rules_only",
+          "strategy": "request-event-condition",
+          "positive": {
+            "correct": 30,
+            "total": 30
+          },
+          "no_op": {
+            "correct": 14,
+            "total": 14
+          },
+          "combined": {
+            "correct": 44,
+            "total": 44
+          },
+          "positive_exact": {
+            "correct": 30,
+            "total": 30
+          },
+          "positive_with_additional_sources": {
+            "count": 0,
+            "total": 30
+          },
+          "positive_source_precision": {
+            "relevant": 34,
+            "retrieved": 34
+          },
+          "citations_exact": true,
+          "caps_passed": true,
+          "gates": {
+            "positive_recall": true,
+            "positive_exact": true,
+            "no_op": true,
+            "citations_exact": true,
+            "token_caps": true,
+            "accepted": true
+          }
+        }
+      ]
+    },
+    "scope-event": {
+      "fixture_sha256": "861490d71923af7f55b26e0485a8c94b7f95e4ffc511e6d39a3fdc0b48078cd0",
+      "composition_sha256": "1ff870e837d758acf02efbf249fa0aa0059ffced2313e884de3b47b4ae24d355",
+      "event_condition_sha256": "310b8abea22ac7f8dc103f419707d80554f837bee330e51d03bdb62a7f4e14b0",
+      "exact": 104,
+      "rows": 104,
+      "scores": [
+        {
+          "mode": "excerpts",
+          "strategy": "request-composition",
+          "positive": {
+            "correct": 34,
+            "total": 34
+          },
+          "no_op": {
+            "correct": 18,
+            "total": 18
+          },
+          "combined": {
+            "correct": 52,
+            "total": 52
+          },
+          "positive_exact": {
+            "correct": 34,
+            "total": 34
+          },
+          "positive_with_additional_sources": {
+            "count": 0,
+            "total": 34
+          },
+          "positive_source_precision": {
+            "relevant": 42,
+            "retrieved": 42
+          },
+          "citations_exact": true,
+          "caps_passed": true,
+          "gates": {
+            "positive_recall": true,
+            "positive_exact": true,
+            "no_op": true,
+            "citations_exact": true,
+            "token_caps": true,
+            "accepted": true
+          }
+        },
+        {
+          "mode": "rules_only",
+          "strategy": "request-composition",
+          "positive": {
+            "correct": 34,
+            "total": 34
+          },
+          "no_op": {
+            "correct": 18,
+            "total": 18
+          },
+          "combined": {
+            "correct": 52,
+            "total": 52
+          },
+          "positive_exact": {
+            "correct": 34,
+            "total": 34
+          },
+          "positive_with_additional_sources": {
+            "count": 0,
+            "total": 34
+          },
+          "positive_source_precision": {
+            "relevant": 42,
+            "retrieved": 42
+          },
+          "citations_exact": true,
+          "caps_passed": true,
+          "gates": {
+            "positive_recall": true,
+            "positive_exact": true,
+            "no_op": true,
+            "citations_exact": true,
+            "token_caps": true,
+            "accepted": true
+          }
+        },
+        {
+          "mode": "excerpts",
+          "strategy": "request-event-condition",
+          "positive": {
+            "correct": 34,
+            "total": 34
+          },
+          "no_op": {
+            "correct": 18,
+            "total": 18
+          },
+          "combined": {
+            "correct": 52,
+            "total": 52
+          },
+          "positive_exact": {
+            "correct": 34,
+            "total": 34
+          },
+          "positive_with_additional_sources": {
+            "count": 0,
+            "total": 34
+          },
+          "positive_source_precision": {
+            "relevant": 42,
+            "retrieved": 42
+          },
+          "citations_exact": true,
+          "caps_passed": true,
+          "gates": {
+            "positive_recall": true,
+            "positive_exact": true,
+            "no_op": true,
+            "citations_exact": true,
+            "token_caps": true,
+            "accepted": true
+          }
+        },
+        {
+          "mode": "rules_only",
+          "strategy": "request-event-condition",
+          "positive": {
+            "correct": 34,
+            "total": 34
+          },
+          "no_op": {
+            "correct": 18,
+            "total": 18
+          },
+          "combined": {
+            "correct": 52,
+            "total": 52
+          },
+          "positive_exact": {
+            "correct": 34,
+            "total": 34
+          },
+          "positive_with_additional_sources": {
+            "count": 0,
+            "total": 34
+          },
+          "positive_source_precision": {
+            "relevant": 42,
+            "retrieved": 42
+          },
+          "citations_exact": true,
+          "caps_passed": true,
+          "gates": {
+            "positive_recall": true,
+            "positive_exact": true,
+            "no_op": true,
+            "citations_exact": true,
+            "token_caps": true,
+            "accepted": true
+          }
+        }
+      ]
+    },
+    "scope-coordination": {
+      "fixture_sha256": "fbfad5547c062df52a0f3658787b07f749b3687d0bb1478031485c70d8bcd96c",
+      "composition_sha256": "1802d91a9324a54505668c162a23acd9812802dedb8b0e95ec57af5293f554a0",
+      "event_condition_sha256": "7859f1772b705a7451e3a394102b7877e0e055495e271821ab7031ef464effde",
+      "exact": 96,
+      "rows": 96,
+      "scores": [
+        {
+          "mode": "excerpts",
+          "strategy": "request-composition",
+          "positive": {
+            "correct": 34,
+            "total": 34
+          },
+          "no_op": {
+            "correct": 14,
+            "total": 14
+          },
+          "combined": {
+            "correct": 48,
+            "total": 48
+          },
+          "positive_exact": {
+            "correct": 34,
+            "total": 34
+          },
+          "positive_with_additional_sources": {
+            "count": 0,
+            "total": 34
+          },
+          "positive_source_precision": {
+            "relevant": 46,
+            "retrieved": 46
+          },
+          "citations_exact": true,
+          "caps_passed": true,
+          "gates": {
+            "positive_recall": true,
+            "positive_exact": true,
+            "no_op": true,
+            "citations_exact": true,
+            "token_caps": true,
+            "accepted": true
+          }
+        },
+        {
+          "mode": "rules_only",
+          "strategy": "request-composition",
+          "positive": {
+            "correct": 34,
+            "total": 34
+          },
+          "no_op": {
+            "correct": 14,
+            "total": 14
+          },
+          "combined": {
+            "correct": 48,
+            "total": 48
+          },
+          "positive_exact": {
+            "correct": 34,
+            "total": 34
+          },
+          "positive_with_additional_sources": {
+            "count": 0,
+            "total": 34
+          },
+          "positive_source_precision": {
+            "relevant": 46,
+            "retrieved": 46
+          },
+          "citations_exact": true,
+          "caps_passed": true,
+          "gates": {
+            "positive_recall": true,
+            "positive_exact": true,
+            "no_op": true,
+            "citations_exact": true,
+            "token_caps": true,
+            "accepted": true
+          }
+        },
+        {
+          "mode": "excerpts",
+          "strategy": "request-event-condition",
+          "positive": {
+            "correct": 34,
+            "total": 34
+          },
+          "no_op": {
+            "correct": 14,
+            "total": 14
+          },
+          "combined": {
+            "correct": 48,
+            "total": 48
+          },
+          "positive_exact": {
+            "correct": 34,
+            "total": 34
+          },
+          "positive_with_additional_sources": {
+            "count": 0,
+            "total": 34
+          },
+          "positive_source_precision": {
+            "relevant": 46,
+            "retrieved": 46
+          },
+          "citations_exact": true,
+          "caps_passed": true,
+          "gates": {
+            "positive_recall": true,
+            "positive_exact": true,
+            "no_op": true,
+            "citations_exact": true,
+            "token_caps": true,
+            "accepted": true
+          }
+        },
+        {
+          "mode": "rules_only",
+          "strategy": "request-event-condition",
+          "positive": {
+            "correct": 34,
+            "total": 34
+          },
+          "no_op": {
+            "correct": 14,
+            "total": 14
+          },
+          "combined": {
+            "correct": 48,
+            "total": 48
+          },
+          "positive_exact": {
+            "correct": 34,
+            "total": 34
+          },
+          "positive_with_additional_sources": {
+            "count": 0,
+            "total": 34
+          },
+          "positive_source_precision": {
+            "relevant": 46,
+            "retrieved": 46
+          },
+          "citations_exact": true,
+          "caps_passed": true,
+          "gates": {
+            "positive_recall": true,
+            "positive_exact": true,
+            "no_op": true,
+            "citations_exact": true,
+            "token_caps": true,
+            "accepted": true
+          }
+        }
+      ]
+    },
+    "scope-composition": {
+      "fixture_sha256": "6fdc07c6acec7352ccfa889950dc6a0d8452d4c0199de3afc72f3a81f3767f14",
+      "composition_sha256": "dd99edef780e31aec5a2b3c24449ad81476326a86401afc0dec5b813ecd0eba3",
+      "event_condition_sha256": "a921a3a12325ad32c2833a539b709dcfc7808095d7bd774a66ebede1b6115acd",
+      "exact": 104,
+      "rows": 104,
+      "scores": [
+        {
+          "mode": "excerpts",
+          "strategy": "request-composition",
+          "positive": {
+            "correct": 34,
+            "total": 34
+          },
+          "no_op": {
+            "correct": 18,
+            "total": 18
+          },
+          "combined": {
+            "correct": 52,
+            "total": 52
+          },
+          "positive_exact": {
+            "correct": 34,
+            "total": 34
+          },
+          "positive_with_additional_sources": {
+            "count": 0,
+            "total": 34
+          },
+          "positive_source_precision": {
+            "relevant": 40,
+            "retrieved": 40
+          },
+          "citations_exact": true,
+          "caps_passed": true,
+          "gates": {
+            "positive_recall": true,
+            "positive_exact": true,
+            "no_op": true,
+            "citations_exact": true,
+            "token_caps": true,
+            "accepted": true
+          }
+        },
+        {
+          "mode": "rules_only",
+          "strategy": "request-composition",
+          "positive": {
+            "correct": 34,
+            "total": 34
+          },
+          "no_op": {
+            "correct": 18,
+            "total": 18
+          },
+          "combined": {
+            "correct": 52,
+            "total": 52
+          },
+          "positive_exact": {
+            "correct": 34,
+            "total": 34
+          },
+          "positive_with_additional_sources": {
+            "count": 0,
+            "total": 34
+          },
+          "positive_source_precision": {
+            "relevant": 40,
+            "retrieved": 40
+          },
+          "citations_exact": true,
+          "caps_passed": true,
+          "gates": {
+            "positive_recall": true,
+            "positive_exact": true,
+            "no_op": true,
+            "citations_exact": true,
+            "token_caps": true,
+            "accepted": true
+          }
+        },
+        {
+          "mode": "excerpts",
+          "strategy": "request-event-condition",
+          "positive": {
+            "correct": 34,
+            "total": 34
+          },
+          "no_op": {
+            "correct": 18,
+            "total": 18
+          },
+          "combined": {
+            "correct": 52,
+            "total": 52
+          },
+          "positive_exact": {
+            "correct": 34,
+            "total": 34
+          },
+          "positive_with_additional_sources": {
+            "count": 0,
+            "total": 34
+          },
+          "positive_source_precision": {
+            "relevant": 40,
+            "retrieved": 40
+          },
+          "citations_exact": true,
+          "caps_passed": true,
+          "gates": {
+            "positive_recall": true,
+            "positive_exact": true,
+            "no_op": true,
+            "citations_exact": true,
+            "token_caps": true,
+            "accepted": true
+          }
+        },
+        {
+          "mode": "rules_only",
+          "strategy": "request-event-condition",
+          "positive": {
+            "correct": 34,
+            "total": 34
+          },
+          "no_op": {
+            "correct": 18,
+            "total": 18
+          },
+          "combined": {
+            "correct": 52,
+            "total": 52
+          },
+          "positive_exact": {
+            "correct": 34,
+            "total": 34
+          },
+          "positive_with_additional_sources": {
+            "count": 0,
+            "total": 34
+          },
+          "positive_source_precision": {
+            "relevant": 40,
+            "retrieved": 40
+          },
+          "citations_exact": true,
+          "caps_passed": true,
+          "gates": {
+            "positive_recall": true,
+            "positive_exact": true,
+            "no_op": true,
+            "citations_exact": true,
+            "token_caps": true,
+            "accepted": true
+          }
+        }
+      ]
+    },
+    "scope-event-condition": {
+      "fixture_sha256": "ec1db29414926e18114f421091363c18022a2ecefc83df20bb9f20c28f916e66",
+      "composition_sha256": "1adf1b63a1bde5cdd5139235e9ca4b9672486e00401c03dfd3cfc8e593ff36d6",
+      "event_condition_sha256": "bb61b65f824fc0d31417ad7b8e59997d4db4eca6ea90f367933a8f686685cf62",
+      "exact": 96,
+      "rows": 96,
+      "scores": [
+        {
+          "mode": "excerpts",
+          "strategy": "request-composition",
+          "positive": {
+            "correct": 16,
+            "total": 32
+          },
+          "no_op": {
+            "correct": 12,
+            "total": 16
+          },
+          "combined": {
+            "correct": 28,
+            "total": 48
+          },
+          "positive_exact": {
+            "correct": 16,
+            "total": 32
+          },
+          "positive_with_additional_sources": {
+            "count": 0,
+            "total": 32
+          },
+          "positive_source_precision": {
+            "relevant": 18,
+            "retrieved": 18
+          },
+          "citations_exact": true,
+          "caps_passed": true,
+          "gates": {
+            "positive_recall": false,
+            "positive_exact": false,
+            "no_op": false,
+            "citations_exact": true,
+            "token_caps": true,
+            "accepted": false
+          }
+        },
+        {
+          "mode": "rules_only",
+          "strategy": "request-composition",
+          "positive": {
+            "correct": 16,
+            "total": 32
+          },
+          "no_op": {
+            "correct": 12,
+            "total": 16
+          },
+          "combined": {
+            "correct": 28,
+            "total": 48
+          },
+          "positive_exact": {
+            "correct": 16,
+            "total": 32
+          },
+          "positive_with_additional_sources": {
+            "count": 0,
+            "total": 32
+          },
+          "positive_source_precision": {
+            "relevant": 18,
+            "retrieved": 18
+          },
+          "citations_exact": true,
+          "caps_passed": true,
+          "gates": {
+            "positive_recall": false,
+            "positive_exact": false,
+            "no_op": false,
+            "citations_exact": true,
+            "token_caps": true,
+            "accepted": false
+          }
+        },
+        {
+          "mode": "excerpts",
+          "strategy": "request-event-condition",
+          "positive": {
+            "correct": 32,
+            "total": 32
+          },
+          "no_op": {
+            "correct": 16,
+            "total": 16
+          },
+          "combined": {
+            "correct": 48,
+            "total": 48
+          },
+          "positive_exact": {
+            "correct": 32,
+            "total": 32
+          },
+          "positive_with_additional_sources": {
+            "count": 0,
+            "total": 32
+          },
+          "positive_source_precision": {
+            "relevant": 34,
+            "retrieved": 34
+          },
+          "citations_exact": true,
+          "caps_passed": true,
+          "gates": {
+            "positive_recall": true,
+            "positive_exact": true,
+            "no_op": true,
+            "citations_exact": true,
+            "token_caps": true,
+            "accepted": true
+          }
+        },
+        {
+          "mode": "rules_only",
+          "strategy": "request-event-condition",
+          "positive": {
+            "correct": 32,
+            "total": 32
+          },
+          "no_op": {
+            "correct": 16,
+            "total": 16
+          },
+          "combined": {
+            "correct": 48,
+            "total": 48
+          },
+          "positive_exact": {
+            "correct": 32,
+            "total": 32
+          },
+          "positive_with_additional_sources": {
+            "count": 0,
+            "total": 32
+          },
+          "positive_source_precision": {
+            "relevant": 34,
+            "retrieved": 34
+          },
+          "citations_exact": true,
+          "caps_passed": true,
+          "gates": {
+            "positive_recall": true,
+            "positive_exact": true,
+            "no_op": true,
+            "citations_exact": true,
+            "token_caps": true,
+            "accepted": true
+          }
+        }
+      ]
+    }
+  },
+  "preserved_admission_probes": [
+    {
+      "id": "ground-new-verb-and-bare-object",
+      "expected_sources": [
+        "blade-guide.md"
+      ],
+      "composition_sources": [
+        "blade-guide.md"
+      ],
+      "event_condition_sources": [
+        "blade-guide.md"
+      ]
+    },
+    {
+      "id": "source-conjunct-swapped-object",
+      "expected_sources": [],
+      "composition_sources": [],
+      "event_condition_sources": []
+    },
+    {
+      "id": "multiple-passive-subject-modifiers",
+      "expected_sources": [
+        "damaged-covers.md"
+      ],
+      "composition_sources": [
+        "damaged-covers.md"
+      ],
+      "event_condition_sources": [
+        "damaged-covers.md"
+      ]
+    },
+    {
+      "id": "requested-verb-is-only-a-modifier",
+      "expected_sources": [],
+      "composition_sources": [
+        "decorated-covers.md"
+      ],
+      "event_condition_sources": []
+    },
+    {
+      "id": "nominal-event-of-object",
+      "expected_sources": [
+        "intake-chute.md"
+      ],
+      "composition_sources": [],
+      "event_condition_sources": [
+        "intake-chute.md"
+      ]
+    },
+    {
+      "id": "nominal-event-in-source",
+      "expected_sources": [
+        "intake-filters.md"
+      ],
+      "composition_sources": [
+        "intake-filters.md"
+      ],
+      "event_condition_sources": [
+        "intake-filters.md"
+      ]
+    },
+    {
+      "id": "locative-event-with-postnominal-object",
+      "expected_sources": [
+        "conveyor.md"
+      ],
+      "composition_sources": [],
+      "event_condition_sources": [
+        "conveyor.md"
+      ]
+    },
+    {
+      "id": "shared-marker-mixed-nominal-and-gerund",
+      "expected_sources": [
+        "drive-cart.md"
+      ],
+      "composition_sources": [],
+      "event_condition_sources": [
+        "drive-cart.md"
+      ]
+    },
+    {
+      "id": "shared-marker-distinct-event-objects",
+      "expected_sources": [
+        "bay-gate.md"
+      ],
+      "composition_sources": [],
+      "event_condition_sources": [
+        "bay-gate.md"
+      ]
+    },
+    {
+      "id": "shared-marker-conjunctive-events",
+      "expected_sources": [
+        "port-cap.md"
+      ],
+      "composition_sources": [],
+      "event_condition_sources": [
+        "port-cap.md"
+      ]
+    },
+    {
+      "id": "trailing-precondition-governs-both-alternatives",
+      "expected_sources": [
+        "channel-log.md"
+      ],
+      "composition_sources": [],
+      "event_condition_sources": [
+        "channel-log.md"
+      ]
+    },
+    {
+      "id": "fronted-either-in-request",
+      "expected_sources": [
+        "front-desk.md",
+        "service-desk.md"
+      ],
+      "composition_sources": [
+        "front-desk.md",
+        "service-desk.md"
+      ],
+      "event_condition_sources": [
+        "front-desk.md",
+        "service-desk.md"
+      ]
+    },
+    {
+      "id": "explicit-event-preserves-prohibition",
+      "expected_sources": [
+        "locked-panel.md"
+      ],
+      "composition_sources": [
+        "locked-panel.md"
+      ],
+      "event_condition_sources": [
+        "locked-panel.md"
+      ]
+    }
+  ],
+  "follow_up": [
+    {
+      "id": "shared-prerequisite-without-either",
+      "expected_sources": [
+        "cart-register.md"
+      ],
+      "composition_sources": [],
+      "event_condition_sources": []
+    },
+    {
+      "id": "prerequisite-stays-on-its-own-branch",
+      "expected_sources": [],
+      "composition_sources": [],
+      "event_condition_sources": []
+    },
+    {
+      "id": "qualified-first-branch",
+      "expected_sources": [
+        "rack-register.md"
+      ],
+      "composition_sources": [
+        "rack-register.md"
+      ],
+      "event_condition_sources": [
+        "rack-register.md"
+      ]
+    },
+    {
+      "id": "two-gerunds-share-a-marker",
+      "expected_sources": [
+        "socket-cap.md"
+      ],
+      "composition_sources": [],
+      "event_condition_sources": [
+        "socket-cap.md"
+      ]
+    },
+    {
+      "id": "gerund-looking-noun-in-object-list",
+      "expected_sources": [],
+      "composition_sources": [],
+      "event_condition_sources": [
+        "workbench.md"
+      ]
+    },
+    {
+      "id": "postnominal-locative-description",
+      "expected_sources": [
+        "lamp-stand.md"
+      ],
+      "composition_sources": [],
+      "event_condition_sources": [
+        "lamp-stand.md"
+      ]
+    },
+    {
+      "id": "postnominal-locative-index",
+      "expected_sources": [],
+      "composition_sources": [],
+      "event_condition_sources": []
+    },
+    {
+      "id": "shared-conjunctive-prerequisite",
+      "expected_sources": [
+        "valve-log.md"
+      ],
+      "composition_sources": [],
+      "event_condition_sources": []
+    },
+    {
+      "id": "leading-known-passive-verb-is-an-adjective",
+      "expected_sources": [],
+      "composition_sources": [
+        "stored-sleeves.md"
+      ],
+      "event_condition_sources": []
+    },
+    {
+      "id": "leading-known-passive-verb-stays-in-subject",
+      "expected_sources": [
+        "stored-sleeves.md"
+      ],
+      "composition_sources": [],
+      "event_condition_sources": [
+        "stored-sleeves.md"
+      ]
+    }
+  ],
+  "passing_pairs": [
+    {
+      "mode": "excerpts",
+      "ids": [
+        "replacement-intent",
+        "antecedent-choice",
+        "call-syntax",
+        "authority",
+        "shared-subject",
+        "second-clause",
+        "opposing-standards",
+        "negated-lookup",
+        "quoted-reference"
+      ]
+    },
+    {
+      "mode": "rules_only",
+      "ids": [
+        "replacement-intent",
+        "antecedent-choice",
+        "call-syntax",
+        "authority",
+        "shared-subject",
+        "second-clause",
+        "opposing-standards",
+        "negated-lookup",
+        "quoted-reference"
+      ]
+    }
+  ],
+  "artifacts": {
+    "query-scope.js": "2d72baf5415c03d334b0a180ac0fecce7e3c8231b264d8008b92570b4974edce",
+    "query-scope-metrics.js": "cb63a46a0eed4b93e715f40abe7a14d425b513d32cab278cbddab7c0cdfe6539",
+    "query-scope-cases.js": "ad347a7c7994eed1b28e0585a8af425e81881b6129da977b0773dd2b0cc9f90f",
+    "policy-guard-cases.js": "79e12612ee55f2c62d91e5e474024a888da258daa27f648b32316329fc7d1638",
+    "../retrieval/terms.js": "a8fbeea4a9d76a6d8a12f9618938247b1214df9daa4897fec01256580196feb6",
+    "../storage/manifest.js": "00bc5a8724acf5d59946c9bab51f86a485103bc4e8b63f6010f27e8a5b2aa45a",
+    "../retrieval/hybrid.js": "e8b870c4afb7a8eb93183c5eb0d90e0219adc3a01e96d5f5ede10a288547c0bf",
+    "../rules/selection.js": "5f0ba5353320c025dd18ef56722bf8f5daaa051363c9428bfd0089c19c66011f",
+    "../context/compiler.js": "c00941a01fb5367315300b674e4d0ed1646a8bb08e62b7cba69f5bc96a10c095",
+    "../context/packing.js": "b51c5f4ea71722936864f8c18d1c23759f176f884dbda7cca50255b0f82302ee",
+    "local-bindings.js": "e24ba74b9c23a264b9d2bef202f03991aca2b0dd06532e96ca89f3a17d5c0dc0",
+    "local-bindings-cases.js": "94fc94329dce5833e89876c7d6223439fd89733d533673f230d9851634d11d85",
+    "clause-bindings.js": "a208334ef57458b0aa4ce0fb7699c0ff2be70e839f6b34e947ab2bd5601c209c",
+    "clause-bindings-cases.js": "49ca66c3074c670afb7657405081d862c791e5713d82c1db7b2a623530a72d75",
+    "qualified-bindings.js": "f2645e29bee9c4fba532cad02f15299ec040bbada581e9b416f05ff2fa4f6c4d",
+    "qualified-bindings-cases.js": "a0e6033b174fe1e62aed954584475c8ae297d6ac76fb0a4501c3d31a105de3a2",
+    "scope-event-condition-cases.js": "5f78448bc2e49580153165b351a6875334314ea27e5ce1af35e67e0c0924b3e7",
+    "scope-reference.js": "74724f917f2653e4b3a03b5ad5b8449ea99338adec8631420673fb72362d6f6a",
+    "scope-request.js": "18ccd02bc0c174172c2a6e578004ab5b14e7b8c648fb886df7be594eb6b38e6a",
+    "scope-subject.js": "67fd8cff2269424b7a43387ae342468de6b110e71a43d51c7a5fe321e2121f76",
+    "scope-position.js": "d07e49ae28222ee827320262d810cb9f6fa7f8afa85430c32f6a2edb47f5b105",
+    "scope-action.js": "9fbff924bd2ce6c5b52d65d07ac84eb9f82e0364bfc3f9b6a26fb92c99ca8637",
+    "scope-event.js": "e4b4bca0785c06c3c006b92367e0a71d386efd9033ddd814c1f4823b9f07b9a1",
+    "scope-term-diagnostics.js": "546e5c09d8f88df4db6fd4a43017bfcd30e1c81184aad06c5b27ffbbd47f1b8f",
+    "assertion-subject.js": "8c64bf16a14497e89cedf99224ec7ded3e53578e0593f43e398d3c68ff9b5d6c"
+  },
+  "evidence_sha256": "00eeff90cfcca045af92e52b0a024f4e35876a99b5fff2eae852e9325b63b000"
+}

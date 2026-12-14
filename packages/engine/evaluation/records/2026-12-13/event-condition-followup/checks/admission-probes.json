@@ -1,0 +1,26 @@
+{
+  "protocol": "scope-event-condition-admission-probes-v1",
+  "limitations": "Same-author exact-source checks prepared after committing the candidate. These probes score admission before packing.",
+  "documents": [
+    { "name": "cart-register.md", "text": "Staff must update the cart register before loading or after unloading, provided that the scanner fails." },
+    { "name": "rack-register.md", "text": "Staff must update the rack register either before loading if the scanner fails or after unloading." },
+    { "name": "socket-cap.md", "text": "Staff must check the socket cap after testing and oiling." },
+    { "name": "workbench.md", "text": "Staff must clear the workbench before moving the wrench and sanding block." },
+    { "name": "lamp-stand.md", "text": "At the north station, inspection of the stand occurs every morning. Staff must wipe the lamp after inspection." },
+    { "name": "lamp-register.md", "text": "At the north station, inspection of the stand is listed on the board. Staff must wipe the register after inspection." },
+    { "name": "valve-log.md", "text": "Staff must update the valve log either after rinsing the board or after drying the board, provided that the valve stalls and the light blinks." },
+    { "name": "stored-sleeves.md", "text": "White tags must be hung flat and sealed orange sleeves stored on racks after testing." }
+  ],
+  "rows": [
+    { "id": "shared-prerequisite-without-either", "query": "Before loading, explain the requirement to update the cart register if the scanner fails.", "expected_sources": ["cart-register.md"] },
+    { "id": "prerequisite-stays-on-its-own-branch", "query": "After unloading, explain the requirement to update the rack register if the scanner fails.", "expected_sources": [] },
+    { "id": "qualified-first-branch", "query": "Before loading, explain the requirement to update the rack register if the scanner fails.", "expected_sources": ["rack-register.md"] },
+    { "id": "two-gerunds-share-a-marker", "query": "Explain the requirement to check the socket cap after testing and after oiling.", "expected_sources": ["socket-cap.md"] },
+    { "id": "gerund-looking-noun-in-object-list", "query": "Explain the requirement to clear the workbench before sanding the block.", "expected_sources": [] },
+    { "id": "postnominal-locative-description", "query": "Explain the requirement to wipe the lamp after inspecting the stand.", "expected_sources": ["lamp-stand.md"] },
+    { "id": "postnominal-locative-index", "query": "Explain the requirement to wipe the register after inspecting the stand.", "expected_sources": [] },
+    { "id": "shared-conjunctive-prerequisite", "query": "After rinsing the board, explain the requirement to update the valve log if the valve stalls and if the light blinks.", "expected_sources": ["valve-log.md"] },
+    { "id": "leading-known-passive-verb-is-an-adjective", "query": "Explain the requirement to seal white tags after testing.", "expected_sources": [] },
+    { "id": "leading-known-passive-verb-stays-in-subject", "query": "Explain the requirement to store sealed orange sleeves after testing.", "expected_sources": ["stored-sleeves.md"] }
+  ]
+}
