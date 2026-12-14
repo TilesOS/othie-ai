@@ -69,10 +69,11 @@ existing parser and matcher.
 
 ## Desktop verification
 
-Published GitHub Actions for `6ccd44e` passes clean install, typecheck, lint,
-and tests on macOS 15 and Windows. Windows startup syntax also passes.
-The December 13–14 commits still need published desktop CI.
-[Published run](https://github.com/TilesOS/othie-ai/actions/runs/46581137678) · [Job records](checks/ci-6ccd44e.json)
+Published GitHub Actions for `5886422` passes clean install, typecheck, lint,
+and tests on macOS 15 and Windows. Windows startup syntax also passes. The
+initial macOS job was cancelled before checkout because a hosted ARM64 runner
+could not be acquired. A targeted macOS retry passes on the same commit.
+[Successful retry](https://github.com/TilesOS/othie-ai/actions/runs/49324962669/attempts/2) · [Attempt records](checks/ci-5886422.json)
 
 The compiled hook baseline passes all 24 delivery and 2,000 ms deadline
 checks over three repeats with 269–389 ms parent process wall time. Native-host

@@ -1,0 +1,148 @@
+{
+  "run": 49324962669,
+  "head_sha": "5886422c0fa37812f04eb8ef4ca0eeef0927af55",
+  "workflow": "Desktop verification",
+  "url": "https://github.com/TilesOS/othie-ai/actions/runs/49324962669",
+  "attempts": [
+    {
+      "attempt": 1,
+      "conclusion": "failure",
+      "url": "https://github.com/TilesOS/othie-ai/actions/runs/49324962669/attempts/1",
+      "jobs": [
+        {
+          "id": 151778184491,
+          "name": "desktop (macos-15)",
+          "conclusion": "cancelled",
+          "url": "https://github.com/TilesOS/othie-ai/actions/runs/49324962669/job/151778184491",
+          "steps": [],
+          "annotations": [
+            {
+              "level": "failure",
+              "message": "The job was not acquired by Runner of type hosted even after multiple attempts"
+            },
+            {
+              "level": "notice",
+              "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+            }
+          ]
+        },
+        {
+          "id": 151778185064,
+          "name": "desktop (windows-latest)",
+          "conclusion": "success",
+          "url": "https://github.com/TilesOS/othie-ai/actions/runs/49324962669/job/151778185064",
+          "steps": [
+            {
+              "name": "Run npm ci",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run npm run typecheck",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run npm run lint --workspace=@othie/website",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run npm test",
+              "conclusion": "success"
+            },
+            {
+              "name": "Check Windows startup script syntax",
+              "conclusion": "success"
+            }
+          ],
+          "tests": {
+            "passed": 350,
+            "skipped": 2
+          }
+        }
+      ]
+    },
+    {
+      "attempt": 2,
+      "conclusion": "success",
+      "url": "https://github.com/TilesOS/othie-ai/actions/runs/49324962669/attempts/2",
+      "rerun_job_id": 151778184491,
+      "jobs": [
+        {
+          "id": 151791723650,
+          "name": "desktop (macos-15)",
+          "conclusion": "success",
+          "url": "https://github.com/TilesOS/othie-ai/actions/runs/49324962669/job/151791723650",
+          "steps": [
+            {
+              "name": "Run npm ci",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run npm run typecheck",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run npm run lint --workspace=@othie/website",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run npm test",
+              "conclusion": "success"
+            },
+            {
+              "name": "Check Windows startup script syntax",
+              "conclusion": "skipped"
+            }
+          ],
+          "tests": {
+            "passed": 351,
+            "skipped": 1
+          }
+        },
+        {
+          "id": 151791727210,
+          "name": "desktop (windows-latest)",
+          "conclusion": "success",
+          "url": "https://github.com/TilesOS/othie-ai/actions/runs/49324962669/job/151791727210",
+          "carried_from_attempt": 1,
+          "steps": [
+            {
+              "name": "Run npm ci",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run npm run typecheck",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run npm run lint --workspace=@othie/website",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run npm test",
+              "conclusion": "success"
+            },
+            {
+              "name": "Check Windows startup script syntax",
+              "conclusion": "success"
+            }
+          ],
+          "tests": {
+            "passed": 350,
+            "skipped": 2
+          }
+        }
+      ]
+    }
+  ],
+  "local_macos": {
+    "version": "27.2.1",
+    "node": "v24.18.0",
+    "head_sha": "5886422c0fa37812f04eb8ef4ca0eeef0927af55",
+    "typecheck": "success",
+    "lint": "success",
+    "tests": {
+      "passed": 351,
+      "skipped": 1
+    }
+  }
+}

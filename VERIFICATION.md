@@ -85,6 +85,7 @@ synthetic documents and provider fixtures; it requires no model training or down
 | December 13 published desktop CI | `6ccd44e` passes install, typecheck, lint, and tests on macOS and Windows. Windows startup-script syntax passes. |
 | December 14 LanceDB storage compatibility | LanceDB 0.42.1 reopens a full-text and vector index seeded by 0.38.0, writes additional rows, and retrieves both old and new rows. |
 | December 14 compiled hook latency, three repeats | 24/24 delivery and default 2,000 ms gates pass. Parent process wall time is 269–389 ms on the synthetic lexical workload. |
+| December 14 published desktop CI | `5886422` passes on macOS and Windows after a targeted macOS retry resolves a hosted-runner capacity cancellation. |
 | November 10 prior-history CI inspection/retry | `ed3dcdb` passes Windows installation, typechecks, lint, tests and startup syntax; macOS cancelled without steps in both the initial run and one requested retry; macOS remains open |
 | November 2 prior-history CI inspection | `5937f7c` passes macOS and Windows installation, typechecks/tests and Windows startup syntax |
 | `npm run lint --workspace=@othie/website` | Pass |
@@ -1903,8 +1904,8 @@ remain open. [ShARC results](packages/engine/evaluation/records/2026-12-13/event
 
 Published desktop CI for `6ccd44e` verifies the November 29 coordination and
 December 1 composition commits on macOS and Windows. It also passes the
-Windows startup-script syntax check. The December 13 evaluation and later
-dependency changes still need published CI.
+Windows startup-script syntax check. The December 14 hosted runner follow-up
+records published CI for the December 13 evaluation and the dependency changes.
 [Published run](https://github.com/TilesOS/othie-ai/actions/runs/46581137678) ·
 [Job records](packages/engine/evaluation/records/2026-12-13/event-condition-followup/checks/ci-6ccd44e.json)
 
@@ -1933,6 +1934,29 @@ deterministic tests pass with the new lockfile. The 14-corpus replay reproduces
 all 1,496 exact-evidence results and the archived comparison digests.
 [Storage probe](packages/engine/evaluation/records/2026-12-13/event-condition-followup/checks/lance-upgrade.json) ·
 [Audit results](packages/engine/evaluation/records/2026-12-13/event-condition-followup/checks/dependency-audit.json)
+
+## December 14 hosted macOS runner follow-up
+
+The first published run for `5886422` passes installation, typecheck, lint,
+tests, and startup-script syntax on Windows. GitHub cancels the `macos-15`
+job before checkout and reports that no hosted runner acquired it. The job
+annotation identifies capacity constraints on macOS ARM64. Local macOS
+typecheck, lint, and 351 deterministic tests pass on the same revision.
+[Initial run](https://github.com/TilesOS/othie-ai/actions/runs/49324962669/attempts/1) ·
+[macOS job annotation](https://github.com/TilesOS/othie-ai/actions/runs/49324962669/job/151778184491)
+
+The targeted macOS retry acquires an ARM64 runner and passes clean install,
+typecheck, lint, and tests at `5886422`. The original Windows result carries
+forward. The hosted jobs pass 351 tests on macOS and 350 on Windows. Both skip
+the opt-in model test, and Windows also skips the platform-specific native
+process timeout test. GitHub reports the full matrix successful on attempt 2.
+[Successful retry](https://github.com/TilesOS/othie-ai/actions/runs/49324962669/attempts/2) ·
+[Attempt records](packages/engine/evaluation/records/2026-12-13/event-condition-followup/checks/ci-5886422.json)
+
+When a job has no steps and GitHub reports that no hosted runner acquired it,
+rerun the affected job to verify the original commit while retaining the
+other matrix results. The retry uses the same revision and runner label.
+[GitHub's targeted retry documentation](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs#re-running-a-specific-job-in-a-workflow)
 
 ## Remaining acceptance work
 
@@ -1963,8 +1987,8 @@ all 1,496 exact-evidence results and the archived comparison digests.
   comparisons narrow the failure to developer-message handling in the installed
   provider/model combination; provider conversion versus model internals remains unresolved.
 - Complete native Windows host and logon-startup acceptance. The published
-  desktop matrix passes through `6ccd44e`, including the coordination and
-  composition evaluators. The December 13 follow-up still needs published CI.
+  desktop matrix passes through `5886422`, including the event condition
+  evaluator and production dependency updates.
 - A larger benchmark using production-scale repositories, dependency changes and
   additional models. The constrained-tool baseline, seven-case native pilot and
   two-repeat miniature multi-file corpus are recorded, but support no general
