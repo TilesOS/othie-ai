@@ -64,3 +64,21 @@ the event condition and composition reports on all 14 earlier corpora and
 report hashes. It recomputes admission, per-mode scores and source membership
 for both comparisons, checks repeat stability, and verifies each exported
 quote beside its citation after XML escaping and the 500-token limit.
+
+## Question subject protocol
+
+The [ShARC comparison](probe-sharc-subject.mjs) uses the December 13 file
+hashes, deduplication, labels and lexical baseline. It scores one
+question/snippet pair at a time. The primary comparison requires evidence for
+at least one word of an explicit multiword subject after a first-person
+request phrase. It keeps ordinary lexical admission for short subjects and
+references such as “this loan.” A second comparison also checks one-word
+subjects. A third allows singular-normalized subject overlap to recover
+pairs without any exact overlap.
+
+Preservation means zero previously admitted relevant pairs lost on each
+split. Count new irrelevant admissions separately. On dev all three rules
+retain 69/69 relevant pairs. The primary comparison rejects five more
+irrelevant snippets and the other two reject seven more. Dev examples and
+historical test totals were available during design. Freeze the comparisons
+before computing the new test decisions.
