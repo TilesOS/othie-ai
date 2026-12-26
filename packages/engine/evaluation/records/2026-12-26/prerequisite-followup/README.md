@@ -184,3 +184,107 @@ a qualification. Both repeats reproduce the results. Rules-only exports
 have no such mismatches. The record retains hashes of affected questions,
 full output decisions and whitespace-normalized evidence. The exact gate
 uses the unmodified snippet.
+
+## Grouped results after the citation fix
+
+Commit `658a684` slices qualified excerpts from the original chunk using
+sentence offsets. Commit `2d6c17d` also preserves parsed source spans when
+building chunks and selecting rules. A startup test checks that an old
+index identity triggers one rebuild and a subsequent restart keeps the
+new revision. The grouped experiment seeds chunks directly. The separate
+[ingestion test](../../../../test/ingestion.test.ts) goes through file parsing.
+
+The [new results](checks/sharc-packing.json) reproduce across fresh stores
+in reverse question order. All exported quotations now occur in the
+corresponding snippets. All 24 combinations of split, strategy and mode
+retain the original source, location, order and evidence digests after
+collapsing whitespace. The verifier checks the XML citation beside each
+escaped quotation and independently counts tokens. No response exceeds
+500 tokens. Whitespace normalization is used only to compare the two runs.
+
+| Test split by export mode | Complete before packing | Complete after packing | Exact positive | Exact mixed | No-op |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Engine excerpts | 158/170 | 149/170 | 129/170 | 55/86 | 222/275 |
+| Multiword excerpts | 158/170 | 149/170 | 131/170 | 57/86 | 234/275 |
+| Prerequisite excerpts | 146/170 | 140/170 | 138/170 | 68/86 | 222/275 |
+| Combined excerpts | 146/170 | 140/170 | 139/170 | 69/86 | 234/275 |
+| Engine rules only | 158/170 | 156/170 | 136/170 | 59/86 | 222/275 |
+| Multiword rules only | 158/170 | 156/170 | 138/170 | 61/86 | 234/275 |
+| Prerequisite rules only | 146/170 | 144/170 | 142/170 | 70/86 | 222/275 |
+| Combined rules only | 146/170 | 144/170 | 143/170 | 71/86 | 234/275 |
+
+The multiword filter preserves every previously complete positive across
+all splits and both modes. It improves exact positives by one on dev, two
+on test and six on the training subset in each mode. It still admits
+unrelated sources. The prerequisite comparison selects among competing
+documents using the whole group. It loses nine previously complete test
+questions with excerpts and twelve with rules. Those losses remain with
+the combined comparison. Single-pair scores hide these failures.
+
+```sh
+node "$record/probe-sharc-packing.mjs" "$sharc_dir/sharc_dev.json" "$sharc_dir/sharc_test.json" \
+  "$sharc_dir/sharc_train.json" > "$sharc_dir/packing.json"
+cmp "$sharc_dir/packing.json" "$record/checks/sharc-packing.json"
+```
+
+For the earlier comparison, run the same command from a build of
+`ab05941` and compare with `checks/sharc-packing-before.json`. The reports
+include platform and Node version. Each question has a separate profile.
+Each split, repeat and export mode gets a fresh engine. Full-text ranking
+can still reflect frequencies in the shared index for that split.
+
+## Dependencies and parser compatibility
+
+The [audit record](checks/dependency-audit.json) compares both lockfiles.
+Mammoth moves from 1.12.2 to 1.12.3, semver from 6.3.1 and 7.8.5 to 6.3.2
+and 7.8.6, and Vite from 8.3.5 to 8.3.8. A clean install passes. The
+production audit moves from two entries to zero. The full audit moves from
+ten to seven moderate entries on the TypeScript ESLint chain. The DOCX
+fixture produces identical paragraphs and locations from a file path and a
+buffer before and after the change. The isolated ingestion test passes.
+[Mammoth advisory](https://github.com/advisories/GHSA-fp33-4hh4-xjj5) ·
+[Semver advisory](https://github.com/advisories/GHSA-rfgr-cjwv-66j6) ·
+[Vite advisory](https://github.com/advisories/GHSA-p4f5-76q4-ffq7)
+
+| Project-service parser | Minimatch | Filename controls |
+| --- | --- | ---: |
+| [Installed 8.70.0](checks/parser-baseline.json) | 10.2.6 | 30/30 |
+| [Installed with isolated matcher](checks/parser-minimatch.json) | 11.0.27 | 28/30 |
+| [Stable 8.77.0](checks/parser-stable.json) | 11.0.27 | 28/30 |
+| [Canary 8.77.1-alpha.25](checks/parser-canary.json) | 11.0.27 | 28/30 |
+
+All three trials with 11.0.27 admit an astral character through `?.ts`
+and exclude it through `??.ts`, reversing both installed decisions. The
+checkout retains 10.2.6. The audit lists two advisories against it.
+[Glob processing](https://github.com/advisories/GHSA-g3hv-75wg-m249) ·
+[Literal matching](https://github.com/advisories/GHSA-c859-jr93-m5j4)
+
+```sh
+for parser in 8.77.0 8.77.1-alpha.25; do
+  parser_dir=$(mktemp -d)
+  npm install --prefix "$parser_dir" --ignore-scripts --no-audit --no-fund --save-exact \
+    minimatch@11.0.27 "@typescript-eslint/parser@$parser" typescript@6.0.3
+  node "$record/../../2026-12-01/composition-followup/probe-parser-canary.mjs" "$parser_dir"
+done
+node "$record/../../2026-11-06/parser-glob-followup/probe-parser.mjs" baseline
+node "$record/../../2026-11-06/parser-glob-followup/probe-parser.mjs" candidate "$parser_dir"
+```
+
+Each trial with the isolated matcher returns 1 for the two differences.
+
+## Local checks and published CI
+
+The final workspace build, typechecks, website lint and 361 deterministic
+tests pass. The model test stays opt-in. The restricted session initially
+blocked local engine sockets, and a later sandboxed Next.js build stalled.
+Repeating the tests and build with local process and socket access passes.
+
+The [compiled adapters](checks/default-latency.json) pass all 24 delivery
+and 2,000 ms deadline checks with parent wall times of 281–326 ms. Replay
+with `npm run eval:hook-default-latency -- --out "$(mktemp -d)/attempt" --repeats 3`.
+The synthetic engine has no model providers. Native host latency remains open.
+
+The [published workflow](https://github.com/TilesOS/othie-ai/actions/runs/49402912343)
+passes install, typecheck, lint and tests on macOS and Windows at
+`954675e`. Windows startup syntax passes. These [job results](checks/ci-954675e.json)
+precede the local changes recorded here.

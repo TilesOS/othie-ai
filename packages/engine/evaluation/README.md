@@ -569,6 +569,24 @@ preserves 840 new rows and verifies all 2,520 historical rows unchanged. Every
 strategy fails transfer acceptance; qualified bindings score 30/34 recall,
 4/34 positive exact and 16/26 no-ops per mode across two repeats.
 
+### Policy prerequisites and question subjects
+
+`--candidate scope-prerequisite` runs the ordered comparisons through
+`request-prerequisite` on the selected extended corpus. Use a fresh output
+directory. Check `prerequisite-candidates.json` for its results. The CLI exit
+status and `summary.json` still describe the original retrieval strategies.
+
+```sh
+npm run eval:query-scope -- --corpus scope-prerequisite --candidate scope-prerequisite --out "$(mktemp -d)/run" --repeats 2
+```
+
+The [December 26 record](records/2026-12-26/prerequisite-followup/README.md)
+includes the 15-corpus replay, checksums, ten preserved probes and 14 later
+judgments. Separate ShARC probes compare single-snippet admission with
+retrieval and packing over every snippet labeled for the same question.
+The multiword filter improves rejection on those questions. The structured
+candidate still loses relevant sources. Both remain evaluation-only.
+
 ## Complete adapter-process latency
 
 `npm run eval:hook-latency -- --out /tmp/othie-hook-latency` launches both compiled
