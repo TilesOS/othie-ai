@@ -82,3 +82,48 @@ retain 69/69 relevant pairs. The primary comparison rejects five more
 irrelevant snippets and the other two reject seven more. Dev examples and
 historical test totals were available during design. Freeze the comparisons
 before computing the new test decisions.
+
+### Frozen dev and test comparison
+
+Commit `fda9e4a` freezes the rules before the new test run. The December 13
+comparison reproduces byte for byte. The prerequisite strategy agrees with
+lexical overlap on all 960 pairs, and none enters structured action matching.
+
+| Rule | Dev recall | Dev rejections | Test recall | Test rejections | Test mixed questions |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Exact lexical overlap | 69/69 | 118/138 | 238/251 | 418/502 | 60/86 |
+| Multiword subject | 69/69 | 123/138 | 238/251 | 437/502 | 62/86 |
+| Explicit subject of any length | 69/69 | 125/138 | 237/251 | 448/502 | 64/86 |
+| Subject with inflection recovery | 69/69 | 125/138 | 237/251 | 444/502 | 61/86 |
+
+The primary comparison rejects 19 of the 84 overlapping irrelevant test
+snippets with no lost positives or new false positives. It still misses
+13 relevant snippets and admits 65 irrelevant ones. Both broader rules
+treat “now” in “Can I claim now?” as the subject and lose a relevant
+snippet. Inflection recovery adds four false positives. A mixed question
+has both relevant and irrelevant snippets and passes only if every pair
+is classified correctly. The [results](checks/sharc-subject.json) include
+decision digests and regression IDs.
+
+```sh
+record=packages/engine/evaluation/records/2026-12-26/prerequisite-followup
+sharc_dir=$(mktemp -d)
+curl -fsSL https://sharc-data.github.io/data/sharc1-official.zip -o "$sharc_dir/sharc.zip"
+for split in dev test train; do
+  unzip -p "$sharc_dir/sharc.zip" "sharc1-official/json/sharc_$split.json" > "$sharc_dir/sharc_$split.json"
+done
+node "$record/probe-sharc-subject.mjs" "$sharc_dir/sharc_dev.json" "$sharc_dir/sharc_test.json" > "$sharc_dir/replay.json"
+cmp "$sharc_dir/replay.json" "$record/checks/sharc-subject.json"
+```
+
+[Dataset](https://sharc-data.github.io/data.html) · [Study](https://aclanthology.org/D18-1233/)
+
+### Transfer protocol
+
+Apply the frozen rules without tuning to the official training file
+(`d37d349758a69644fbf49827b1a0893f6099752b0ccc9c7e29bd315e5228429c`).
+Exclude a pair if either its question or its snippet appeared anywhere in
+dev or test after Unicode NFKC normalization, lowercasing and collapsing
+non-alphanumeric runs to spaces. Use the same context, labels, deduplication
+and zero-loss criterion. This checks new wording in the same dataset. Similar
+topics and sources can still overlap.

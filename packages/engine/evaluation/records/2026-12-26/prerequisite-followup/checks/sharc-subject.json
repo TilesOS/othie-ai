@@ -1,0 +1,217 @@
+{
+  "protocol": "sharc-question-subject-v1",
+  "input": "Frozen December 13 split hashes, context-free pairs, labels and lexical scores. Only Irrelevant counts as a no-op.",
+  "comparison": "Single pairs only. Multiword and explicit require lexical overlap plus a normalized subject match for two or more terms or one or more terms respectively. Inflected allows that match without exact overlap. All keep lexical fallback outside the selected question frames.",
+  "selection": "Dev examples inspected before freezing the rules. Historical test summaries were known. This is a repeated benchmark.",
+  "scores": {
+    "dev": {
+      "split_sha256": "0eec74dd58bedab89d52eb1cc9eb0282196c890c49fad72fd31d7682e15b590b",
+      "pairs": 207,
+      "structured_action_pairs": 0,
+      "explicit_subject_pairs": 61,
+      "multiword_subject_pairs": 46,
+      "decisions_sha256": "a4fb13e04860a6860feccd28a38aaae548e9328fb728284d5421f8a206985c17",
+      "strategies": {
+        "lexical": {
+          "recall": {
+            "correct": 69,
+            "total": 69
+          },
+          "no_op": {
+            "correct": 118,
+            "total": 138
+          },
+          "overlapping_no_op": {
+            "correct": 0,
+            "total": 20
+          },
+          "exact_mixed_questions": {
+            "correct": 7,
+            "total": 9
+          },
+          "lost_relevant": 0,
+          "recovered_relevant": 0,
+          "newly_admitted_irrelevant": 0
+        },
+        "multiword": {
+          "recall": {
+            "correct": 69,
+            "total": 69
+          },
+          "no_op": {
+            "correct": 123,
+            "total": 138
+          },
+          "overlapping_no_op": {
+            "correct": 5,
+            "total": 20
+          },
+          "exact_mixed_questions": {
+            "correct": 8,
+            "total": 9
+          },
+          "lost_relevant": 0,
+          "recovered_relevant": 0,
+          "newly_admitted_irrelevant": 0,
+          "lost_ids": [],
+          "added_irrelevant_ids": []
+        },
+        "explicit": {
+          "recall": {
+            "correct": 69,
+            "total": 69
+          },
+          "no_op": {
+            "correct": 125,
+            "total": 138
+          },
+          "overlapping_no_op": {
+            "correct": 7,
+            "total": 20
+          },
+          "exact_mixed_questions": {
+            "correct": 8,
+            "total": 9
+          },
+          "lost_relevant": 0,
+          "recovered_relevant": 0,
+          "newly_admitted_irrelevant": 0,
+          "lost_ids": [],
+          "added_irrelevant_ids": []
+        },
+        "inflected": {
+          "recall": {
+            "correct": 69,
+            "total": 69
+          },
+          "no_op": {
+            "correct": 125,
+            "total": 138
+          },
+          "overlapping_no_op": {
+            "correct": 7,
+            "total": 20
+          },
+          "exact_mixed_questions": {
+            "correct": 8,
+            "total": 9
+          },
+          "lost_relevant": 0,
+          "recovered_relevant": 0,
+          "newly_admitted_irrelevant": 0,
+          "lost_ids": [],
+          "added_irrelevant_ids": []
+        }
+      }
+    },
+    "test": {
+      "split_sha256": "eeef242e769576c9fb1f66063cebffe20d593a846c214430da8d9178e41a604e",
+      "pairs": 753,
+      "structured_action_pairs": 0,
+      "explicit_subject_pairs": 239,
+      "multiword_subject_pairs": 175,
+      "decisions_sha256": "39e7f7ad5ad431246e091059ec60cd9464021883fd8195cf8ebdaf4b6feb1eac",
+      "strategies": {
+        "lexical": {
+          "recall": {
+            "correct": 238,
+            "total": 251
+          },
+          "no_op": {
+            "correct": 418,
+            "total": 502
+          },
+          "overlapping_no_op": {
+            "correct": 0,
+            "total": 84
+          },
+          "exact_mixed_questions": {
+            "correct": 60,
+            "total": 86
+          },
+          "lost_relevant": 0,
+          "recovered_relevant": 0,
+          "newly_admitted_irrelevant": 0
+        },
+        "multiword": {
+          "recall": {
+            "correct": 238,
+            "total": 251
+          },
+          "no_op": {
+            "correct": 437,
+            "total": 502
+          },
+          "overlapping_no_op": {
+            "correct": 19,
+            "total": 84
+          },
+          "exact_mixed_questions": {
+            "correct": 62,
+            "total": 86
+          },
+          "lost_relevant": 0,
+          "recovered_relevant": 0,
+          "newly_admitted_irrelevant": 0,
+          "lost_ids": [],
+          "added_irrelevant_ids": []
+        },
+        "explicit": {
+          "recall": {
+            "correct": 237,
+            "total": 251
+          },
+          "no_op": {
+            "correct": 448,
+            "total": 502
+          },
+          "overlapping_no_op": {
+            "correct": 30,
+            "total": 84
+          },
+          "exact_mixed_questions": {
+            "correct": 64,
+            "total": 86
+          },
+          "lost_relevant": 1,
+          "recovered_relevant": 0,
+          "newly_admitted_irrelevant": 0,
+          "lost_ids": [
+            "6e881e2d7e33f4be24f67ac71a32b9c070c6d222"
+          ],
+          "added_irrelevant_ids": []
+        },
+        "inflected": {
+          "recall": {
+            "correct": 237,
+            "total": 251
+          },
+          "no_op": {
+            "correct": 444,
+            "total": 502
+          },
+          "overlapping_no_op": {
+            "correct": 30,
+            "total": 84
+          },
+          "exact_mixed_questions": {
+            "correct": 61,
+            "total": 86
+          },
+          "lost_relevant": 1,
+          "recovered_relevant": 0,
+          "newly_admitted_irrelevant": 4,
+          "lost_ids": [
+            "6e881e2d7e33f4be24f67ac71a32b9c070c6d222"
+          ],
+          "added_irrelevant_ids": [
+            "0a09f72068bb9176b2b85f5b1371f5c075fb403e",
+            "3a973e5d2419b96422dbcdbc0d2c3d338b142709",
+            "5185e109b98629b2d480ab2eb425051fc7c78cf3",
+            "98a3445ae2d5276680f1e53aeea8b3f82bb70ed9"
+          ]
+        }
+      }
+    }
+  }
+}
