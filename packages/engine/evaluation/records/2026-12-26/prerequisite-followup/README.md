@@ -174,3 +174,13 @@ no evidence for all-irrelevant groups and the 500-token limit. Report any
 previously complete positive that loses evidence. This adds a strict
 whole-snippet diagnostic to the published pair labels. It does not measure
 answer quality or the minimum evidence needed to answer a question.
+
+The [original grouped replay](checks/sharc-packing-before.json) covers 809
+question groups and 1,537 pairs. The unfiltered engine exports nine
+excerpts that do not occur verbatim in their seeded snippets across one
+pass of the three splits. The engine replaces two spaces in one case and
+a blank line in eight cases with a single space between a statement and
+a qualification. Both repeats reproduce the results. Rules-only exports
+have no such mismatches. The record retains hashes of affected questions,
+full output decisions and whitespace-normalized evidence. The exact gate
+uses the unmodified snippet.
