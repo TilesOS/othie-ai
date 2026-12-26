@@ -127,3 +127,32 @@ dev or test after Unicode NFKC normalization, lowercasing and collapsing
 non-alphanumeric runs to spaces. Use the same context, labels, deduplication
 and zero-loss criterion. This checks new wording in the same dataset. Similar
 topics and sources can still overlap.
+
+The filter excludes 1,307 context-free training pairs and retains 577.
+The primary rule again preserves every relevant lexical hit, rejecting
+eight additional irrelevant snippets. These are single-pair decisions.
+
+| Rule on disjoint wording | Recall | Rejections | Exact mixed questions |
+| --- | ---: | ---: | ---: |
+| Exact lexical overlap | 209/221 | 308/356 | 103/152 |
+| Multiword subject | 209/221 | 316/356 | 109/152 |
+| Explicit subject of any length | 209/221 | 321/356 | 112/152 |
+| Subject with inflection recovery | 210/221 | 320/356 | 111/152 |
+| Prerequisite | 206/221 | 308/356 | 103/152 |
+| Prerequisite with multiword filter on fallback | 206/221 | 316/356 | 109/152 |
+
+Three pairs enter structured action matching. All three share **one**
+permission question. Each snippet introduces a list with “You need permission
+to” followed by the action. Both structured comparisons find the request
+and zero matching assertions. The reference answers ask follow-up questions,
+so all three snippets count as relevant. No requested trigger is present.
+These examples expose a source parsing gap and provide no direct evidence
+about shared prerequisites. The last two rows are diagnostic comparisons
+added after observing the structured cases. The
+[transfer record](checks/sharc-transfer.json) retains their IDs and decisions.
+
+```sh
+node "$record/probe-sharc-subject.mjs" "$sharc_dir/sharc_dev.json" "$sharc_dir/sharc_test.json" \
+  "$sharc_dir/sharc_train.json" > "$sharc_dir/transfer.json"
+cmp "$sharc_dir/transfer.json" "$record/checks/sharc-transfer.json"
+```

@@ -1,0 +1,202 @@
+{
+  "protocol": "sharc-question-subject-transfer-v1",
+  "selection": "Context-free train pairs with neither question nor snippet in any dev or test row after NFKC, lowercasing and collapsing non-alphanumeric runs.",
+  "diagnostic": "After observing structured matches, also score prerequisite alone and with the multiword filter applied only to unstructured admissions.",
+  "scores": {
+    "split_sha256": "d37d349758a69644fbf49827b1a0893f6099752b0ccc9c7e29bd315e5228429c",
+    "pairs": 577,
+    "structured_action_pairs": 3,
+    "excluded_pairs": 1307,
+    "prerequisite_disagreements_with_lexical": 3,
+    "structured_questions": 1,
+    "structured": [
+      {
+        "utterance_id": "205b06f1f8a61e133a18e031fa3bbbe32ac715c2",
+        "question_sha256": "2ebfe814870305cb79112cdb23e144f7550b06a73992cee29c3534f16cf24f82",
+        "relevant": true,
+        "label": "follow-up",
+        "lexical": true,
+        "event_condition": false,
+        "prerequisite": false,
+        "actions": 1,
+        "matched_assertions": 0,
+        "requested_triggers": 0
+      },
+      {
+        "utterance_id": "4ba997193fd22fd2f61844b08dd81a0ddbceda41",
+        "question_sha256": "2ebfe814870305cb79112cdb23e144f7550b06a73992cee29c3534f16cf24f82",
+        "relevant": true,
+        "label": "follow-up",
+        "lexical": true,
+        "event_condition": false,
+        "prerequisite": false,
+        "actions": 1,
+        "matched_assertions": 0,
+        "requested_triggers": 0
+      },
+      {
+        "utterance_id": "95113c53064ba08af5706c16c68ab46121da9c67",
+        "question_sha256": "2ebfe814870305cb79112cdb23e144f7550b06a73992cee29c3534f16cf24f82",
+        "relevant": true,
+        "label": "follow-up",
+        "lexical": true,
+        "event_condition": false,
+        "prerequisite": false,
+        "actions": 1,
+        "matched_assertions": 0,
+        "requested_triggers": 0
+      }
+    ],
+    "explicit_subject_pairs": 185,
+    "multiword_subject_pairs": 141,
+    "decisions_sha256": "5dcfe23076b89b5b6a7497aa003760d8cf29d5b8715bb4e60fd7e8b70f84256e",
+    "strategies": {
+      "lexical": {
+        "recall": {
+          "correct": 209,
+          "total": 221
+        },
+        "no_op": {
+          "correct": 308,
+          "total": 356
+        },
+        "overlapping_no_op": {
+          "correct": 0,
+          "total": 48
+        },
+        "exact_mixed_questions": {
+          "correct": 103,
+          "total": 152
+        },
+        "lost_relevant": 0,
+        "recovered_relevant": 0,
+        "newly_admitted_irrelevant": 0
+      },
+      "multiword": {
+        "recall": {
+          "correct": 209,
+          "total": 221
+        },
+        "no_op": {
+          "correct": 316,
+          "total": 356
+        },
+        "overlapping_no_op": {
+          "correct": 8,
+          "total": 48
+        },
+        "exact_mixed_questions": {
+          "correct": 109,
+          "total": 152
+        },
+        "lost_relevant": 0,
+        "recovered_relevant": 0,
+        "newly_admitted_irrelevant": 0,
+        "lost_ids": [],
+        "added_irrelevant_ids": []
+      },
+      "explicit": {
+        "recall": {
+          "correct": 209,
+          "total": 221
+        },
+        "no_op": {
+          "correct": 321,
+          "total": 356
+        },
+        "overlapping_no_op": {
+          "correct": 13,
+          "total": 48
+        },
+        "exact_mixed_questions": {
+          "correct": 112,
+          "total": 152
+        },
+        "lost_relevant": 0,
+        "recovered_relevant": 0,
+        "newly_admitted_irrelevant": 0,
+        "lost_ids": [],
+        "added_irrelevant_ids": []
+      },
+      "inflected": {
+        "recall": {
+          "correct": 210,
+          "total": 221
+        },
+        "no_op": {
+          "correct": 320,
+          "total": 356
+        },
+        "overlapping_no_op": {
+          "correct": 13,
+          "total": 48
+        },
+        "exact_mixed_questions": {
+          "correct": 111,
+          "total": 152
+        },
+        "lost_relevant": 0,
+        "recovered_relevant": 1,
+        "newly_admitted_irrelevant": 1,
+        "lost_ids": [],
+        "added_irrelevant_ids": [
+          "f9abecc403bdf6231f2e3d819272d6f7c468b5ff"
+        ]
+      },
+      "prerequisite": {
+        "recall": {
+          "correct": 206,
+          "total": 221
+        },
+        "no_op": {
+          "correct": 308,
+          "total": 356
+        },
+        "overlapping_no_op": {
+          "correct": 0,
+          "total": 48
+        },
+        "exact_mixed_questions": {
+          "correct": 103,
+          "total": 152
+        },
+        "lost_relevant": 3,
+        "recovered_relevant": 0,
+        "newly_admitted_irrelevant": 0,
+        "lost_ids": [
+          "205b06f1f8a61e133a18e031fa3bbbe32ac715c2",
+          "4ba997193fd22fd2f61844b08dd81a0ddbceda41",
+          "95113c53064ba08af5706c16c68ab46121da9c67"
+        ],
+        "added_irrelevant_ids": []
+      },
+      "prerequisite_with_multiword": {
+        "recall": {
+          "correct": 206,
+          "total": 221
+        },
+        "no_op": {
+          "correct": 316,
+          "total": 356
+        },
+        "overlapping_no_op": {
+          "correct": 8,
+          "total": 48
+        },
+        "exact_mixed_questions": {
+          "correct": 109,
+          "total": 152
+        },
+        "lost_relevant": 3,
+        "recovered_relevant": 0,
+        "newly_admitted_irrelevant": 0,
+        "lost_ids": [
+          "205b06f1f8a61e133a18e031fa3bbbe32ac715c2",
+          "4ba997193fd22fd2f61844b08dd81a0ddbceda41",
+          "95113c53064ba08af5706c16c68ab46121da9c67"
+        ],
+        "added_irrelevant_ids": []
+      }
+    }
+  }
+}

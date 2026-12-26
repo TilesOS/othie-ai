@@ -4,8 +4,8 @@ import { readFile } from "node:fs/promises";
 import { subjectAdmission } from "../../../../dist/src/evaluation/scope-subject.js";
 import { meaningfulTerms } from "../../../../dist/src/retrieval/terms.js";
 
-const [dev, test, ...extra] = process.argv.slice(2);
-assert(dev && !extra.length, "Usage: node probe-sharc-subject.mjs <ShARC dev JSON> [<ShARC test JSON>]");
+const [dev, test, train, ...extra] = process.argv.slice(2);
+assert(dev && !extra.length, "Usage: node probe-sharc-subject.mjs <dev> [<test> [<train>]]");
 const prior = JSON.parse(await readFile(new URL("../../2026-12-13/event-condition-followup/checks/sharc-fallback.json", import.meta.url)));
 const sha = (value) => createHash("sha256").update(value).digest("hex");
 
@@ -45,31 +45,64 @@ assert.equal(decide("Can I get bus passes?", "Get your travel pass here.").admit
 assert.equal(decide("Can I get bus passes?", "A pass is required.").admitted.inflected, true);
 assert.equal(decide("How do I get there?", "Get directions here.").admitted.explicit, true);
 
+const normalize = (text) => text.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+const seenQuestions = new Set(), seenSnippets = new Set();
 async function evaluate(path, split) {
   const bytes = await readFile(path);
   const frozen = prior.scores[split];
-  assert.equal(sha(bytes), frozen.split_sha256, split + " split changed");
+  const transfer = split === "train";
+  assert.equal(sha(bytes), transfer ? "d37d349758a69644fbf49827b1a0893f6099752b0ccc9c7e29bd315e5228429c"
+    : frozen.split_sha256, split + " split changed");
   const pairs = new Map();
+  const excluded = new Set();
+  const structured = [];
+  let disagreements = 0;
   for (const { utterance_id, question, snippet, scenario, history, answer } of JSON.parse(bytes)) {
+    if (!transfer) {
+      seenQuestions.add(normalize(question));
+      seenSnippets.add(normalize(snippet));
+    }
     if (scenario.trim() || history.length) continue;
     const key = sha(JSON.stringify([question, snippet]));
+    if (transfer && (seenQuestions.has(normalize(question)) || seenSnippets.has(normalize(snippet)))) {
+      excluded.add(key);
+      continue;
+    }
     const relevant = answer.trim().toLowerCase() !== "irrelevant";
     if (pairs.has(key)) {
       assert.equal(pairs.get(key).relevant, relevant);
       continue;
     }
     const { subject_terms, admitted } = decide(question, snippet);
-    const comparison = subjectAdmission(question, [{ name: "sharc.md", text: snippet }], "prerequisite");
-    assert.equal(comparison.admitted.length > 0, admitted.lexical, utterance_id);
-    assert(!comparison.clauses.some((clause) => clause.action_bindings?.length), utterance_id);
+    const documents = [{ name: "sharc.md", text: snippet }];
+    const comparison = subjectAdmission(question, documents, "prerequisite");
+    const selected = comparison.admitted.length > 0;
+    const actions = comparison.clauses.flatMap((clause) => clause.action_bindings ?? []);
+    if (selected !== admitted.lexical) disagreements++;
+    if (actions.length) {
+      structured.push({ utterance_id, question_sha256: sha(question), relevant,
+        label: /^(?:yes|no|irrelevant)$/iu.test(answer.trim()) ? answer.trim().toLowerCase() : "follow-up",
+        lexical: admitted.lexical, event_condition: subjectAdmission(question, documents, "event-condition").admitted.length > 0,
+        prerequisite: selected, actions: actions.length, matched_assertions: actions.reduce((n, action) => n + action.assertions.length, 0),
+        requested_triggers: actions.reduce((n, action) => n + (action.requested_triggers?.length ?? 0), 0) });
+    }
+    if (transfer) {
+      admitted.prerequisite = selected;
+      admitted.prerequisite_with_multiword = actions.length ? selected : selected && admitted.multiword;
+    }
     pairs.set(key, { utterance_id, question, relevant, subject_terms, admitted });
   }
   const rows = [...pairs.values()];
-  assert.equal(rows.length, frozen.unique_context_free_pairs);
+  if (!transfer) {
+    assert.equal(rows.length, frozen.unique_context_free_pairs);
+    assert.equal(disagreements, 0);
+    assert.equal(structured.length, 0);
+  }
   const mixed = [...Map.groupBy(rows, (row) => row.question).values()].filter((group) =>
     group.some((row) => row.relevant) && group.some((row) => !row.relevant));
   const positives = rows.filter((row) => row.relevant);
   const negatives = rows.filter((row) => !row.relevant);
+  assert(positives.length && negatives.length);
   const overlapping = negatives.filter((row) => row.admitted.lexical);
   const score = (subset, correct) => ({ correct: subset.filter(correct).length, total: subset.length });
   const strategies = Object.fromEntries(Object.keys(rows[0].admitted).map((name) => {
@@ -86,8 +119,10 @@ async function evaluate(path, split) {
       ...(name === "lexical" ? {} : { lost_ids: lost, added_irrelevant_ids: added }),
     }];
   }));
-  assert.deepEqual(strategies.lexical, frozen.strategies["lexical-overlap"]);
-  return { split_sha256: sha(bytes), pairs: pairs.size, structured_action_pairs: 0,
+  if (!transfer) assert.deepEqual(strategies.lexical, frozen.strategies["lexical-overlap"]);
+  return { split_sha256: sha(bytes), pairs: pairs.size, structured_action_pairs: structured.length,
+    ...(transfer ? { excluded_pairs: excluded.size, prerequisite_disagreements_with_lexical: disagreements,
+      structured_questions: new Set(structured.map((row) => row.question_sha256)).size, structured } : {}),
     explicit_subject_pairs: rows.filter((row) => row.subject_terms > 0).length,
     multiword_subject_pairs: rows.filter((row) => row.subject_terms > 1).length,
     decisions_sha256: sha(JSON.stringify(rows.map(({ question, ...row }) => row))), strategies };
@@ -95,8 +130,17 @@ async function evaluate(path, split) {
 
 const scores = { dev: await evaluate(dev, "dev") };
 if (test) scores.test = await evaluate(test, "test");
-console.log(JSON.stringify({ protocol: "sharc-question-subject-v1",
-  input: "Frozen December 13 split hashes, context-free pairs, labels and lexical scores. Only Irrelevant counts as a no-op.",
-  comparison: "Single pairs only. Multiword and explicit require lexical overlap plus a normalized subject match for two or more terms or one or more terms respectively. Inflected allows that match without exact overlap. All keep lexical fallback outside the selected question frames.",
-  selection: "Dev examples inspected before freezing the rules. Historical test summaries were known. This is a repeated benchmark.",
-  scores }, null, 2));
+if (train) {
+  const recorded = JSON.parse(await readFile(new URL("checks/sharc-subject.json", import.meta.url)));
+  assert.deepEqual(scores, recorded.scores);
+  console.log(JSON.stringify({ protocol: "sharc-question-subject-transfer-v1",
+    selection: "Context-free train pairs with neither question nor snippet in any dev or test row after NFKC, lowercasing and collapsing non-alphanumeric runs.",
+    diagnostic: "After observing structured matches, also score prerequisite alone and with the multiword filter applied only to unstructured admissions.",
+    scores: await evaluate(train, "train") }, null, 2));
+} else {
+  console.log(JSON.stringify({ protocol: "sharc-question-subject-v1",
+    input: "Frozen December 13 split hashes, context-free pairs, labels and lexical scores. Only Irrelevant counts as a no-op.",
+    comparison: "Single pairs only. Multiword and explicit require lexical overlap plus a normalized subject match for two or more terms or one or more terms respectively. Inflected allows that match without exact overlap. All keep lexical fallback outside the selected question frames.",
+    selection: "Dev examples inspected before freezing the rules. Historical test summaries were known. This is a repeated benchmark.",
+    scores }, null, 2));
+}
