@@ -1,7 +1,7 @@
 import { z } from "zod";
 import type { OthieConfig, OthieProfile } from "../config.js";
 import { sha256 } from "../ingestion/chunker.js";
-import { isQualificationSentence } from "../ingestion/sentences.js";
+import { isQualificationSentence, sentenceSpans } from "../ingestion/sentences.js";
 import type { ProviderRegistry } from "../providers/registry.js";
 import type { ChunkRecord, RuleRecord } from "../types.js";
 import { CLASSIFICATION_PROMPT, classificationJsonSchema, validateSentenceClassification, type SentenceClassification } from "./classification.js";
@@ -28,9 +28,10 @@ const completeSchema = extractedSchema.extend({
 
 function sourceSentences(source: ChunkRecord) {
   const bodyOffset = source.text.startsWith(`${source.heading}\n`) ? source.heading.length + 1 : 0;
-  return [...new Intl.Segmenter("en", { granularity: "sentence" }).segment(source.text.slice(bodyOffset))]
-    .filter(({ segment }) => segment.trim())
-    .map(({ segment, index }) => ({ text: segment.trim(), start: bodyOffset + index, end: bodyOffset + index + segment.length }));
+  const body = source.text.slice(bodyOffset);
+  return sentenceSpans(body).map(({ start, end }) => ({
+    text: body.slice(start, end), start: bodyOffset + start, end: bodyOffset + end,
+  }));
 }
 
 function selectedSpan(source: ChunkRecord, firstSentence: number, lastSentence: number, kinds?: Map<string, SentenceClassification["kind"]>) {

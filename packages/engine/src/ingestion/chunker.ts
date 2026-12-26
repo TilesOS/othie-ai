@@ -1,4 +1,4 @@
-import { evidenceUnits } from "./sentences.js";
+import { evidenceSpans } from "./sentences.js";
 import { createHash } from "node:crypto";
 import type { OthieConfig, OthieProfile, OthieSource } from "../config.js";
 import { countTokens } from "../tokenizer.js";
@@ -6,6 +6,7 @@ import type { ChunkRecord, ParsedSection } from "../types.js";
 
 export function sha256(value: string | Uint8Array): string { return createHash("sha256").update(value).digest("hex"); }
 
+export const CHUNK_FORMAT_VERSION = "source-spans-v1";
 
 export function chunkSections(input: {
   sections: ParsedSection[];
@@ -24,11 +25,11 @@ export function chunkSections(input: {
   for (const section of input.sections) {
     const heading = section.heading ?? "Document";
     const prefix = `${heading}\n`;
-    const sentences = evidenceUnits(section.text.replace(/\n+/g, " "));
-    let window: string[] = [];
-    const emit = () => {
-      if (!window.length) return;
-      const text = `${prefix}${window.join(" ")}`.trim();
+    const spans = evidenceSpans(section.text);
+    if (!spans.length) continue;
+    const body = (first: number, last: number) => section.text.slice(spans[first]!.start, spans[last]!.end);
+    const emit = (first: number, last: number) => {
+      const text = prefix + body(first, last);
       const ordinal = result.length;
       result.push({
         id: sha256(`${input.revisionId}:${ordinal}:${text}`), documentId: input.documentId, revisionId: input.revisionId,
@@ -37,20 +38,20 @@ export function chunkSections(input: {
         heading, location: section.location, text, contentHash: sha256(text), tokenCount: countTokens(text, tokenizer),
       });
     };
-    for (const sentence of sentences) {
-      if (window.length && countTokens(`${prefix}${window.join(" ")} ${sentence}`, tokenizer) > max) {
-        emit();
-        const retained: string[] = [];
-        for (let i = window.length - 1; i >= 0; i--) {
-          const candidate = [window[i]!, ...retained];
-          if (countTokens(candidate.join(" "), tokenizer) > overlap) break;
-          retained.unshift(window[i]!);
-        }
-        window = retained;
+    let first = 0;
+    for (let next = 1; next < spans.length; next++) {
+      if (countTokens(prefix + body(first, next), tokenizer) <= max) continue;
+      emit(first, next - 1);
+      // Keep only whole overlapping units that leave room for the next
+      // one. An oversized unit stays intact in a chunk of its own.
+      const previous = first;
+      first = next;
+      while (first > previous && countTokens(body(first - 1, next - 1), tokenizer) <= overlap
+        && countTokens(prefix + body(first - 1, next), tokenizer) <= max) {
+        first--;
       }
-      window.push(sentence);
     }
-    emit();
+    emit(first, spans.length - 1);
   }
   return result;
 }

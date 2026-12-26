@@ -252,6 +252,12 @@ sentence units with following qualifications attached; rules are always kept who
 
 ## Updating an existing development setup
 
+The first engine start with the source-span chunk format queues a rebuild of
+previously indexed documents. Allow time for indexing and any configured
+extraction or embedding providers. No configuration change is needed.
+Quoted evidence now preserves intervening whitespace from the parsed section.
+Parsers can still normalize file formatting, including Markdown line endings.
+
 The product is now Othie, from Othie AI. Commands are `othie` and `othie-mcp`,
 and MCP configuration uses the `othie` server key and `OTHIE_*` environment variables.
 Rebuild and regenerate host configuration with `host-config`, replacing the old

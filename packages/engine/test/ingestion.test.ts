@@ -49,3 +49,33 @@ describe("offline-first ingestion",()=>{
     const f=await fixture();cleanups.push(f.root);const oldPath=join(f.docs,"old.md");const newPath=join(f.docs,"new.md");await writeFile(oldPath,"# Naming\nUse the blue label.");const engine=new OthieEngine(f.config,f.data);await engine.start();try{await waitFor(()=>engine.store.getDocument(oldPath,"company")?.status==="active");await rename(oldPath,newPath);await engine.ingestion.reconcile();await waitFor(()=>engine.store.getDocument(newPath,"company")?.status==="active");expect(engine.store.getDocument(oldPath,"company")?.status).toBe("revoked");f.config.profiles.company!.exclusions.push("new.md");await engine.ingestion.reconcile();expect(engine.store.getDocument(newPath,"company")?.status).toBe("revoked");}finally{await engine.stop();}
   });
 });
+
+it("rebuilds older chunks once and exports a wrapped Markdown qualification verbatim", async () => {
+  const f = await fixture();
+  cleanups.push(f.root);
+  f.config.profiles.company!.providers = { embeddings: [], extraction: [], synthesis: [] };
+  const path = join(f.docs, "refunds.md");
+  const text = "Keep all receipts for\n  expense claims.\n\nUnless the total is below $10.";
+  await writeFile(path, "# Expenses\n" + text);
+  let previous: string | undefined;
+  for (const pass of ["initial", "upgrade", "restart"]) {
+    const engine = new OthieEngine(f.config, f.data);
+    try {
+      await engine.start();
+      await waitFor(() => engine.store.getDocument(path, "company")?.status === "active"
+        && (engine.store.db.prepare("SELECT COUNT(*) AS n FROM jobs").get() as { n: number }).n === 0);
+      const revision = engine.store.getDocument(path, "company")!.active_revision_id!;
+      const identity = JSON.parse(engine.store.getMetadata("build_identity")!);
+      if (pass === "initial") {
+        delete identity.chunkFormat;
+        engine.store.setMetadata("build_identity", JSON.stringify(identity));
+      } else {
+        if (pass === "upgrade") expect(revision).not.toBe(previous);
+        else expect(revision).toBe(previous);
+        const { brief } = await engine.context("company", { query: "expense receipts" });
+        expect(brief.permitted_excerpts).toMatchObject([{ text, citation: { source: "s1/refunds.md", at: "lines 2-5" } }]);
+      }
+      previous = revision;
+    } finally { await engine.stop(); }
+  }
+});
