@@ -43,6 +43,7 @@ import { scopeCompositionCases, scopeCompositionDocuments } from "./scope-compos
 import { scopeEventConditionCases, scopeEventConditionDocuments } from "./scope-event-condition-cases.js";
 import { scopePrerequisiteCases, scopePrerequisiteDocuments } from "./scope-prerequisite-cases.js";
 import { scopeAlternativeCases, scopeAlternativeDocuments } from "./scope-alternative-cases.js";
+import { scopePermissionCases, scopePermissionDocuments } from "./scope-permission-cases.js";
 import { subjectAdmission } from "./scope-subject.js";
 
 export const queryScopeStrategies = ["lexical", "drop-request", "mask-call-arguments"] as const;
@@ -89,6 +90,9 @@ const actionCandidates = [
   { scope: "alternative",
     intervention: "Compare alternative and plural conditions within shared and local prerequisites, and bare plural objects against compound nouns.",
     limitations: "Heuristic English number, determiner and coordination cues. Ambiguous phrases need independent judgments." },
+  { scope: "permission",
+    intervention: "For first-person permission requirement questions, bind the requested action to the direct object or one item of its governed list.",
+    limitations: "Explicit English introductions and single-line list items. No inference from headings or unrelated grants, and no semantic equivalence for object names." },
 ] as const satisfies readonly { scope: ActionScope; intervention: string; limitations: string }[];
 
 const standalone = {
@@ -107,6 +111,7 @@ const standalone = {
   "scope-event-condition": { name: "event_condition", documents: scopeEventConditionDocuments, cases: scopeEventConditionCases },
   "scope-prerequisite": { name: "prerequisite", documents: scopePrerequisiteDocuments, cases: scopePrerequisiteCases },
   "scope-alternative": { name: "alternative", documents: scopeAlternativeDocuments, cases: scopeAlternativeCases },
+  "scope-permission": { name: "permission", documents: scopePermissionDocuments, cases: scopePermissionCases },
 };
 const extendedCorpora = ["qualified-bindings", ...Object.keys(standalone)];
 const candidates = ["assertion-subject", "scope-reference", "scope-request", "scope-subject", "scope-position",
@@ -285,13 +290,14 @@ export async function runQueryScope(options: ReturnType<typeof queryScopeOptions
           const role = mode === "excerpts" ? "reference" : "authoritative";
           engine.store.beginReplacement({ documentId: id, revisionId: revision, path: sourcePath, profile: "company", role, authority: 80, weight: 1,
             contentHash, parserVersion: "scope-fixture", chunkerVersion: "scope-fixture", mtimeMs: 1, size: Buffer.byteLength(document.text) });
+          const location = "lines 1-" + document.text.split("\n").length;
           const chunk: ChunkRecord = { id: `${id}-chunk`, documentId: id, revisionId: revision, profile: "company", sourcePath, sourceRole: role,
-            authorityPriority: 80, retrievalWeight: 1, heading: "", location: "lines 1-1", text: document.text, contentHash, tokenCount: countTokens(document.text, "o200k_base") };
+            authorityPriority: 80, retrievalWeight: 1, heading: "", location, text: document.text, contentHash, tokenCount: countTokens(document.text, "o200k_base") };
           engine.store.publishReplacement(id, revision, contentHash, [chunk]); chunks.push(chunk);
           if (mode === "rules_only") {
             const model = config.models.compiler;
             const rule: RuleRecord = { id: `${id}-rule`, documentId: id, revisionId: revision, profile: "company", sourcePath,
-              text: document.text, quotation: document.text, location: "lines 1-1", authorityPriority: 80, global: false,
+              text: document.text, quotation: document.text, location, authorityPriority: 80, global: false,
               category: "fixture", applicability: "fixture", modelIdentity: `${model.provider}:${model.model}:${model.revision}`, promptVersion: EXTRACTION_PROMPT_VERSION };
             engine.store.replaceRules(id, revision, [rule]);
           }

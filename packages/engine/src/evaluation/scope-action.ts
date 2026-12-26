@@ -24,7 +24,7 @@ type Action = { verb: string; object: string[] };
 type Sentence = { source: string; text: string; index: number };
 type Trigger = { marker: string; terms: string[] };
 type CompositionScope = Exclude<EventScope, boolean>;
-export type ActionScope = "action" | "predicate" | "trigger" | "event" | "coordination" | CompositionScope;
+export type ActionScope = "action" | "predicate" | "trigger" | "event" | "coordination" | CompositionScope | "permission";
 const compositionScope = (scope: ActionScope): scope is CompositionScope =>
   scope === "composition" || conditionScope(scope);
 
@@ -235,11 +235,40 @@ function includesPhrase(words: readonly string[], phrase: readonly string[]) {
   return phrase.length > 0 && words.some((_, start) => phrase.every((word, offset) => words[start + offset] === word));
 }
 
+// "You need permission to X" imposes a prerequisite. It neither grants X
+// nor requires doing X. Only consider these assertions for approval questions.
+function permissionRequirements(sentence: Sentence, documents: readonly { name: string; text: string }[]) {
+  const introduction = /^you\s+need\s+permission\s+to\s+([\p{L}-]+)(?:\s+(.+)|:)$/iu.exec(sentence.text);
+  if (!introduction) return [];
+  const verb = introduction[1]!.toLowerCase();
+  const requirement = (item: string, text: string) => ({
+    ...sentence, text, verb, object: objectWords(item.split(coordinatedObjectEnd, 1)[0]!),
+    triggers: eventTriggers(item, "alternative"), position: "obligation" as const,
+    standards: [] as string[], definite: false, nominalObject: [] as string[],
+  });
+  if (introduction[2]) return [requirement(introduction[2], sentence.text)];
+
+  const original = documents.find(({ name }) => name === sentence.source)!.text;
+  const start = [...sourceSentences.segment(original)][sentence.index]!.index;
+  const tail = original.slice(start);
+  const items = [];
+  // Bind each bullet independently. Keep the contiguous source span for
+  // review, stopping at the first paragraph or new heading after the list.
+  for (const line of tail.matchAll(/\r?\n([^\r\n]*)/gu)) {
+    if (!line[1]!.trim()) continue;
+    const bullet = /^\s*(?:[-*+•]|\d+[.)])\s+(.+)$/u.exec(line[1]!);
+    if (!bullet) break;
+    items.push(requirement(bullet[1]!, tail.slice(0, line.index + line[0].length).trim()));
+  }
+  return items;
+}
+
 /** Evaluation-only admission for requests whose action and object can be parsed.
  * Match within a single predicate and keep the original whole-source evidence.
  */
-export function actionAdmission(text: string, sentences: readonly Sentence[], scope: ActionScope,
+export function actionAdmission(text: string, sentences: readonly Sentence[], candidate: ActionScope,
   documents: readonly { name: string; text: string }[]) {
+  const scope = candidate === "permission" ? "alternative" : candidate;
   const predicates = scope !== "action";
   const composition = compositionScope(scope);
   const coordination = composition ? scope : scope === "coordination";
@@ -259,8 +288,10 @@ export function actionAdmission(text: string, sentences: readonly Sentence[], sc
 
   const requestedTriggers = scoped ? eventTriggers(unquoted, coordination) : predicates ? triggers(unquoted) : [];
   const expectedVerbs = scoped ? parsed.requests.flatMap(({ verb }) => actionForms(verb)) : [];
-  const assertions = sentences.flatMap((sentence) => assertedAction(sentence, scope, expectedVerbs));
-  const eligible = assertions.filter(({ position, standards }) =>
+  const approval = candidate === "permission" && /^do\s+i\s+need\s+permission\s+to\s+/iu.test(unquoted);
+  const assertions = approval ? sentences.flatMap((sentence) => permissionRequirements(sentence, documents))
+    : sentences.flatMap((sentence) => assertedAction(sentence, scope, expectedVerbs));
+  const eligible = approval ? assertions : assertions.filter(({ position, standards }) =>
     (!request.positions.length || request.positions.includes(position)) &&
     (!request.standards.length || standards.some((standard) => request.standards.includes(standard))));
   const bindings = parsed.requests.map(({ verb, object, triggers: ownTriggers }) => {
@@ -284,7 +315,7 @@ export function actionAdmission(text: string, sentences: readonly Sentence[], sc
     const objectMatches = parsed.fallback === "object" && !matches.length && !paraphraseMatches.length
       ? eligible.filter((assertion) => includesPhrase(assertion.object, object)) : [];
     const bound = [...new Set([...matches, ...paraphraseMatches, ...objectMatches])];
-    const matchKind = (assertion: typeof bound[number]) => matches.includes(assertion) ? "action-and-object"
+    const matchKind = (assertion: typeof bound[number]) => approval ? "permission-requirement" : matches.includes(assertion) ? "action-and-object"
       : paraphraseMatches.includes(assertion) ? "verb-alias-and-object" : "object";
     if (scoped) {
       const requested = ownTriggers ?? requestedTriggers;
