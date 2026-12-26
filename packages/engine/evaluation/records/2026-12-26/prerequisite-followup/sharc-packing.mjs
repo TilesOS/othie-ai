@@ -107,14 +107,15 @@ async function evaluate(engine, scenario, rulesOnly, { compare, inspect }) {
       excerpts: rulesOnly ? [] : candidates, keywordAvailable, vectorAvailable }, true, store.getRevisionCounters());
     return { result, score: score(scenario, candidates, result, rulesOnly) };
   };
-  const results = {};
+  const results = {}, responses = {};
   for (const [key, allow] of Object.entries(strategies)) {
     const packed = pack(allow);
     if (key === "engine") assert.deepEqual(packed.result, original);
     results[key] = packed.score;
+    if (inspect) responses[key] = packed.result;
   }
   const row = { question_sha256: sha(query), sources, mixed: sources.length > 0 && sources.length < documents.length, results };
-  if (inspect) row.diagnostics = inspect({ scenario, results, admission,
+  if (inspect) row.diagnostics = inspect({ scenario, results, responses, admission,
     ranked: ranked.map((item) => basename(item.sourcePath)), repack: (allow) => pack(allow).score });
   return row;
 }
