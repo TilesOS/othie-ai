@@ -1,0 +1,578 @@
+{
+  "protocol": "scope-excerpt-recovery-v1",
+  "unchanged_reports": 274,
+  "changed_reports": [
+    {
+      "corpus": "scope-request",
+      "name": "results.json",
+      "sha256": "2679a6ddea467864c69d937cda168528c1b34d5efbf43753a69173caa7a23e3a",
+      "expansions": [
+        {
+          "id": "request-quoted-rule",
+          "source": "s1/loading-bay.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 14
+        },
+        {
+          "id": "request-deferred",
+          "source": "s1/loading-bay.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 8
+        },
+        {
+          "id": "request-deferred-and-rule",
+          "source": "s1/fleet-charging.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 14
+        }
+      ]
+    },
+    {
+      "corpus": "scope-request",
+      "name": "assertion-candidates.json",
+      "sha256": "2435bc3aeb524d36289ecd2721a5fd5c01d6a3b5dde3aa2b0c46b4fff2a86c0c",
+      "expansions": [
+        {
+          "id": "request-quoted-rule",
+          "source": "s1/loading-bay.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 4
+        },
+        {
+          "id": "request-deferred-and-rule",
+          "source": "s1/fleet-charging.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 4
+        }
+      ]
+    },
+    {
+      "corpus": "scope-request",
+      "name": "reference-candidates.json",
+      "sha256": "b83db5c47963b822b0a65e9603c7465dc63c2e721988c1cae1b8997c8c0d5860",
+      "expansions": [
+        {
+          "id": "request-quoted-rule",
+          "source": "s1/loading-bay.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 2
+        },
+        {
+          "id": "request-deferred-and-rule",
+          "source": "s1/fleet-charging.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 2
+        }
+      ]
+    },
+    {
+      "corpus": "scope-event",
+      "name": "results.json",
+      "sha256": "6cd075291e66e2ad71470177fe9eaee7ba9dfc87e45a8a25f2a36bca7fc4e49c",
+      "expansions": [
+        {
+          "id": "different-trigger-per-action",
+          "source": "s1/ink-carts.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 14
+        },
+        {
+          "id": "crossed-action-trigger",
+          "source": "s1/ink-carts.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 14
+        },
+        {
+          "id": "second-action-leading-trigger",
+          "source": "s1/ink-carts.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 14
+        }
+      ]
+    },
+    {
+      "corpus": "scope-event",
+      "name": "assertion-candidates.json",
+      "sha256": "bb0218dcb813818580580eccda2fd9061d00334fda30b7864c6bd786566f7eda",
+      "expansions": [
+        {
+          "id": "different-trigger-per-action",
+          "source": "s1/ink-carts.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 4
+        },
+        {
+          "id": "crossed-action-trigger",
+          "source": "s1/ink-carts.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 4
+        },
+        {
+          "id": "second-action-leading-trigger",
+          "source": "s1/ink-carts.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 4
+        }
+      ]
+    },
+    {
+      "corpus": "scope-event",
+      "name": "reference-candidates.json",
+      "sha256": "4a71ecc693a2cc408cd7507288148aa98852d089f1b5001f90aa39a8b08640dd",
+      "expansions": [
+        {
+          "id": "different-trigger-per-action",
+          "source": "s1/ink-carts.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 2
+        },
+        {
+          "id": "crossed-action-trigger",
+          "source": "s1/ink-carts.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 2
+        },
+        {
+          "id": "second-action-leading-trigger",
+          "source": "s1/ink-carts.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 2
+        }
+      ]
+    },
+    {
+      "corpus": "scope-coordination",
+      "name": "results.json",
+      "sha256": "f241193ab2101e5b39fcaa286dadebfba187b6df834d6475d3b48614b142e379",
+      "expansions": [
+        {
+          "id": "passive-series-crossed-trigger",
+          "source": "s1/ink-tray.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 14
+        },
+        {
+          "id": "passive-conjunct-new-subject",
+          "source": "s1/filter-schedule.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 14
+        },
+        {
+          "id": "passive-subject-separation",
+          "source": "s1/filter-schedule.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 14
+        }
+      ]
+    },
+    {
+      "corpus": "scope-coordination",
+      "name": "assertion-candidates.json",
+      "sha256": "4938e073a280a60ae89c3e46c93abd22b01cc4e25c210201a15e64f3016de636",
+      "expansions": [
+        {
+          "id": "passive-series-crossed-trigger",
+          "source": "s1/ink-tray.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 4
+        },
+        {
+          "id": "passive-conjunct-new-subject",
+          "source": "s1/filter-schedule.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 4
+        },
+        {
+          "id": "passive-subject-separation",
+          "source": "s1/filter-schedule.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 4
+        }
+      ]
+    },
+    {
+      "corpus": "scope-coordination",
+      "name": "reference-candidates.json",
+      "sha256": "d33263d4605ce33741868a7613e08d89c9fdefba84cd7d731299150b42dc630f",
+      "expansions": [
+        {
+          "id": "passive-series-crossed-trigger",
+          "source": "s1/ink-tray.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 2
+        },
+        {
+          "id": "passive-conjunct-new-subject",
+          "source": "s1/filter-schedule.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 2
+        },
+        {
+          "id": "passive-subject-separation",
+          "source": "s1/filter-schedule.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 2
+        }
+      ]
+    },
+    {
+      "corpus": "scope-permission",
+      "name": "results.json",
+      "sha256": "ee498eb6ae144921df59583c0c4a710a1045be6cfd45cc25e3d328c4d407a078",
+      "expansions": [
+        {
+          "id": "need-direct",
+          "source": "s1/sales-heading.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 14
+        },
+        {
+          "id": "need-is-not-grant",
+          "source": "s1/sign-out.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 14
+        },
+        {
+          "id": "match-list-not-heading",
+          "source": "s1/sign-out.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 14
+        },
+        {
+          "id": "heading-with-different-list",
+          "source": "s1/sign-out.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 14
+        },
+        {
+          "id": "object-not-in-list",
+          "source": "s1/sign-out.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 14
+        },
+        {
+          "id": "multiple-required-sources",
+          "source": "s1/sales-heading.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 14
+        },
+        {
+          "id": "specified-object",
+          "source": "s1/sales-heading.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 14
+        },
+        {
+          "id": "cross-item-words",
+          "source": "s1/sales-heading.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 14
+        },
+        {
+          "id": "cross-source-words",
+          "source": "s1/sales-heading.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 14
+        },
+        {
+          "id": "unlisted-action",
+          "source": "s1/sales-heading.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 14
+        }
+      ]
+    },
+    {
+      "corpus": "scope-permission",
+      "name": "assertion-candidates.json",
+      "sha256": "1a07bfdc8b3bb2351f9b6bc294fd03f416a70b8f09fdb97f4c87fe8650bd919e",
+      "expansions": [
+        {
+          "id": "need-direct",
+          "source": "s1/sales-heading.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 4
+        },
+        {
+          "id": "need-is-not-grant",
+          "source": "s1/sign-out.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 4
+        },
+        {
+          "id": "match-list-not-heading",
+          "source": "s1/sign-out.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 4
+        },
+        {
+          "id": "heading-with-different-list",
+          "source": "s1/sign-out.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 4
+        },
+        {
+          "id": "object-not-in-list",
+          "source": "s1/sign-out.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 4
+        },
+        {
+          "id": "multiple-required-sources",
+          "source": "s1/sales-heading.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 4
+        },
+        {
+          "id": "specified-object",
+          "source": "s1/sales-heading.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 4
+        },
+        {
+          "id": "cross-item-words",
+          "source": "s1/sales-heading.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 4
+        },
+        {
+          "id": "cross-source-words",
+          "source": "s1/sales-heading.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 4
+        },
+        {
+          "id": "unlisted-action",
+          "source": "s1/sales-heading.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 4
+        }
+      ]
+    },
+    {
+      "corpus": "scope-permission",
+      "name": "reference-candidates.json",
+      "sha256": "39ee2fc4868097b45c57de74d8f4d025b208585e2158e31ff13ce1b0883f3833",
+      "expansions": [
+        {
+          "id": "need-direct",
+          "source": "s1/sales-heading.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 4
+        },
+        {
+          "id": "need-is-not-grant",
+          "source": "s1/sign-out.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 2
+        },
+        {
+          "id": "match-list-not-heading",
+          "source": "s1/sign-out.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 4
+        },
+        {
+          "id": "heading-with-different-list",
+          "source": "s1/sign-out.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 4
+        },
+        {
+          "id": "object-not-in-list",
+          "source": "s1/sign-out.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 4
+        },
+        {
+          "id": "multiple-required-sources",
+          "source": "s1/sales-heading.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 4
+        },
+        {
+          "id": "specified-object",
+          "source": "s1/sales-heading.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 4
+        },
+        {
+          "id": "cross-item-words",
+          "source": "s1/sales-heading.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 4
+        },
+        {
+          "id": "cross-source-words",
+          "source": "s1/sales-heading.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 4
+        },
+        {
+          "id": "unlisted-action",
+          "source": "s1/sales-heading.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 4
+        }
+      ]
+    },
+    {
+      "corpus": "scope-permission",
+      "name": "request-candidates.json",
+      "sha256": "b2e922e3741e36736e8254fa19401280de8aa73b9d9cdb48e36432290579b0b1",
+      "expansions": [
+        {
+          "id": "need-direct",
+          "source": "s1/sales-heading.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 2
+        },
+        {
+          "id": "match-list-not-heading",
+          "source": "s1/sign-out.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 2
+        },
+        {
+          "id": "heading-with-different-list",
+          "source": "s1/sign-out.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 2
+        },
+        {
+          "id": "object-not-in-list",
+          "source": "s1/sign-out.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 2
+        },
+        {
+          "id": "multiple-required-sources",
+          "source": "s1/sales-heading.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 2
+        },
+        {
+          "id": "specified-object",
+          "source": "s1/sales-heading.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 2
+        },
+        {
+          "id": "cross-item-words",
+          "source": "s1/sales-heading.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 2
+        },
+        {
+          "id": "cross-source-words",
+          "source": "s1/sales-heading.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 2
+        },
+        {
+          "id": "unlisted-action",
+          "source": "s1/sales-heading.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 2
+        }
+      ]
+    },
+    {
+      "corpus": "scope-permission",
+      "name": "subject-candidates.json",
+      "sha256": "c92c0fe0ab403742a20f9d1be35799b5bfbf745548ae434cc6125d49c76bd518",
+      "expansions": [
+        {
+          "id": "unlisted-action",
+          "source": "s1/sales-heading.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 2
+        }
+      ]
+    },
+    {
+      "corpus": "scope-permission",
+      "name": "position-candidates.json",
+      "sha256": "00ccb91cde7a20396e339fb43503d6012be5737b42ee5a6c0e87fdf12b34029c",
+      "expansions": [
+        {
+          "id": "unlisted-action",
+          "source": "s1/sales-heading.md",
+          "earlier_excerpts": 1,
+          "relevant": false,
+          "occurrences": 2
+        }
+      ]
+    }
+  ],
+  "changed_rows": 408,
+  "packer_sha256": [
+    "b51c5f4ea71722936864f8c18d1c23759f176f884dbda7cca50255b0f82302ee",
+    "a3c128e9c7f1841ea89fcee90a70c34d39384e81d076d44cb90e53b7876f635b"
+  ]
+}
