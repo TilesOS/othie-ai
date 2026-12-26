@@ -1,5 +1,5 @@
 import { meaningfulTerms } from "../retrieval/terms.js";
-import { eventLead, eventNoun, eventParticiple, eventPredicates, eventTriggerGroups, eventTriggers, eventTriggerStatus, eventVerb, explicitNominalEvent, type EventScope } from "./scope-event.js";
+import { conditionScope, eventLead, eventNoun, eventParticiple, eventPredicates, eventTriggerGroups, eventTriggers, eventTriggerStatus, eventVerb, explicitNominalEvent, type EventScope } from "./scope-event.js";
 import { positionRequest, positionSentence } from "./scope-position.js";
 import { maskQuotedRequestText } from "./scope-request.js";
 
@@ -23,9 +23,10 @@ const introducedVerb = /^(?:then|to)\s+/iu;
 type Action = { verb: string; object: string[] };
 type Sentence = { source: string; text: string; index: number };
 type Trigger = { marker: string; terms: string[] };
-export type ActionScope = "action" | "predicate" | "trigger" | "event" | "coordination" | "composition" | "event-condition";
-const compositionScope = (scope: ActionScope): scope is "composition" | "event-condition" =>
-  scope === "composition" || scope === "event-condition";
+type CompositionScope = Exclude<EventScope, boolean>;
+export type ActionScope = "action" | "predicate" | "trigger" | "event" | "coordination" | CompositionScope;
+const compositionScope = (scope: ActionScope): scope is CompositionScope =>
+  scope === "composition" || conditionScope(scope);
 
 function objectWords(text: string) {
   return meaningfulTerms(text).map((word) => word.replace(/ies$/u, "y").replace(/(ss|ch|sh|x|ns)es$/u, "$1").replace(/(?<![su])s$/u, ""));
@@ -204,7 +205,7 @@ function assertedAction({ text, source, index }: Sentence, scope: ActionScope, e
     const body = passive ? tail.replace(/^be\s+/iu, "")
       : complement ? tail.slice(predicate.length - complement.length) : tail;
     const distinctSubject = (phrase: string) => coordination
-      ? separatePassiveSubject(phrase, compositionScope(scope) ? expectedVerbs : undefined, scope === "event-condition") : undefined;
+      ? separatePassiveSubject(phrase, compositionScope(scope) ? expectedVerbs : undefined, conditionScope(scope)) : undefined;
     const parts = eventPredicates(body, scoped.fronted, passive
       ? (phrase) => eventParticiple(/^\p{L}+/u.exec(phrase.replace(/^be\s+/iu, "").toLowerCase())?.[0] ?? "")
         || Boolean(distinctSubject(phrase))
@@ -340,7 +341,7 @@ function coordinatedTriggerStatus(requested: readonly Trigger[], asserted: reado
   antecedents: ReturnType<typeof eventAntecedents>, coordination: EventScope) {
   const wanted = eventTriggerGroups(requested);
   const found = eventTriggerGroups(asserted);
-  const nominal = (terms: readonly string[]) => explicitNominalEvent(terms, coordination === "event-condition");
+  const nominal = (terms: readonly string[]) => explicitNominalEvent(terms, conditionScope(coordination));
   const sameEvent = typeof coordination === "string"
     ? (left: readonly string[], right: readonly string[]) => sameActionEvent(nominal(left), nominal(right))
     : sameActionEvent;
@@ -371,7 +372,7 @@ function eventAntecedents(assertion: ReturnType<typeof assertedAction>[number], 
       const eventText = text.replace(locativeEvent, "");
       const described = compositionScope(scope) ? descriptiveEvent.exec(eventText)
         : scope === "coordination" ? descriptiveEvent.exec(text) : undefined;
-      const postnominal = scope === "event-condition" ? postnominalEvent.exec(eventText) : undefined;
+      const postnominal = conditionScope(scope) ? postnominalEvent.exec(eventText) : undefined;
       const objectForEvent = (match: RegExpExecArray | null | undefined, noun: number, object: number) =>
         match && eventNoun({ marker: trigger.marker, terms: [match[noun]!.toLowerCase()] }) === verb ? objectWords(match[object]!) : [];
       const namedObject = objectForEvent(postnominal, 1, 2);

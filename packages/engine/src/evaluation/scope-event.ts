@@ -21,7 +21,11 @@ const irregular: ReadonlyMap<string, string> = new Map([
 ]);
 
 export type EventTrigger = { marker: string; terms: string[]; alternative?: true };
-export type EventScope = boolean | "composition" | "event-condition";
+export type EventScope = boolean | "composition" | "event-condition" | "prerequisite";
+
+export function conditionScope(scope: string | boolean): scope is "event-condition" | "prerequisite" {
+  return scope === "event-condition" || scope === "prerequisite";
+}
 
 export function eventVerb(word: string) {
   return irregular.get(word) ?? word;
@@ -36,21 +40,63 @@ function startsSharedEvent(phrase: string) {
   return head.endsWith("ing") || eventNouns.has(head);
 }
 
-function sharedMarkerEvents(body: string) {
+function continuesObject(previous: string, phrase: string) {
+  // In "moving the wrench and sanding block", the determiner can govern
+  // both nouns. A fresh determiner in "sanding the block" starts an event.
+  return /^\p{L}+ing\s+(?:the|an?|each|both|these|those)\s+/u.test(previous)
+    && /^\p{L}+ing\s+(?!(?:the|an?|each|both|these|those)\s)\p{L}+$/u.test(phrase);
+}
+
+function sharedMarkerEvents(body: string, distinguishObjects: boolean) {
   const [first, ...tail] = body.split(eventJoin);
   const events = [{ event: first!, alternative: false }];
   for (let index = 0; index < tail.length; index += 2) {
     const phrase = tail[index + 1]!;
-    if (startsSharedEvent(phrase)) {
+    const previous = events.at(-1)!;
+    if (startsSharedEvent(phrase) && !(distinguishObjects && continuesObject(previous.event, phrase))) {
       events.push({ event: phrase, alternative: tail[index] === "or" });
     } else {
-      events.at(-1)!.event += ` ${tail[index]} ${phrase}`;
+      previous.event += ` ${tail[index]} ${phrase}`;
     }
   }
   return events;
 }
 
+function markerPhrases(body: string, condition: string, scope: EventScope) {
+  if (time.test(condition)) {
+    if (conditionScope(scope)) return sharedMarkerEvents(body, scope === "prerequisite");
+    if (scope === "composition" && /^\p{L}+ing(?:\s+or\s+\p{L}+ing)+$/u.test(body)) {
+      return body.split(/\s+or\s+/u).map((event, offset) => ({ event, alternative: offset > 0 }));
+    }
+  }
+  if (scope === "prerequisite" && positive.test(condition)) {
+    // Only distribute a positive marker across complete clauses. A list of
+    // subjects and a negated conjunction each stay together.
+    const clauses = body.split(/\s+and\s+/u);
+    const finiteClause = /^(?:the|an?|each)\s+(?:\p{L}+\s+){1,3}(?:\p{L}+s|are|were|\p{L}+ed)(?:\s|$)/u;
+    if (clauses.length > 1 && clauses.every((clause) => finiteClause.test(clause))) {
+      return clauses.map((event) => ({ event, alternative: false }));
+    }
+  }
+  return [{ event: body, alternative: false }];
+}
+
 export function eventTriggers(text: string, coordination: EventScope = false): EventTrigger[] {
+  if (coordination === "prerequisite") {
+    // A comma after a temporal choice introduces a shared qualification.
+    // Keep conditions inside each alternative local, even with "either".
+    const boundary = /,\s*(?=(?:provided\s+that|if|when|unless)\s+)/iu.exec(text);
+    if (boundary) {
+      const branches = parseTriggers(text.slice(0, boundary.index), coordination);
+      if (branches.some(({ marker, alternative }) => alternative && time.test(marker))) {
+        return combineTriggers(branches, parseTriggers(text.slice(boundary.index + boundary[0].length), coordination));
+      }
+    }
+  }
+  return parseTriggers(text, coordination);
+}
+
+function parseTriggers(text: string, coordination: EventScope): EventTrigger[] {
   const markers = [...text.matchAll(marker)];
   const common: EventTrigger[] = [];
   const triggers = markers.flatMap((match, index) => {
@@ -59,12 +105,7 @@ export function eventTriggers(text: string, coordination: EventScope = false): E
       .replace(coordination ? /\s+(?:and|or)\s*$/iu : /\s+and\s*$/iu, "");
     const alternative = coordination && /\s+or\s*$/iu.test(text.slice(0, match.index));
     const condition = match[1]!.toLowerCase().replace(/\s+/gu, " ");
-    const normalized = body.trim().toLowerCase();
-    const events = coordination === "event-condition" && time.test(condition) ? sharedMarkerEvents(normalized)
-      : coordination === "composition" && time.test(condition)
-      && /^\p{L}+ing(?:\s+or\s+\p{L}+ing)+$/u.test(normalized)
-      ? normalized.split(/\s+or\s+/u).map((event, offset) => ({ event, alternative: offset > 0 }))
-      : [{ event: normalized, alternative: false }];
+    const events = markerPhrases(body.trim().toLowerCase(), condition, coordination);
     const matched = events.flatMap(({ event, alternative: sharedAlternative }, offset) => {
       const terms = event.match(/[\p{L}\p{N}]+/gu)?.filter((word) => !/^(?:a|an|the)$/u.test(word)) ?? [];
       return terms.length ? [{ marker: condition, terms, ...((!offset && alternative) || sharedAlternative ? { alternative: true as const } : {}) }] : [];
@@ -108,7 +149,7 @@ export function eventPredicates(body: string, fronted: EventTrigger[], startsAct
     const next = boundary.index + boundary[0].length;
     const rest = body.slice(next);
     if ((typeof coordination === "string" && conditionStart.test(rest)) || !startsAction(rest)) continue;
-    if (coordination === "event-condition" && boundary[0].trim().toLowerCase() === "and"
+    if (conditionScope(coordination) && boundary[0].trim().toLowerCase() === "and"
       && startsSharedEvent(rest.toLowerCase())) {
       const previous = eventTriggers(body.slice(start, boundary.index), coordination).at(-1);
       if (previous && time.test(previous.marker)) continue;
