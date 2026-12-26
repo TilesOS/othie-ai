@@ -4,11 +4,13 @@ import { subjectAdmission } from "../../../../dist/src/evaluation/scope-subject.
 import { decide, sharcFixtures } from "../prerequisite-followup/sharc-fixtures.mjs";
 import { groups, replay, sha, summarize } from "../prerequisite-followup/sharc-packing.mjs";
 
-const [dev, test, train, ...extra] = process.argv.slice(2);
-assert(dev && test && train && !extra.length, "Usage: node probe-sharc-permission.mjs <dev> <test> <train>");
+const [dev, test, train, flag, ...extra] = process.argv.slice(2);
+assert(dev && test && train && (!flag || flag === "--original") && !extra.length,
+  "Usage: node probe-sharc-permission.mjs <dev> <test> <train> [--original]");
 const inputs = await sharcFixtures(dev, test, train);
 const prior = async (name) => JSON.parse(await readFile(new URL("../prerequisite-followup/checks/" + name, import.meta.url)));
-const grouped = await prior("sharc-packing.json");
+const grouped = flag ? await prior("sharc-packing.json")
+  : JSON.parse(await readFile(new URL("checks/sharc-packing.json", import.meta.url)));
 const transfer = await prior("sharc-transfer.json");
 const original = { ...(await prior("sharc-subject.json")).scores, train: transfer.scores };
 const digest = (value) => sha(JSON.stringify(value));

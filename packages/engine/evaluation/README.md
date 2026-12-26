@@ -587,6 +587,25 @@ retrieval and packing over every snippet labeled for the same question.
 The multiword filter improves rejection on those questions. The structured
 candidate still loses relevant sources. Both remain evaluation-only.
 
+### Alternatives, permission lists and excerpt recovery
+
+`--candidate scope-alternative` compares shared and branch-local conditions.
+`--candidate scope-permission` also checks explicit requirements for
+permission against direct objects and individual list items. Both are
+opt-in evaluations. The new corpora are `scope-alternative` and
+`scope-permission`. Check the corresponding `*-candidates.json` reports.
+
+```sh
+npm run eval:query-scope -- --corpus scope-permission --candidate scope-permission --out "$(mktemp -d)/run" --repeats 2
+```
+
+The [follow-up record](records/2026-12-26/alternative-followup/README.md)
+includes the 17-corpus replay and ShARC interventions that separate
+ranking, source selection and whole-evidence packing. It preserves the
+failed single-excerpt expansion and the results after restricting
+recovery to repeated citations from one chunk. The final packer leaves
+all 289 frozen scope reports unchanged.
+
 ## Complete adapter-process latency
 
 `npm run eval:hook-latency -- --out /tmp/othie-hook-latency` launches both compiled
