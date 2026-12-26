@@ -1,6 +1,6 @@
 # Othie verification
 
-Updated December 14, 2026 on macOS with Node.js 24.18.0. The October 14
+Updated December 26, 2026 UTC on macOS with Node.js 24.18.0. The October 14
 combined verification ran on Linux with Node.js 24.19.0. Earlier model and native-host
 observations below were also recorded on macOS with Node.js 24.18.0. The deterministic suite uses
 synthetic documents and provider fixtures; it requires no model training or downloads.
@@ -9,10 +9,10 @@ synthetic documents and provider fixtures; it requires no model training or down
 
 | Check | Result |
 | --- | --- |
-| `npm ci --no-audit --no-fund` | December 14 clean installation passes with the updated lockfile |
+| `npm ci --no-audit --no-fund` | December 26 clean installation passes with the updated lockfile |
 | `npm run build` | All workspaces pass and Next.js 16.4.6 exports the website routes |
 | `npm run typecheck` | All workspaces pass |
-| `npm test` | December 14 workspace run passes 351 deterministic tests and skips one opt-in real-model test |
+| `npm test` | December 26 workspace run passes 361 deterministic tests and skips one opt-in real-model test |
 | MCP/lifecycle/cross-host and latency tests within `npm test` | Eight engine process tests pass |
 | November 21 compiled hook latency evaluator, three repeats | 24/24 delivery and default 2,000 ms gates pass; parent process wall time 257–285 ms on the synthetic lexical workload |
 | Combined-history strict evaluator checks | Fresh engine 14/14, including stall controls; actual-default normal paths 8/8 |
@@ -86,6 +86,12 @@ synthetic documents and provider fixtures; it requires no model training or down
 | December 14 LanceDB storage compatibility | LanceDB 0.42.1 reopens a full-text and vector index seeded by 0.38.0, writes additional rows, and retrieves both old and new rows. |
 | December 14 compiled hook latency, three repeats | 24/24 delivery and default 2,000 ms gates pass. Parent process wall time is 269–389 ms on the synthetic lexical workload. |
 | December 14 published desktop CI | `5886422` passes on macOS and Windows after a targeted macOS retry resolves a hosted-runner capacity cancellation. |
+| December 26 policy prerequisites | 1,608/1,608 exact checks across 15 corpora. Nine of 14 later probes pass. One previously passing probe loses required evidence. |
+| December 26 ShARC question subjects | Multiword subject matching retains 238/251 relevant test snippets and rejects 437/502 irrelevant snippets. It loses no previous positive on any of the three splits. |
+| December 26 grouped ShARC replay | 809 groups across 1,537 pairs. Source span recovery fixes all nine quotation mismatches. Both export modes reproduce in reverse question order. |
+| December 26 parser compatibility | Minimatch 11.0.27 passes 28/30 with the installed, stable and canary parsers. Installed 10.2.6 passes 30/30. |
+| December 26 compiled hook latency | 24/24 delivery and default 2,000 ms deadline checks pass. Parent process wall time is 281–326 ms. |
+| December 26 published desktop CI | `954675e` passes macOS and Windows installation, typecheck, lint, tests and Windows startup syntax. The new local changes await CI. |
 | November 10 prior-history CI inspection/retry | `ed3dcdb` passes Windows installation, typechecks, lint, tests and startup syntax; macOS cancelled without steps in both the initial run and one requested retry; macOS remains open |
 | November 2 prior-history CI inspection | `5937f7c` passes macOS and Windows installation, typechecks/tests and Windows startup syntax |
 | `npm run lint --workspace=@othie/website` | Pass |
@@ -96,9 +102,9 @@ synthetic documents and provider fixtures; it requires no model training or down
 | Fixed recorded-input applicability replay, three repeats | 96/96 valid decisions; eight queries vary; pre-packing diagnostics 23/32, 22/32, 21/32; 77/96 calls miss the hook deadline |
 | Recorded-input replay with actual 2,000 ms generation deadline | 7/32 valid responses; 25 failed attempts return without decisions around the deadline; pre-packing diagnostics 4/32; fails acceptance |
 | `git diff --check` | Pass |
-| `npm audit` and `npm audit --omit=dev` | December 14 audit of the updated lockfile reports seven moderate development entries and zero production findings. Parser remediation still needs compatible file admission. |
+| `npm audit` and `npm audit --omit=dev` | December 26 audit of the updated lockfile reports seven moderate development entries and zero production findings. Parser remediation still needs compatible file admission. |
 
-The full suite comprises 202 engine, 30 shared-hook, 102 website, 10 Codex, and seven
+The full suite comprises 212 engine, 30 shared-hook, 102 website, 10 Codex, and seven
 Claude Code tests. Process tests require access to local Unix sockets or Windows named
 pipes; they were run with local socket access outside the restricted command sandbox.
 
@@ -1958,6 +1964,79 @@ rerun the affected job to verify the original commit while retaining the
 other matrix results. The retry uses the same revision and runner label.
 [GitHub's targeted retry documentation](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs#re-running-a-specific-job-in-a-workflow)
 
+## December 26 policy prerequisites and independent questions
+
+The evaluation freezes the ten December 13 probes and adds 18 controls.
+It distinguishes short compound objects from events and carries a trailing
+prerequisite across alternatives with or without “either.” Separate
+branch conditions stay local. Some paired positive conditions split into
+two triggers. In each export mode the candidate improves exact positives
+from 20/34 to 34/34 and no-ops from 16/22 to 22/22. The replay passes
+1,608 exact checks, all nine matched pairs and all ten prior probes in
+their original document set. It reproduces 184 historical reports.
+[Protocol and replay](packages/engine/evaluation/records/2026-12-26/prerequisite-followup/README.md)
+
+The same author prepared 14 later probes. The candidate passes nine, up
+from seven. It loses an event with a bare plural object, retains a false
+event in a longer compound noun and misses disjunctive and plural
+prerequisites. The comparison remains evaluation-only.
+[Admission outcomes](packages/engine/evaluation/records/2026-12-26/prerequisite-followup/run.json)
+
+On the fixed ShARC dev and test splits the multiword subject rule rejects
+five and 19 more irrelevant snippets, respectively. It preserves every
+previous lexical hit on a relevant snippet. Applying the rule to one-word
+subjects loses a relevant timing question. A further 577 training pairs
+exclude questions and snippets appearing in either earlier split. The
+multiword rule preserves recall and rejects eight more irrelevant snippets.
+Three pairs share one permission question and enter the structured path.
+Both structured comparisons miss all three relevant sources. They contain
+an introductory permission requirement and a list. None tests a requested
+trigger. [Dev and test](packages/engine/evaluation/records/2026-12-26/prerequisite-followup/checks/sharc-subject.json) ·
+[Disjoint wording](packages/engine/evaluation/records/2026-12-26/prerequisite-followup/checks/sharc-transfer.json)
+
+## December 26 grouped packing and source spans
+
+Grouping the labeled snippets by question exposes errors that single-pair
+checks miss. At 500 tokens the unfiltered engine returns complete evidence
+for 149/170 positive test questions with excerpts and 156/170 with rules.
+The multiword filter preserves both sets and improves no-ops from 222/275
+to 234/275. The prerequisite candidate loses nine and twelve previously
+complete positives, respectively. Production admission stays unchanged.
+[Grouped results](packages/engine/evaluation/records/2026-12-26/prerequisite-followup/README.md#grouped-results-after-the-citation-fix)
+
+The original packer joined qualifications with a single space, altering
+nine excerpts across the three splits. The engine now copies contiguous
+spans of the parsed text. Chunking and extraction use the same sentence
+offsets and retain internal whitespace. Overlap yields to the next whole
+unit when both cannot fit. The first start with the new chunk format
+queues a rebuild of existing documents. An ingestion test verifies that
+the next restart retains the new revision. File parsers can still normalize
+formatting before chunking.
+
+On replay all citations are verbatim, token limits pass and all 24
+split, strategy and mode combinations preserve evidence and order after
+whitespace normalization. The source checks use the original text.
+[Original failures](packages/engine/evaluation/records/2026-12-26/prerequisite-followup/checks/sharc-packing-before.json) ·
+[Recheck](packages/engine/evaluation/records/2026-12-26/prerequisite-followup/checks/sharc-packing.json)
+
+## December 26 dependency and desktop follow-up
+
+The prior lockfile has two production audit entries and ten entries in
+the full audit. Mammoth 1.12.3, semver 6.3.2 and 7.8.6, and Vite 8.3.8
+bring those counts to zero and seven. The DOCX fixture returns identical
+paragraphs and locations from both file and buffer inputs across the
+Mammoth update. The parser still uses minimatch 10.2.6. Two advisories
+now appear on that package. All three 11.0.27 trials reverse the same
+two astral filename decisions.
+[Audit and parser evidence](packages/engine/evaluation/records/2026-12-26/prerequisite-followup/README.md#dependencies-and-parser-compatibility)
+
+The published desktop workflow passes on macOS and Windows through
+`954675e`. A local clean install, build, typechecks, website lint, 361
+deterministic tests and 24 compiled adapter checks pass with the new
+changes. Native host and model acceptance remain open.
+[Published run](https://github.com/TilesOS/othie-ai/actions/runs/49402912343) ·
+[Local adapter checks](packages/engine/evaluation/records/2026-12-26/prerequisite-followup/checks/default-latency.json)
+
 ## Remaining acceptance work
 
 - Resolve the remaining minimatch 10.2.6 development dependency under the TypeScript
@@ -1969,10 +2048,11 @@ other matrix results. The retry uses the same revision and runner label.
   The December 1 check reproduces both reversals with minimatch 11.0.10
   under both the installed parser and the same canary. The December 13
   comparison with minimatch 11.0.13 also reproduces both reversals under the
-  installed, stable, and canary parsers. Version 10.2.6 remains the newest
-  minimatch 10.x release.
+  installed, stable, and canary parsers. On December 26 the installed parser,
+  stable 8.77.0 and canary 8.77.1-alpha.25 still reverse both decisions with
+  minimatch 11.0.27. Version 10.2.6 remains the newest minimatch 10.x release.
   Preserve file-admission behavior or explicitly review the change before
-  adopting it. The December 14 full audit retains seven moderate development
+  adopting it. The December 26 full audit retains seven moderate development
   entries. The production audit of the updated lockfile reports zero findings.
   November 7 traces establish level-one-only calls and prior globstar rejection
   on the checked parser path, plus an inactive branch under current website lint;
@@ -1987,8 +2067,8 @@ other matrix results. The retry uses the same revision and runner label.
   comparisons narrow the failure to developer-message handling in the installed
   provider/model combination; provider conversion versus model internals remains unresolved.
 - Complete native Windows host and logon-startup acceptance. The published
-  desktop matrix passes through `5886422`, including the event condition
-  evaluator and production dependency updates.
+  desktop matrix passes through `954675e`. Verify the December 26 changes
+  on both runners after publication.
 - A larger benchmark using production-scale repositories, dependency changes and
   additional models. The constrained-tool baseline, seven-case native pilot and
   two-repeat miniature multi-file corpus are recorded, but support no general
@@ -2138,6 +2218,21 @@ other matrix results. The retry uses the same revision and runner label.
   frequency filters on ShARC improve rejection while losing relevant
   snippets. Compare an admission rule that uses a question's subject in
   context and preserves recall on the fixed dev and test splits.
+  The prerequisite comparison passes the 15 frozen corpora and ten
+  earlier probes. Freeze its 14 later probes. Preserve both sides of the
+  bare plural event and compound noun distinction. Compare alternatives
+  within a shared prerequisite, plural conditions without determiners and
+  explicit branch-local conditions. Retain the independent permission
+  question as a failure case. Check permission requirements introducing
+  lists against grants, prohibitions and unrelated actions before
+  attempting any fallback for unmatched assertions.
+  The multiword subject comparison preserves lexical recall on all three
+  ShARC subsets. Keep the single-pair and grouped replays separate. Analyze
+  the nine excerpt and twelve rule losses in the grouped test comparison,
+  including which competing sources displaced a required one. Measure
+  whole-evidence omissions after packing separately from missing candidates.
+  Preserve the timing-question regression, original quotation failures and
+  500-token gate. Independent action and condition judgments remain open.
   Source-revision overfetch recovers the three known short-query candidate gaps in the
   fixed fixtures but still fails semantic recall and latency acceptance. Next improve
   semantic scope without trading away qualifiers or opposing requirements, preserve
