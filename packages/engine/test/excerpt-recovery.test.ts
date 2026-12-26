@@ -83,3 +83,11 @@ it("preserves a preceding excerpt and its source when the second chunk is comple
   ]);
   expect(result.status.omittedItems).toBe(0);
 });
+
+it("does not expand a single hit when there is no repeated citation to combine", () => {
+  const result = pack([chunk(text)], 130);
+  expect(result.brief.permitted_excerpts.map((item) => item.text)).toEqual([
+    "Rail & bus ticket refunds require approval.\nExcept for delays.",
+  ]);
+  expect(result.status.omittedItems).toBe(3);
+});

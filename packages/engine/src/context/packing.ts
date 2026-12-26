@@ -39,7 +39,8 @@ function completeExcerpts(selected: Item[], quote: (text: string, citation: Cont
     const passage = first.passage;
     let end = index + 1;
     if (passage) while (selected[end]?.passage === passage) end++;
-    if (passage && first.excerpt && end - index < passage.units) {
+    // A single hit has no repeated citation to consolidate.
+    if (passage && first.excerpt && end - index > 1 && end - index < passage.units) {
       const excerpt = { ...first.excerpt, text: passage.text };
       completed.push({ ...first, excerpt, xml: quote(excerpt.text, excerpt.citation), coveredUnits: passage.units });
       changed = true;
@@ -136,7 +137,7 @@ export function packContext(profileName: string, profile: OthieProfile, request:
     }
     // Skip overlapping or repeated units. A full quote would reintroduce
     // deduplicated text and would miscount the original evidence units.
-    if (units.length > 1 && items.length - start === units.length && text.length <= profile.safeguards.max_response_chars) {
+    if (units.length > 2 && items.length - start === units.length && text.length <= profile.safeguards.max_response_chars) {
       const passage = { text: text.trim(), units: units.length };
       for (let i = start; i < items.length; i++) items[i]!.passage = passage;
     }
