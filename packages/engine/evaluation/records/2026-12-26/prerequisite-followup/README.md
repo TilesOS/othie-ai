@@ -156,3 +156,21 @@ node "$record/probe-sharc-subject.mjs" "$sharc_dir/sharc_dev.json" "$sharc_dir/s
   "$sharc_dir/sharc_train.json" > "$sharc_dir/transfer.json"
 cmp "$sharc_dir/transfer.json" "$record/checks/sharc-transfer.json"
 ```
+
+## Grouped retrieval and packing protocol
+
+Group each split by exact question, with one profile per question containing
+only its labeled snippets. Use identical inputs and decisions to the single-pair
+comparison. Seed one whole chunk per snippet, first as reference material,
+then as a manually supplied verbatim rule. Repeat in fresh stores with reversed
+question order, keeping source order stable. Providers stay disabled.
+
+Compare unfiltered retrieval with the frozen multiword rule applied to the
+ranked candidates. Check the unfiltered output against the engine's normal
+context call. Separately measure the prerequisite comparison over each group
+and its combination with the multiword filter on unstructured requests.
+Require full expected sentences, exact source membership, verbatim citations,
+no evidence for all-irrelevant groups and the 500-token limit. Report any
+previously complete positive that loses evidence. This adds a strict
+whole-snippet diagnostic to the published pair labels. It does not measure
+answer quality or the minimum evidence needed to answer a question.
