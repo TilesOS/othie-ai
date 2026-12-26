@@ -30,7 +30,7 @@
     "chokidar": "5.0.0",
     "gpt-tokenizer": "4.0.0",
     "lru-cache": "11.5.2",
-    "mammoth": "1.12.2",
+    "mammoth": "1.12.3",
     "pdfjs-dist": "6.3.289",
     "zod": "4.6.7"
   },

@@ -1,0 +1,275 @@
+{
+  "protocol": "othie-dependency-audit-v2",
+  "recorded_date": "2026-12-26",
+  "node": "v24.18.0",
+  "npm": "11.16.0",
+  "previous": {
+    "lockfile_sha256": "16c20d5c06b6fe36f96e4c4d5d4f9c82f3c046bd29b2d18306f56f313d8ce86a",
+    "production": {
+      "counts": {
+        "info": 0,
+        "low": 0,
+        "moderate": 1,
+        "high": 1,
+        "critical": 0,
+        "total": 2
+      },
+      "entries": {
+        "mammoth": {
+          "severity": "high",
+          "nodes": [
+            "node_modules/mammoth"
+          ],
+          "via": [
+            "https://github.com/advisories/GHSA-fp33-4hh4-xjj5"
+          ]
+        },
+        "semver": {
+          "severity": "moderate",
+          "nodes": [
+            "node_modules/semver"
+          ],
+          "via": [
+            "https://github.com/advisories/GHSA-rfgr-cjwv-66j6"
+          ]
+        }
+      }
+    },
+    "all": {
+      "counts": {
+        "info": 0,
+        "low": 0,
+        "moderate": 8,
+        "high": 1,
+        "critical": 1,
+        "total": 10
+      },
+      "entries": {
+        "@typescript-eslint/eslint-plugin": {
+          "severity": "moderate",
+          "nodes": [
+            "node_modules/@typescript-eslint/eslint-plugin"
+          ],
+          "via": [
+            "@typescript-eslint/type-utils",
+            "@typescript-eslint/utils"
+          ]
+        },
+        "@typescript-eslint/parser": {
+          "severity": "moderate",
+          "nodes": [
+            "node_modules/@typescript-eslint/parser"
+          ],
+          "via": [
+            "@typescript-eslint/typescript-estree"
+          ]
+        },
+        "@typescript-eslint/type-utils": {
+          "severity": "moderate",
+          "nodes": [
+            "node_modules/@typescript-eslint/type-utils"
+          ],
+          "via": [
+            "@typescript-eslint/typescript-estree",
+            "@typescript-eslint/utils"
+          ]
+        },
+        "@typescript-eslint/typescript-estree": {
+          "severity": "moderate",
+          "nodes": [
+            "node_modules/@typescript-eslint/typescript-estree"
+          ],
+          "via": [
+            "minimatch"
+          ]
+        },
+        "@typescript-eslint/utils": {
+          "severity": "moderate",
+          "nodes": [
+            "node_modules/@typescript-eslint/utils"
+          ],
+          "via": [
+            "@typescript-eslint/typescript-estree"
+          ]
+        },
+        "mammoth": {
+          "severity": "high",
+          "nodes": [
+            "node_modules/mammoth"
+          ],
+          "via": [
+            "https://github.com/advisories/GHSA-fp33-4hh4-xjj5"
+          ]
+        },
+        "minimatch": {
+          "severity": "moderate",
+          "nodes": [
+            "node_modules/minimatch"
+          ],
+          "via": [
+            "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+            "https://github.com/advisories/GHSA-c859-jr93-m5j4"
+          ]
+        },
+        "semver": {
+          "severity": "moderate",
+          "nodes": [
+            "node_modules/@babel/core/node_modules/semver",
+            "node_modules/@babel/helper-compilation-targets/node_modules/semver",
+            "node_modules/eslint-plugin-import/node_modules/semver",
+            "node_modules/eslint-plugin-react/node_modules/semver",
+            "node_modules/node-exports-info/node_modules/semver",
+            "node_modules/semver"
+          ],
+          "via": [
+            "https://github.com/advisories/GHSA-rfgr-cjwv-66j6"
+          ]
+        },
+        "typescript-eslint": {
+          "severity": "moderate",
+          "nodes": [
+            "node_modules/typescript-eslint"
+          ],
+          "via": [
+            "@typescript-eslint/eslint-plugin",
+            "@typescript-eslint/parser",
+            "@typescript-eslint/typescript-estree",
+            "@typescript-eslint/utils"
+          ]
+        },
+        "vite": {
+          "severity": "critical",
+          "nodes": [
+            "node_modules/vite"
+          ],
+          "via": [
+            "https://github.com/advisories/GHSA-p4f5-76q4-ffq7"
+          ]
+        }
+      }
+    }
+  },
+  "updated": {
+    "lockfile_sha256": "c6f10cacfe2b7b90be16f486dad5bb5a3a1f3b31ba5964db7a32967237f21489",
+    "production": {
+      "counts": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "entries": {}
+    },
+    "all": {
+      "counts": {
+        "info": 0,
+        "low": 0,
+        "moderate": 7,
+        "high": 0,
+        "critical": 0,
+        "total": 7
+      },
+      "entries": {
+        "@typescript-eslint/eslint-plugin": {
+          "severity": "moderate",
+          "nodes": [
+            "node_modules/@typescript-eslint/eslint-plugin"
+          ],
+          "via": [
+            "@typescript-eslint/type-utils",
+            "@typescript-eslint/utils"
+          ]
+        },
+        "@typescript-eslint/parser": {
+          "severity": "moderate",
+          "nodes": [
+            "node_modules/@typescript-eslint/parser"
+          ],
+          "via": [
+            "@typescript-eslint/typescript-estree"
+          ]
+        },
+        "@typescript-eslint/type-utils": {
+          "severity": "moderate",
+          "nodes": [
+            "node_modules/@typescript-eslint/type-utils"
+          ],
+          "via": [
+            "@typescript-eslint/typescript-estree",
+            "@typescript-eslint/utils"
+          ]
+        },
+        "@typescript-eslint/typescript-estree": {
+          "severity": "moderate",
+          "nodes": [
+            "node_modules/@typescript-eslint/typescript-estree"
+          ],
+          "via": [
+            "minimatch"
+          ]
+        },
+        "@typescript-eslint/utils": {
+          "severity": "moderate",
+          "nodes": [
+            "node_modules/@typescript-eslint/utils"
+          ],
+          "via": [
+            "@typescript-eslint/typescript-estree"
+          ]
+        },
+        "minimatch": {
+          "severity": "moderate",
+          "nodes": [
+            "node_modules/minimatch"
+          ],
+          "via": [
+            "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+            "https://github.com/advisories/GHSA-c859-jr93-m5j4"
+          ]
+        },
+        "typescript-eslint": {
+          "severity": "moderate",
+          "nodes": [
+            "node_modules/typescript-eslint"
+          ],
+          "via": [
+            "@typescript-eslint/eslint-plugin",
+            "@typescript-eslint/parser",
+            "@typescript-eslint/typescript-estree",
+            "@typescript-eslint/utils"
+          ]
+        }
+      }
+    }
+  },
+  "changes": {
+    "mammoth": [
+      "1.12.2",
+      "1.12.3"
+    ],
+    "semver": [
+      "7.8.5",
+      "7.8.6"
+    ],
+    "@babel/core/node_modules/semver": [
+      "6.3.1",
+      "6.3.2"
+    ],
+    "vite": [
+      "8.3.5",
+      "8.3.8"
+    ]
+  },
+  "docx_check": {
+    "fixture": "packages/engine/test/fixtures/support.docx",
+    "fixture_sha256": "575d563d6b6cb864cc8c646b373229ee934b637f0d7a3737900c6a1e4ca82d45",
+    "comparison": "parseDocument path and snapshot, maxBytes 1000000. The JSON arrays of sections match byte for byte across Mammoth versions.",
+    "path_and_snapshot_json_with_newline_sha256": "3ace69925ce54a5cc26a9fdee92e25bd86bcf9b6b6692b7b2e2efc12e940d199",
+    "paragraphs_per_input": [
+      2,
+      2
+    ]
+  }
+}
