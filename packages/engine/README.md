@@ -248,7 +248,15 @@ interpret every difference between two policies as a contradiction.
 Use `othie host-config --host claude|cursor|vscode --config config.json --bridge NAME
 --credential-file FILE` to print host-specific configuration. This command does not
 modify host settings or include the secret in its output. Excerpts are packed as complete
-sentence units with following qualifications attached; rules are always kept whole.
+sentence units with following qualifications attached. Rules are always kept whole.
+
+When only part of a chunk fits, the packer tries one complete quotation in
+source order with a single citation. This can save enough citation overhead
+to include missing sentences. The retry covers only chunks already present
+in the response and skips chunks with deduplicated units. It keeps the
+original selection if the expanded response exceeds either the token or
+character limit. `omittedItems` counts missing evidence units even when one
+quotation covers several units.
 
 ## Updating an existing development setup
 

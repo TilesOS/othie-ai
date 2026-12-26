@@ -24,6 +24,31 @@ interface Item {
   synthesis?: NonNullable<ContextBriefV1["synthesis"]>;
   evidenceGroup?: string;
   groupedXml?: string;
+  passage?: { text: string; units: number };
+  coveredUnits?: number;
+}
+
+// Excerpts from a chunk are consecutive even after greedy selection.
+// Retry only partially represented chunks, keeping the same citations in
+// the same source order. Never reconstruct a passage by joining strings.
+function completeExcerpts(selected: Item[], quote: (text: string, citation: ContextCitation) => string) {
+  const completed: Item[] = [];
+  let changed = false;
+  for (let index = 0; index < selected.length;) {
+    const first = selected[index]!;
+    const passage = first.passage;
+    let end = index + 1;
+    if (passage) while (selected[end]?.passage === passage) end++;
+    if (passage && first.excerpt && end - index < passage.units) {
+      const excerpt = { ...first.excerpt, text: passage.text };
+      completed.push({ ...first, excerpt, xml: quote(excerpt.text, excerpt.citation), coveredUnits: passage.units });
+      changed = true;
+    } else {
+      for (let i = index; i < end; i++) completed.push(selected[i]!);
+    }
+    index = end;
+  }
+  return changed ? completed : undefined;
 }
 
 function renderItems(items: Item[]): string {
@@ -94,26 +119,36 @@ export function packContext(profileName: string, profile: OthieProfile, request:
   set.rules.filter((rule) => !rule.global).forEach(addRule);
   const seen = new Set<string>();
   const queryTerms = request.query.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+  const excerptXml = (text: string, citation: ContextCitation) => `<excerpt>${escapeXml(text)}${citationXml(citation)}</excerpt>`;
+  let excerptCount = 0;
   for (const chunk of set.excerpts) {
     const text = chunk.text.startsWith(`${chunk.heading}\n`) ? chunk.text.slice(chunk.heading.length + 1) : chunk.text;
     const units = evidenceUnits(text).map((text, index) => ({ text, index, score: queryTerms.filter((term) => text.toLowerCase().includes(term)).length }))
       .sort((a, b) => b.score - a.score || a.index - b.index);
+    const start = items.length;
     for (const unit of units) {
       const key = `${chunk.documentId}:${unit.text}`;
       if (seen.has(key)) continue;
       seen.add(key);
       const evidence = citation(chunk.sourcePath, chunk.location);
-      const id = `e${items.filter((item) => item.kind === "excerpt").length + 1}`;
-      items.push({ sourceId: `${chunk.id}:${unit.index}`, kind: "excerpt", xml: `<excerpt>${escapeXml(unit.text)}${citationXml(evidence)}</excerpt>`, excerpt: { id, text: unit.text, citation: evidence } });
+      const id = `e${++excerptCount}`;
+      items.push({ sourceId: `${chunk.id}:${unit.index}`, kind: "excerpt", xml: excerptXml(unit.text, evidence), excerpt: { id, text: unit.text, citation: evidence } });
+    }
+    // Skip overlapping or repeated units. A full quote would reintroduce
+    // deduplicated text and would miscount the original evidence units.
+    if (units.length > 1 && items.length - start === units.length && text.length <= profile.safeguards.max_response_chars) {
+      const passage = { text: text.trim(), units: units.length };
+      for (let i = start; i < items.length; i++) items[i]!.passage = passage;
     }
   }
   const conflicts = conflictGroups(set.rules);
   const relevantConflicts = (selection: Item[]) => conflicts.filter((group) => group.some((id) => selection.some((item) => item.sourceId === id)));
   const mode = (selection: Item[]): ContextResult["status"]["mode"] => !selection.length ? "empty" : selection.some((item) => item.kind === "synthesis") ? "synthesized" : degraded ? "fallback" : "deterministic";
+  const omitted = (selection: Item[]) => items.length - selection.reduce((sum, item) => sum + (item.coveredUnits ?? 1), 0);
   const render = (selection: Item[], tokens: number) => {
     const detected = relevantConflicts(selection);
     const warnings = detected.map((group) => `<conflict rules="${group.map((id) => ruleIds.get(id)).join(" ")}" omitted="${group.some((id) => !selection.some((item) => item.sourceId === id))}"/>`).join("");
-    return `<organization_context profile="${xmlAttr(profileName)}" mode="${mode(selection)}"><items>${renderItems(selection)}</items><conflicts count="${detected.length}" detection="explicit_opposition_only">${warnings}</conflicts><status tokenizer="${tokenizer}" tokenizer_estimate="${tokenizerIsEstimate(profile.token_budget.host_model, tokenizer)}" tokens="${tokens}" omitted="${items.length - selection.length}" keyword="${set.keywordAvailable}" vector="${set.vectorAvailable}" corpus_revision="${revisions.corpus}" rule_revision="${revisions.rules}"/></organization_context>`;
+    return `<organization_context profile="${xmlAttr(profileName)}" mode="${mode(selection)}"><items>${renderItems(selection)}</items><conflicts count="${detected.length}" detection="explicit_opposition_only">${warnings}</conflicts><status tokenizer="${tokenizer}" tokenizer_estimate="${tokenizerIsEstimate(profile.token_budget.host_model, tokenizer)}" tokens="${tokens}" omitted="${omitted(selection)}" keyword="${set.keywordAvailable}" vector="${set.vectorAvailable}" corpus_revision="${revisions.corpus}" rule_revision="${revisions.rules}"/></organization_context>`;
   };
   const measured = (selection: Item[]) => {
     let count = 0;
@@ -125,14 +160,28 @@ export function packContext(profileName: string, profile: OthieProfile, request:
     throw new Error("Unable to stabilize response token count");
   };
   const fits = ({ text, count }: { text: string; count: number }) => count <= limit && text.length <= profile.safeguards.max_response_chars;
-  const empty = measured([]);
-  if (!fits(empty)) throw new Error(`max_tokens or response size is too small for the minimum response envelope (${empty.count} tokens)`);
-  const selected: Item[] = [];
-  for (const item of items) if (fits(measured([...selected, item]))) selected.push(item);
-  const result = measured(selected);
+  let result = measured([]);
+  if (!fits(result)) throw new Error(`max_tokens or response size is too small for the minimum response envelope (${result.count} tokens)`);
+  let selected: Item[] = [];
+  for (const item of items) {
+    const trial = measured([...selected, item]);
+    if (!fits(trial)) continue;
+    selected.push(item);
+    result = trial;
+  }
+  if (excerptCount && selected.length < items.length) {
+    const completed = completeExcerpts(selected, excerptXml);
+    if (completed) {
+      const trial = measured(completed);
+      if (fits(trial)) {
+        selected = completed;
+        result = trial;
+      }
+    }
+  }
   const status: ContextResult["status"] = {
       profile: profileName, mode: mode(selected), tokenizer, tokenizerEstimate: tokenizerIsEstimate(profile.token_budget.host_model, tokenizer), tokenCount: result.count,
-      omittedItems: items.length - selected.length, conflicts: relevantConflicts(selected).length,
+      omittedItems: omitted(selected), conflicts: relevantConflicts(selected).length,
       keywordAvailable: set.keywordAvailable, vectorAvailable: set.vectorAvailable, synthesisAttempted: Boolean(request.synthesize),
       ...(degraded ? { synthesisReason: set.vectorAvailable ? "Synthesis unavailable or invalid" : "Query embeddings unavailable" } : {}),
       corpusRevision: revisions.corpus, ruleRevision: revisions.rules,
