@@ -33,6 +33,7 @@ import { scopeRequestCases, scopeRequestDocuments } from "./scope-request-cases.
 import { requestAdmission } from "./scope-request.js";
 import { scopeSubjectCases, scopeSubjectDocuments } from "./scope-subject-cases.js";
 import { scopePositionCases, scopePositionDocuments } from "./scope-position-cases.js";
+import type { ActionScope } from "./scope-action.js";
 import { scopeActionCases, scopeActionDocuments } from "./scope-action-cases.js";
 import { scopePredicateCases, scopePredicateDocuments } from "./scope-predicate-cases.js";
 import { scopeTriggerCases, scopeTriggerDocuments } from "./scope-trigger-cases.js";
@@ -56,13 +57,32 @@ const requestStrategies = ["request-union", "request-specific"] as const;
 type RequestStrategy = typeof requestStrategies[number];
 const subjectStrategy = "request-subject";
 const positionStrategy = "request-position";
-const actionStrategy = "request-action";
-const predicateStrategy = "request-predicate";
-const triggerStrategy = "request-trigger";
-const eventStrategy = "request-event";
-const coordinationStrategy = "request-coordination";
-const compositionStrategy = "request-composition";
-const eventConditionStrategy = "request-event-condition";
+// Each comparison replays its predecessors in this order. Keep report names,
+// protocol keys and row order stable so archived digests remain comparable.
+const actionCandidates = [
+  { scope: "action",
+    intervention: "Bind each recognized request action and object to the same policy assertion before selecting original source evidence.",
+    limitations: "Bounded English request and assertion forms, lexical inflection, and narrow within-source references. Results measure fixture source admission." },
+  { scope: "predicate",
+    intervention: "Split recognized coordinated source predicates, try bounded verb aliases when direct binding fails, and use explicit trigger overlap to distinguish competing rules.",
+    limitations: "Limited English coordination and verb vocabulary, literal trigger phrases, and whole-source evidence. The evaluator measures fixture admission and packing." },
+  { scope: "trigger",
+    intervention: "Recognize additional active and passive coordination, consider verb aliases alongside literal matches, and require evidence for every recognized trigger.",
+    limitations: "Bounded English syntax and lexical trigger equivalence. An unresolved paraphrase can suppress applicable evidence. Explicit policy comparisons retain the prior admission path." },
+  { scope: "event",
+    intervention: "Associate triggers with individual actions, expand nominal events from earlier source sentences, and preserve explicit opposing conditions.",
+    limitations: "Heuristic coordination and bounded event equivalence. Source evidence remains verbatim. Explicit policy comparisons retain the prior admission path." },
+  { scope: "coordination",
+    intervention: "Ground unfamiliar conjunct verbs in source assertions, bind separate passive subjects, and compare alternate trigger groups and directional event shorthand.",
+    limitations: "Bounded English coordination, descriptive event forms, and lexical equivalence. No independent applicability or native latency acceptance." },
+  { scope: "composition",
+    intervention: "Ground unfamiliar source conjuncts in requested action-object pairs, resolve passive subjects with modifiers, and compare shared temporal markers and explicit nominal events.",
+    limitations: "Bounded English constructions, bare temporal alternatives, and lexical event equivalence. No independent applicability or native latency acceptance." },
+  { scope: "event-condition",
+    intervention: "Resolve participial subject modifiers, postnominal event objects, shared temporal markers, and prerequisites on explicit alternatives.",
+    limitations: "Bounded English constructions and lexical event equivalence. Tested on synthetic sources before and after packing." },
+] as const satisfies readonly { scope: ActionScope; intervention: string; limitations: string }[];
+
 const standalone = {
   "scope-transfer": { name: "transfer", documents: scopeTransferDocuments, cases: scopeTransferCases },
   "scope-reference": { name: "reference", documents: scopeReferenceDocuments, cases: scopeReferenceCases },
@@ -79,7 +99,8 @@ const standalone = {
   "scope-event-condition": { name: "event_condition", documents: scopeEventConditionDocuments, cases: scopeEventConditionCases },
 };
 const extendedCorpora = ["qualified-bindings", ...Object.keys(standalone)];
-const candidates = ["assertion-subject", "scope-reference", "scope-request", "scope-subject", "scope-position", "scope-action", "scope-predicate", "scope-trigger", "scope-event", "scope-coordination", "scope-composition", "scope-event-condition"];
+const candidates = ["assertion-subject", "scope-reference", "scope-request", "scope-subject", "scope-position",
+  ...actionCandidates.map(({ scope }) => `scope-${scope}`)];
 
 /** Shadow interventions only. None is used by production retrieval. */
 export function queryScopeTerms(query: string, strategy: QueryScopeStrategy): string[] {
@@ -170,14 +191,14 @@ type TermDiagnostic = {
 export async function runQueryScope(options: ReturnType<typeof queryScopeOptions>) {
   const fixture = Object.hasOwn(standalone, options.corpus) ? standalone[options.corpus as keyof typeof standalone] : undefined;
   const extended = Boolean(fixture) || options.corpus === "qualified-bindings";
-  const compareEventConditions = options.candidate === "scope-event-condition";
-  const compareComposition = options.candidate === "scope-composition" || compareEventConditions;
-  const compareCoordination = options.candidate === "scope-coordination" || compareComposition;
-  const compareEvents = options.candidate === "scope-event" || compareCoordination;
-  const compareTriggers = options.candidate === "scope-trigger" || compareEvents;
-  const comparePredicates = options.candidate === "scope-predicate" || compareTriggers;
-  const compareActions = options.candidate === "scope-action" || comparePredicates;
-  const comparePositions = options.candidate === "scope-position" || compareActions;
+  const lastAction = actionCandidates.findIndex(({ scope }) => options.candidate === `scope-${scope}`);
+  const comparisons = actionCandidates.slice(0, lastAction + 1).map(({ scope, intervention, limitations }) => ({
+    scope,
+    metadata: { protocol: `scope-${scope}-v1`, strategy: `request-${scope}` as const,
+      output: `${scope}-candidates.json`, intervention, limitations },
+    rows: [] as SubjectResult<`request-${ActionScope}`>[],
+  }));
+  const comparePositions = options.candidate === "scope-position" || comparisons.length > 0;
   const compareSubjects = options.candidate === "scope-subject" || comparePositions;
   const compareRequests = options.candidate === "scope-request" || compareSubjects;
   const compareReferences = options.candidate === "scope-reference" || compareRequests;
@@ -195,8 +216,8 @@ export async function runQueryScope(options: ReturnType<typeof queryScopeOptions
   if (compareRequests) artifactNames.push("scope-request.js");
   if (compareSubjects) artifactNames.push("scope-subject.js");
   if (compareSubjects) artifactNames.push("scope-position.js");
-  if (compareActions) artifactNames.push("scope-action.js");
-  if (compareEvents) artifactNames.push("scope-event.js");
+  if (comparisons.length) artifactNames.push("scope-action.js");
+  if (comparisons.some(({ scope }) => scope === "event")) artifactNames.push("scope-event.js");
   if (options.diagnostics || options.candidate) artifactNames.push("scope-term-diagnostics.js");
   if (options.candidate) artifactNames.push("assertion-subject.js");
   const artifacts = Object.fromEntries(await Promise.all(artifactNames.map(async (name) => [name, hash(await readFile(new URL(name, import.meta.url), "utf8"))])));
@@ -218,27 +239,7 @@ export async function runQueryScope(options: ReturnType<typeof queryScopeOptions
     ...(comparePositions ? { position_candidate: { protocol: "scope-position-v1", strategy: positionStrategy,
       output: "position-candidates.json", intervention: "Compare named standards, requested obligations, prohibitions and permissions, primary assertions and conditional mentions, and descriptive directory requests.",
       limitations: "Recognized English constructions and lexical overlap. The evaluator scores original source evidence through the shared packer." } } : {}),
-    ...(compareActions ? { action_candidate: { protocol: "scope-action-v1", strategy: actionStrategy,
-      output: "action-candidates.json", intervention: "Bind each recognized request action and object to the same policy assertion before selecting original source evidence.",
-      limitations: "Bounded English request and assertion forms, lexical inflection, and narrow within-source references. Results measure fixture source admission." } } : {}),
-    ...(comparePredicates ? { predicate_candidate: { protocol: "scope-predicate-v1", strategy: predicateStrategy,
-      output: "predicate-candidates.json", intervention: "Split recognized coordinated source predicates, try bounded verb aliases when direct binding fails, and use explicit trigger overlap to distinguish competing rules.",
-      limitations: "Limited English coordination and verb vocabulary, literal trigger phrases, and whole-source evidence. The evaluator measures fixture admission and packing." } } : {}),
-    ...(compareTriggers ? { trigger_candidate: { protocol: "scope-trigger-v1", strategy: triggerStrategy,
-      output: "trigger-candidates.json", intervention: "Recognize additional active and passive coordination, consider verb aliases alongside literal matches, and require evidence for every recognized trigger.",
-      limitations: "Bounded English syntax and lexical trigger equivalence. An unresolved paraphrase can suppress applicable evidence. Explicit policy comparisons retain the prior admission path." } } : {}),
-    ...(compareEvents ? { event_candidate: { protocol: "scope-event-v1", strategy: eventStrategy,
-      output: "event-candidates.json", intervention: "Associate triggers with individual actions, expand nominal events from earlier source sentences, and preserve explicit opposing conditions.",
-      limitations: "Heuristic coordination and bounded event equivalence. Source evidence remains verbatim. Explicit policy comparisons retain the prior admission path." } } : {}),
-    ...(compareCoordination ? { coordination_candidate: { protocol: "scope-coordination-v1", strategy: coordinationStrategy,
-      output: "coordination-candidates.json", intervention: "Ground unfamiliar conjunct verbs in source assertions, bind separate passive subjects, and compare alternate trigger groups and directional event shorthand.",
-      limitations: "Bounded English coordination, descriptive event forms, and lexical equivalence. No independent applicability or native latency acceptance." } } : {}),
-    ...(compareComposition ? { composition_candidate: { protocol: "scope-composition-v1", strategy: compositionStrategy,
-      output: "composition-candidates.json", intervention: "Ground unfamiliar source conjuncts in requested action-object pairs, resolve passive subjects with modifiers, and compare shared temporal markers and explicit nominal events.",
-      limitations: "Bounded English constructions, bare temporal alternatives, and lexical event equivalence. No independent applicability or native latency acceptance." } } : {}),
-    ...(compareEventConditions ? { event_condition_candidate: { protocol: "scope-event-condition-v1", strategy: eventConditionStrategy,
-      output: "event-condition-candidates.json", intervention: "Resolve participial subject modifiers, postnominal event objects, shared temporal markers, and prerequisites on explicit alternatives.",
-      limitations: "Bounded English constructions and lexical event equivalence. Tested on synthetic sources before and after packing." } } : {}),
+    ...Object.fromEntries(comparisons.map(({ scope, metadata }) => [`${scope.replaceAll("-", "_")}_candidate`, metadata])),
     ...(options.diagnostics ? { diagnostics: { protocol: "scope-term-ablation-v1", strategy: "qualified-bindings",
       output: "term-diagnostics.json", intervention: "Each document-matching query term alone and with that term removed; all original terms retained otherwise. Exact word matching; no expected labels enter probe generation.",
       limitations: "Descriptive sentence overlaps and fixed-store retrieval interventions, not assertion classification or an applicability strategy. Disclaimers and negative rules remain verbatim. Ranking/packing can affect source changes. Shared engine cache; component times are not comparable latency measurements. Baseline scores and CLI acceptance are unchanged." } } : {}),
@@ -258,13 +259,6 @@ export async function runQueryScope(options: ReturnType<typeof queryScopeOptions
   const requestResults: RequestResult[] = [];
   const subjectResults: SubjectResult<typeof subjectStrategy>[] = [];
   const positionResults: SubjectResult<typeof positionStrategy>[] = [];
-  const actionResults: SubjectResult<typeof actionStrategy>[] = [];
-  const predicateResults: SubjectResult<typeof predicateStrategy>[] = [];
-  const triggerResults: SubjectResult<typeof triggerStrategy>[] = [];
-  const eventResults: SubjectResult<typeof eventStrategy>[] = [];
-  const coordinationResults: SubjectResult<typeof coordinationStrategy>[] = [];
-  const compositionResults: SubjectResult<typeof compositionStrategy>[] = [];
-  const eventConditionResults: SubjectResult<typeof eventConditionStrategy>[] = [];
   try {
     for (let repeat = 0; repeat < options.repeats; repeat++) for (const mode of ["excerpts", "rules_only"] as const) {
       const data = join(root, `${repeat}-${mode}`), docs = join(data, "docs");
@@ -362,47 +356,11 @@ export async function runQueryScope(options: ReturnType<typeof queryScopeOptions
           const result = await evaluateAdmission(scenario, positionStrategy, start, terms, assertions, admitted);
           positionResults.push({ ...result, clauses, admitted });
         }
-        if (compareActions) for (const scenario of orderedCases) {
+        for (const { scope, metadata, rows } of comparisons) for (const scenario of orderedCases) {
           const start = performance.now();
-          const { clauses, terms, assertions, admitted } = subjectAdmission(scenario.query, documents, "action");
-          const result = await evaluateAdmission(scenario, actionStrategy, start, terms, assertions, admitted);
-          actionResults.push({ ...result, clauses, admitted });
-        }
-        if (comparePredicates) for (const scenario of orderedCases) {
-          const start = performance.now();
-          const { clauses, terms, assertions, admitted } = subjectAdmission(scenario.query, documents, "predicate");
-          const result = await evaluateAdmission(scenario, predicateStrategy, start, terms, assertions, admitted);
-          predicateResults.push({ ...result, clauses, admitted });
-        }
-        if (compareTriggers) for (const scenario of orderedCases) {
-          const start = performance.now();
-          const { clauses, terms, assertions, admitted } = subjectAdmission(scenario.query, documents, "trigger");
-          const result = await evaluateAdmission(scenario, triggerStrategy, start, terms, assertions, admitted);
-          triggerResults.push({ ...result, clauses, admitted });
-        }
-        if (compareEvents) for (const scenario of orderedCases) {
-          const start = performance.now();
-          const { clauses, terms, assertions, admitted } = subjectAdmission(scenario.query, documents, "event");
-          const result = await evaluateAdmission(scenario, eventStrategy, start, terms, assertions, admitted);
-          eventResults.push({ ...result, clauses, admitted });
-        }
-        if (compareCoordination) for (const scenario of orderedCases) {
-          const start = performance.now();
-          const { clauses, terms, assertions, admitted } = subjectAdmission(scenario.query, documents, "coordination");
-          const result = await evaluateAdmission(scenario, coordinationStrategy, start, terms, assertions, admitted);
-          coordinationResults.push({ ...result, clauses, admitted });
-        }
-        if (compareComposition) for (const scenario of orderedCases) {
-          const start = performance.now();
-          const { clauses, terms, assertions, admitted } = subjectAdmission(scenario.query, documents, "composition");
-          const result = await evaluateAdmission(scenario, compositionStrategy, start, terms, assertions, admitted);
-          compositionResults.push({ ...result, clauses, admitted });
-        }
-        if (compareEventConditions) for (const scenario of orderedCases) {
-          const start = performance.now();
-          const { clauses, terms, assertions, admitted } = subjectAdmission(scenario.query, documents, "event-condition");
-          const result = await evaluateAdmission(scenario, eventConditionStrategy, start, terms, assertions, admitted);
-          eventConditionResults.push({ ...result, clauses, admitted });
+          const { clauses, terms, assertions, admitted } = subjectAdmission(scenario.query, documents, scope);
+          const result = await evaluateAdmission(scenario, metadata.strategy, start, terms, assertions, admitted);
+          rows.push({ ...result, clauses, admitted });
         }
         // Run after all baseline rows so supplementary work cannot warm their compiler cache.
         if (options.diagnostics) for (const scenario of orderedCases) {
@@ -487,41 +445,12 @@ export async function runQueryScope(options: ReturnType<typeof queryScopeOptions
         subsets: Object.fromEntries(Object.entries(groups).map(([name, ids]) => [name,
           scoresFor(positionResults.filter((row) => ids.has(row.id)), [positionStrategy])])),
       });
-      if (compareActions) await save("action-candidates.json", { protocol: "scope-action-v1", rows: actionResults,
-        scores: scoresFor(actionResults, [actionStrategy]),
-        subsets: Object.fromEntries(Object.entries(groups).map(([name, ids]) => [name,
-          scoresFor(actionResults.filter((row) => ids.has(row.id)), [actionStrategy])])),
-      });
-      if (comparePredicates) await save("predicate-candidates.json", { protocol: "scope-predicate-v1", rows: predicateResults,
-        scores: scoresFor(predicateResults, [predicateStrategy]),
-        subsets: Object.fromEntries(Object.entries(groups).map(([name, ids]) => [name,
-          scoresFor(predicateResults.filter((row) => ids.has(row.id)), [predicateStrategy])])),
-      });
-      if (compareTriggers) await save("trigger-candidates.json", { protocol: "scope-trigger-v1", rows: triggerResults,
-        scores: scoresFor(triggerResults, [triggerStrategy]),
-        subsets: Object.fromEntries(Object.entries(groups).map(([name, ids]) => [name,
-          scoresFor(triggerResults.filter((row) => ids.has(row.id)), [triggerStrategy])])),
-      });
-      if (compareEvents) await save("event-candidates.json", { protocol: "scope-event-v1", rows: eventResults,
-        scores: scoresFor(eventResults, [eventStrategy]),
-        subsets: Object.fromEntries(Object.entries(groups).map(([name, ids]) => [name,
-          scoresFor(eventResults.filter((row) => ids.has(row.id)), [eventStrategy])])),
-      });
-      if (compareCoordination) await save("coordination-candidates.json", { protocol: "scope-coordination-v1", rows: coordinationResults,
-        scores: scoresFor(coordinationResults, [coordinationStrategy]),
-        subsets: Object.fromEntries(Object.entries(groups).map(([name, ids]) => [name,
-          scoresFor(coordinationResults.filter((row) => ids.has(row.id)), [coordinationStrategy])])),
-      });
-      if (compareComposition) await save("composition-candidates.json", { protocol: "scope-composition-v1", rows: compositionResults,
-        scores: scoresFor(compositionResults, [compositionStrategy]),
-        subsets: Object.fromEntries(Object.entries(groups).map(([name, ids]) => [name,
-          scoresFor(compositionResults.filter((row) => ids.has(row.id)), [compositionStrategy])])),
-      });
-      if (compareEventConditions) await save("event-condition-candidates.json", { protocol: "scope-event-condition-v1", rows: eventConditionResults,
-        scores: scoresFor(eventConditionResults, [eventConditionStrategy]),
-        subsets: Object.fromEntries(Object.entries(groups).map(([name, ids]) => [name,
-          scoresFor(eventConditionResults.filter((row) => ids.has(row.id)), [eventConditionStrategy])])),
-      });
+      for (const { metadata: { protocol, strategy, output }, rows } of comparisons) {
+        await save(output, { protocol, rows, scores: scoresFor(rows, [strategy]),
+          subsets: Object.fromEntries(Object.entries(groups).map(([name, ids]) => [name,
+            scoresFor(rows.filter((row) => ids.has(row.id)), [strategy])])),
+        });
+      }
     }
     return summary;
   } catch (error) {
