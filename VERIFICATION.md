@@ -12,7 +12,7 @@ synthetic documents and provider fixtures; it requires no model training or down
 | `npm ci --no-audit --no-fund` | December 26 clean installation passes with the updated lockfile |
 | `npm run build` | All workspaces pass and Next.js 16.4.6 exports the website routes |
 | `npm run typecheck` | All workspaces pass |
-| `npm test` | December 26 workspace run passes 361 deterministic tests and skips one opt-in real-model test |
+| `npm test` | December 26 workspace run passes 375 deterministic tests and skips one opt-in real-model test |
 | MCP/lifecycle/cross-host and latency tests within `npm test` | Eight engine process tests pass |
 | November 21 compiled hook latency evaluator, three repeats | 24/24 delivery and default 2,000 ms gates pass; parent process wall time 257–285 ms on the synthetic lexical workload |
 | Combined-history strict evaluator checks | Fresh engine 14/14, including stall controls; actual-default normal paths 8/8 |
@@ -89,8 +89,10 @@ synthetic documents and provider fixtures; it requires no model training or down
 | December 26 policy prerequisites | 1,608/1,608 exact checks across 15 corpora. Nine of 14 later probes pass. One previously passing probe loses required evidence. |
 | December 26 ShARC question subjects | Multiword subject matching retains 238/251 relevant test snippets and rejects 437/502 irrelevant snippets. It loses no previous positive on any of the three splits. |
 | December 26 grouped ShARC replay | 809 groups across 1,537 pairs. Source span recovery fixes all nine quotation mismatches. Both export modes reproduce in reverse question order. |
+| December 26 alternatives and permission lists | 1,836/1,836 exact checks across 17 frozen corpora, 12/18 later probes and two of three relevant snippets for one independent permission question. Evaluation only. |
+| December 26 excerpt recovery | Complete positive test questions improve from 149/170 to 152/170. All 289 synthetic scope reports reproduce. Sources and rules-only XML stay unchanged. |
 | December 26 parser compatibility | Minimatch 11.0.27 passes 28/30 with the installed, stable and canary parsers. Installed 10.2.6 passes 30/30. |
-| December 26 compiled hook latency | 24/24 delivery and default 2,000 ms deadline checks pass. Parent process wall time is 281–326 ms. |
+| December 26 compiled hook latency | 24/24 delivery and default 2,000 ms deadline checks pass after excerpt recovery. Parent process wall time is 287–341 ms. |
 | December 26 published desktop CI | `954675e` passes macOS and Windows installation, typecheck, lint, tests and Windows startup syntax. The new local changes await CI. |
 | November 10 prior-history CI inspection/retry | `ed3dcdb` passes Windows installation, typechecks, lint, tests and startup syntax; macOS cancelled without steps in both the initial run and one requested retry; macOS remains open |
 | November 2 prior-history CI inspection | `5937f7c` passes macOS and Windows installation, typechecks/tests and Windows startup syntax |
@@ -2037,6 +2039,60 @@ changes. Native host and model acceptance remain open.
 [Published run](https://github.com/TilesOS/othie-ai/actions/runs/49402912343) ·
 [Local adapter checks](packages/engine/evaluation/records/2026-12-26/prerequisite-followup/checks/default-latency.json)
 
+## December 26 policy alternatives and permission lists
+
+The alternative comparison freezes the 14 prerequisite probes and 23
+controls. It keeps branch-local conditions separate while distributing
+shared choices and recognizes some bare plurals. In each mode, complete
+and exact positives improve from 20/46 to 46/46 and no-ops from 24/28
+to 28/28. Twenty permission cases distinguish approval requirements
+from grants, prohibitions and unrelated list items. The permission
+comparison improves exact positives from 4/22 to 22/22 and no-ops from
+16/18 to 18/18. It passes all 1,836 exact checks, all nine matched pairs
+and the 14 prior probes in their original documents.
+[Protocol and replay](packages/engine/evaluation/records/2026-12-26/alternative-followup/README.md#frozen-policy-comparisons)
+
+The same author prepared 18 later probes. Prerequisite passes nine,
+alternative eleven and permission twelve. The independent permission
+question now gets two of three relevant ShARC snippets. The third list
+uses a different name for the requested object. None tests a requested
+condition. Both comparisons remain evaluation-only.
+[Admission decisions](packages/engine/evaluation/records/2026-12-26/alternative-followup/run.json) ·
+[Single pairs and groups](packages/engine/evaluation/records/2026-12-26/alternative-followup/checks/sharc-permission.json)
+
+## December 26 competing sources and excerpt recovery
+
+All 15 relevant test snippets lost during grouped admission pass alone.
+Of the 21 source pairs that independently reproduce displacement, 20
+involve a relevant rival. The group retains only the longest matching
+phrase or the most shared terms. Three of the 12 affected questions
+were already incomplete with engine excerpts. Scoring unstructured
+requests per source restores all nine lost excerpt positives and all
+twelve lost rules-only positives, but increases unrelated source
+memberships on positive questions from one to 21 with the multiword
+filter. Production admission stays unchanged.
+[Rivals and removal trials](packages/engine/evaluation/records/2026-12-26/alternative-followup/README.md#competing-sources)
+
+The first packing retry expands a single excerpt from an unrelated
+source in 408 synthetic rows and one training question. The final version
+requires at least two selected excerpts and an omitted unit from the
+same chunk. It tries a contiguous source quotation with one citation,
+skips deduplicated chunks and keeps the original selection if either
+budget fails. All 289 synthetic reports reproduce. Both question orders
+retain every earlier quotation and source, exact citations and the
+500-token cap. Rules-only results are unchanged.
+[Rejected trial](packages/engine/evaluation/records/2026-12-26/alternative-followup/checks/scope-packing-unguarded.json) ·
+[Guarded replay](packages/engine/evaluation/records/2026-12-26/alternative-followup/README.md#excerpt-recovery)
+
+Complete engine excerpts improve from 149 to 152 of 170 positive test
+questions and from 165 to 168 of 181 training questions. Dev stays at
+59/60. Of 251 required test snippets, 13 never rank, 17 drop out entirely
+during packing, five are partial and 216 are complete. The stronger
+engine baseline exposes a tenth excerpt loss for grouped selection.
+Local build, typechecks, website lint, 375 deterministic tests and
+[24 compiled adapter checks](packages/engine/evaluation/records/2026-12-26/alternative-followup/checks/default-latency.json)
+pass. The opt-in model test and native-host acceptance remain open.
+
 ## Remaining acceptance work
 
 - Resolve the remaining minimatch 10.2.6 development dependency under the TypeScript
@@ -2218,21 +2274,23 @@ changes. Native host and model acceptance remain open.
   frequency filters on ShARC improve rejection while losing relevant
   snippets. Compare an admission rule that uses a question's subject in
   context and preserves recall on the fixed dev and test splits.
-  The prerequisite comparison passes the 15 frozen corpora and ten
-  earlier probes. Freeze its 14 later probes. Preserve both sides of the
-  bare plural event and compound noun distinction. Compare alternatives
-  within a shared prerequisite, plural conditions without determiners and
-  explicit branch-local conditions. Retain the independent permission
-  question as a failure case. Check permission requirements introducing
-  lists against grants, prohibitions and unrelated actions before
-  attempting any fallback for unmatched assertions.
-  The multiword subject comparison preserves lexical recall on all three
-  ShARC subsets. Keep the single-pair and grouped replays separate. Analyze
-  the nine excerpt and twelve rule losses in the grouped test comparison,
-  including which competing sources displaced a required one. Measure
-  whole-evidence omissions after packing separately from missing candidates.
-  Preserve the timing-question regression, original quotation failures and
-  500-token gate. Independent action and condition judgments remain open.
+  Preserve all 17 corpora and freeze the 18 later alternative and
+  permission probes. Compare plural subjects with modifiers and ambiguous
+  equipment names against events with modified objects. Check alternative
+  approval wording, wrapped list objects and nouns inside descriptive
+  complements. Keep the unmatched permission snippet, heading-only
+  controls and separate grant and prohibition judgments. Independent
+  action and condition judgments remain open.
+  Keep single-pair and grouped ShARC replays separate. Test whether
+  multiple relevant sources can survive stronger phrase matches without
+  reintroducing unrelated sources. Preserve the original nine excerpt
+  and twelve rule losses, the tenth excerpt loss after packing recovery,
+  and the per-source precision regression. Distinguish the 13 test
+  snippets with no lexical overlap from complete and partial omissions
+  after ranking. Check recovery on overlapping chunks, mixed rules and
+  references, and larger inputs under time and size limits. Preserve
+  the single-hit expansion failures, timing-question regression, original
+  quotation failures, source order and 500-token gate.
   Source-revision overfetch recovers the three known short-query candidate gaps in the
   fixed fixtures but still fails semantic recall and latency acceptance. Next improve
   semantic scope without trading away qualifiers or opposing requirements, preserve
