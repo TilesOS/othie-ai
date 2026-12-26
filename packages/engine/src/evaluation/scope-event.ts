@@ -21,10 +21,11 @@ const irregular: ReadonlyMap<string, string> = new Map([
 ]);
 
 export type EventTrigger = { marker: string; terms: string[]; alternative?: true };
-export type EventScope = boolean | "composition" | "event-condition" | "prerequisite";
+type ConditionScope = "event-condition" | "prerequisite" | "alternative";
+export type EventScope = boolean | "composition" | ConditionScope;
 
-export function conditionScope(scope: string | boolean): scope is "event-condition" | "prerequisite" {
-  return scope === "event-condition" || scope === "prerequisite";
+export function conditionScope(scope: string | boolean): scope is ConditionScope {
+  return scope === "event-condition" || scope === "prerequisite" || scope === "alternative";
 }
 
 export function eventVerb(word: string) {
@@ -40,20 +41,26 @@ function startsSharedEvent(phrase: string) {
   return head.endsWith("ing") || eventNouns.has(head);
 }
 
-function continuesObject(previous: string, phrase: string) {
+function continuesObject(previous: string, phrase: string, scope: ConditionScope) {
   // In "moving the wrench and sanding block", the determiner can govern
   // both nouns. A fresh determiner in "sanding the block" starts an event.
-  return /^\p{L}+ing\s+(?:the|an?|each|both|these|those)\s+/u.test(previous)
-    && /^\p{L}+ing\s+(?!(?:the|an?|each|both|these|those)\s)\p{L}+$/u.test(phrase);
+  if (scope === "event-condition" || !/^\p{L}+ing\s+(?:the|an?|each|both|these|those)\s+/u.test(previous)) return false;
+  const object = /^\p{L}+ing\s+(?!(?:the|an?|each|both|these|those)\s)(.+)$/u.exec(phrase)?.[1];
+  if (!object) return false;
+  if (scope === "prerequisite") return /^\p{L}+$/u.test(object);
+  // A bare plural can stand alone as the new event's object ("sealing
+  // boxes"). Prefer the noun reading for longer compounds such as
+  // "washing machine parts". Both readings can be ambiguous.
+  return /^\p{L}+(?:\s+\p{L}+)?$/u.test(object) && !/^\p{L}+s$/u.test(object);
 }
 
-function sharedMarkerEvents(body: string, distinguishObjects: boolean) {
+function sharedMarkerEvents(body: string, scope: ConditionScope) {
   const [first, ...tail] = body.split(eventJoin);
   const events = [{ event: first!, alternative: false }];
   for (let index = 0; index < tail.length; index += 2) {
     const phrase = tail[index + 1]!;
     const previous = events.at(-1)!;
-    if (startsSharedEvent(phrase) && !(distinguishObjects && continuesObject(previous.event, phrase))) {
+    if (startsSharedEvent(phrase) && !continuesObject(previous.event, phrase, scope)) {
       events.push({ event: phrase, alternative: tail[index] === "or" });
     } else {
       previous.event += ` ${tail[index]} ${phrase}`;
@@ -64,25 +71,28 @@ function sharedMarkerEvents(body: string, distinguishObjects: boolean) {
 
 function markerPhrases(body: string, condition: string, scope: EventScope) {
   if (time.test(condition)) {
-    if (conditionScope(scope)) return sharedMarkerEvents(body, scope === "prerequisite");
+    if (conditionScope(scope)) return sharedMarkerEvents(body, scope);
     if (scope === "composition" && /^\p{L}+ing(?:\s+or\s+\p{L}+ing)+$/u.test(body)) {
       return body.split(/\s+or\s+/u).map((event, offset) => ({ event, alternative: offset > 0 }));
     }
   }
-  if (scope === "prerequisite" && positive.test(condition)) {
+  if ((scope === "prerequisite" || scope === "alternative") && positive.test(condition)) {
     // Only distribute a positive marker across complete clauses. A list of
     // subjects and a negated conjunction each stay together.
-    const clauses = body.split(/\s+and\s+/u);
+    const choices = scope === "alternative" ? body.split(/\s+or\s+/u) : [body];
+    const branches = choices.map((choice) => choice.split(/\s+and\s+/u));
     const finiteClause = /^(?:the|an?|each)\s+(?:\p{L}+\s+){1,3}(?:\p{L}+s|are|were|\p{L}+ed)(?:\s|$)/u;
-    if (clauses.length > 1 && clauses.every((clause) => finiteClause.test(clause))) {
-      return clauses.map((event) => ({ event, alternative: false }));
+    const pluralClause = /^\p{L}+s\s+(?:\p{L}+|(?:are|were)\s+\p{L}+ed)$/u;
+    if (branches.every((branch) => branch.every((clause) => finiteClause.test(clause)
+      || (scope === "alternative" && pluralClause.test(clause))))) {
+      return branches.flatMap((branch, index) => branch.map((event, offset) => ({ event, alternative: index > 0 && !offset })));
     }
   }
   return [{ event: body, alternative: false }];
 }
 
 export function eventTriggers(text: string, coordination: EventScope = false): EventTrigger[] {
-  if (coordination === "prerequisite") {
+  if (coordination === "prerequisite" || coordination === "alternative") {
     // A comma after a temporal choice introduces a shared qualification.
     // Keep conditions inside each alternative local, even with "either".
     const boundary = /,\s*(?=(?:provided\s+that|if|when|unless)\s+)/iu.exec(text);
@@ -116,6 +126,20 @@ function parseTriggers(text: string, coordination: EventScope): EventTrigger[] {
     }
     return matched;
   });
+  if (coordination === "alternative") {
+    // In "after X if A or B", B still requires X. Restart at each temporal
+    // choice so an earlier branch's time and conditions cannot leak across.
+    let temporal: EventTrigger[] = [];
+    return eventTriggerGroups(triggers).flatMap((branch) => {
+      const first = branch[0];
+      if (first?.alternative && positive.test(first.marker) && temporal.length) {
+        return [...temporal, ...branch].map(({ marker, terms }, index) =>
+          ({ marker, terms, ...(!index ? { alternative: true as const } : {}) }));
+      }
+      temporal = branch.filter(({ marker }) => time.test(marker));
+      return branch;
+    });
+  }
   return combineTriggers(triggers, common);
 }
 

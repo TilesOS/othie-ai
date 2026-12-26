@@ -42,6 +42,7 @@ import { scopeCoordinationCases, scopeCoordinationDocuments } from "./scope-coor
 import { scopeCompositionCases, scopeCompositionDocuments } from "./scope-composition-cases.js";
 import { scopeEventConditionCases, scopeEventConditionDocuments } from "./scope-event-condition-cases.js";
 import { scopePrerequisiteCases, scopePrerequisiteDocuments } from "./scope-prerequisite-cases.js";
+import { scopeAlternativeCases, scopeAlternativeDocuments } from "./scope-alternative-cases.js";
 import { subjectAdmission } from "./scope-subject.js";
 
 export const queryScopeStrategies = ["lexical", "drop-request", "mask-call-arguments"] as const;
@@ -85,6 +86,9 @@ const actionCandidates = [
   { scope: "prerequisite",
     intervention: "Distinguish compound objects from events, distribute trailing qualifications over temporal choices and split paired positive conditions.",
     limitations: "Heuristic English determiners, verb forms and punctuation. Synthetic controls do not establish independent relevance or native latency." },
+  { scope: "alternative",
+    intervention: "Compare alternative and plural conditions within shared and local prerequisites, and bare plural objects against compound nouns.",
+    limitations: "Heuristic English number, determiner and coordination cues. Ambiguous phrases need independent judgments." },
 ] as const satisfies readonly { scope: ActionScope; intervention: string; limitations: string }[];
 
 const standalone = {
@@ -102,6 +106,7 @@ const standalone = {
   "scope-composition": { name: "composition", documents: scopeCompositionDocuments, cases: scopeCompositionCases },
   "scope-event-condition": { name: "event_condition", documents: scopeEventConditionDocuments, cases: scopeEventConditionCases },
   "scope-prerequisite": { name: "prerequisite", documents: scopePrerequisiteDocuments, cases: scopePrerequisiteCases },
+  "scope-alternative": { name: "alternative", documents: scopeAlternativeDocuments, cases: scopeAlternativeCases },
 };
 const extendedCorpora = ["qualified-bindings", ...Object.keys(standalone)];
 const candidates = ["assertion-subject", "scope-reference", "scope-request", "scope-subject", "scope-position",
