@@ -1,0 +1,4502 @@
+{
+  "protocol": "sharc-grouped-losses-v1",
+  "repeats": 2,
+  "max_tokens": 500,
+  "results": {
+    "dev": {
+      "excerpts": {
+        "baseline_sha256": "69b7fdd5e809144bc8dffe1f7ed6687d4ab8669f872c198c5cb4c7cdc7f23a75",
+        "traced_sha256": "0486e1c77d8dbd1910faa2b9bc8ad023bc687c449c12dd101316b6942c87bbd3",
+        "stages": {
+          "engine": {
+            "questions": {
+              "total": 60,
+              "missing_at_ranking": 0,
+              "first_incomplete_at_admission": 0,
+              "first_incomplete_at_packing": 1,
+              "complete": 59
+            },
+            "required_sources": {
+              "total": 69,
+              "missing_at_ranking": 0,
+              "rejected_after_ranking": 0,
+              "omitted_entirely": 0,
+              "partially_exported": 1,
+              "complete": 68
+            },
+            "packing_probes": {
+              "affected_questions": 1,
+              "affected_sources": 1,
+              "complete_alone": 1,
+              "complete_without_irrelevant": 0,
+              "restored_by_removing_one": 1
+            }
+          },
+          "multiword": {
+            "questions": {
+              "total": 60,
+              "missing_at_ranking": 0,
+              "first_incomplete_at_admission": 0,
+              "first_incomplete_at_packing": 1,
+              "complete": 59
+            },
+            "required_sources": {
+              "total": 69,
+              "missing_at_ranking": 0,
+              "rejected_after_ranking": 0,
+              "omitted_entirely": 0,
+              "partially_exported": 1,
+              "complete": 68
+            },
+            "packing_probes": {
+              "affected_questions": 1,
+              "affected_sources": 1,
+              "complete_alone": 1,
+              "complete_without_irrelevant": 0,
+              "restored_by_removing_one": 1
+            }
+          },
+          "prerequisite": {
+            "questions": {
+              "total": 60,
+              "missing_at_ranking": 0,
+              "first_incomplete_at_admission": 2,
+              "first_incomplete_at_packing": 1,
+              "complete": 57
+            },
+            "required_sources": {
+              "total": 69,
+              "missing_at_ranking": 0,
+              "rejected_after_ranking": 2,
+              "omitted_entirely": 0,
+              "partially_exported": 1,
+              "complete": 66
+            },
+            "packing_probes": {
+              "affected_questions": 1,
+              "affected_sources": 1,
+              "complete_alone": 1,
+              "complete_without_irrelevant": 0,
+              "restored_by_removing_one": 1
+            }
+          },
+          "combined": {
+            "questions": {
+              "total": 60,
+              "missing_at_ranking": 0,
+              "first_incomplete_at_admission": 2,
+              "first_incomplete_at_packing": 1,
+              "complete": 57
+            },
+            "required_sources": {
+              "total": 69,
+              "missing_at_ranking": 0,
+              "rejected_after_ranking": 2,
+              "omitted_entirely": 0,
+              "partially_exported": 1,
+              "complete": 66
+            },
+            "packing_probes": {
+              "affected_questions": 1,
+              "affected_sources": 1,
+              "complete_alone": 1,
+              "complete_without_irrelevant": 0,
+              "restored_by_removing_one": 1
+            }
+          }
+        }
+      },
+      "rules_only": {
+        "baseline_sha256": "dd082f8d8ed7e029248ad655043bef0492f58c4d85f26a1bbe70b2b7c983031b",
+        "traced_sha256": "d09445e2cac77caa3cae21eb4763fcd5ac6ef5605ba28deacb8fe35fa0470439",
+        "stages": {
+          "engine": {
+            "questions": {
+              "total": 60,
+              "missing_at_ranking": 0,
+              "first_incomplete_at_admission": 0,
+              "first_incomplete_at_packing": 0,
+              "complete": 60
+            },
+            "required_sources": {
+              "total": 69,
+              "missing_at_ranking": 0,
+              "rejected_after_ranking": 0,
+              "omitted_entirely": 0,
+              "partially_exported": 0,
+              "complete": 69
+            },
+            "packing_probes": {
+              "affected_questions": 0,
+              "affected_sources": 0,
+              "complete_alone": 0,
+              "complete_without_irrelevant": 0,
+              "restored_by_removing_one": 0
+            }
+          },
+          "multiword": {
+            "questions": {
+              "total": 60,
+              "missing_at_ranking": 0,
+              "first_incomplete_at_admission": 0,
+              "first_incomplete_at_packing": 0,
+              "complete": 60
+            },
+            "required_sources": {
+              "total": 69,
+              "missing_at_ranking": 0,
+              "rejected_after_ranking": 0,
+              "omitted_entirely": 0,
+              "partially_exported": 0,
+              "complete": 69
+            },
+            "packing_probes": {
+              "affected_questions": 0,
+              "affected_sources": 0,
+              "complete_alone": 0,
+              "complete_without_irrelevant": 0,
+              "restored_by_removing_one": 0
+            }
+          },
+          "prerequisite": {
+            "questions": {
+              "total": 60,
+              "missing_at_ranking": 0,
+              "first_incomplete_at_admission": 2,
+              "first_incomplete_at_packing": 0,
+              "complete": 58
+            },
+            "required_sources": {
+              "total": 69,
+              "missing_at_ranking": 0,
+              "rejected_after_ranking": 2,
+              "omitted_entirely": 0,
+              "partially_exported": 0,
+              "complete": 67
+            },
+            "packing_probes": {
+              "affected_questions": 0,
+              "affected_sources": 0,
+              "complete_alone": 0,
+              "complete_without_irrelevant": 0,
+              "restored_by_removing_one": 0
+            }
+          },
+          "combined": {
+            "questions": {
+              "total": 60,
+              "missing_at_ranking": 0,
+              "first_incomplete_at_admission": 2,
+              "first_incomplete_at_packing": 0,
+              "complete": 58
+            },
+            "required_sources": {
+              "total": 69,
+              "missing_at_ranking": 0,
+              "rejected_after_ranking": 2,
+              "omitted_entirely": 0,
+              "partially_exported": 0,
+              "complete": 67
+            },
+            "packing_probes": {
+              "affected_questions": 0,
+              "affected_sources": 0,
+              "complete_alone": 0,
+              "complete_without_irrelevant": 0,
+              "restored_by_removing_one": 0
+            }
+          }
+        }
+      },
+      "competition": {
+        "displaced_sources": 2,
+        "sufficient_pairs": 2,
+        "irrelevant_rivals_in_pairs": 0,
+        "restored_by_removing_one": 2,
+        "restored_without_sufficient": 2
+      },
+      "failures": [
+        {
+          "question_sha256": "7e7ad332906e10d977ed7a842191ec897706f8e9e5b593a08cc7932d2dc37c7e",
+          "utterance_ids": {
+            "d0.md": "af34e1e50cbb7c741e34a3c85883b8c21cfa0224",
+            "d1.md": "39e28ce281a15999314cd32914c5a976e0c9bde4"
+          },
+          "sources": [
+            "d0.md",
+            "d1.md"
+          ],
+          "modes": {
+            "excerpts": {
+              "ranked": [
+                "d1.md",
+                "d0.md"
+              ],
+              "lost_complete_positive": true,
+              "missing_at_ranking": [],
+              "prerequisite_prepack": [
+                "d1.md"
+              ],
+              "packing": []
+            },
+            "rules_only": {
+              "ranked": [
+                "d0.md",
+                "d1.md"
+              ],
+              "lost_complete_positive": true,
+              "missing_at_ranking": [],
+              "prerequisite_prepack": [
+                "d1.md"
+              ],
+              "packing": []
+            }
+          },
+          "selection": [
+            {
+              "source": "d0.md",
+              "admitted_alone": true,
+              "isolated": [
+                {
+                  "selection": "subject",
+                  "anchors": [
+                    "retail marijuana"
+                  ],
+                  "admitted": [
+                    "d0.md"
+                  ]
+                }
+              ],
+              "grouped": [
+                {
+                  "selection": "subject",
+                  "anchors": [
+                    "consume retail marijuana"
+                  ],
+                  "admitted": [
+                    "d1.md"
+                  ]
+                }
+              ],
+              "sufficient": [
+                "d1.md"
+              ],
+              "necessary": [
+                "d1.md"
+              ],
+              "restored_without_sufficient": true,
+              "irrelevant_rivals": []
+            }
+          ]
+        },
+        {
+          "question_sha256": "b720941fed92ae4c4c81ce5adf6507df3b225598b75544813670df31c8800a0b",
+          "utterance_ids": {
+            "d0.md": "c29ca085b5c611594ebcfa833edca23d9fe07c12",
+            "d1.md": "be9786506d338dcd83df1d5e78ae7757bcd7934c",
+            "d2.md": "9bccb1b80d0c5680417bc5535df0d3ef42cffdbd",
+            "d3.md": "3e663a10c0b22343655615a2bfb78e80a7fcdb39"
+          },
+          "sources": [
+            "d0.md",
+            "d1.md",
+            "d2.md",
+            "d3.md"
+          ],
+          "modes": {
+            "excerpts": {
+              "ranked": [
+                "d2.md",
+                "d1.md",
+                "d0.md",
+                "d3.md"
+              ],
+              "lost_complete_positive": false,
+              "missing_at_ranking": [],
+              "prerequisite_prepack": [
+                "d0.md",
+                "d1.md",
+                "d2.md",
+                "d3.md"
+              ],
+              "packing": [
+                {
+                  "source": "d3.md",
+                  "partial": true,
+                  "complete_alone": true,
+                  "complete_without_irrelevant": false,
+                  "restored_by_removing_one": [
+                    "d0.md",
+                    "d1.md",
+                    "d2.md"
+                  ],
+                  "strategies": [
+                    "engine",
+                    "multiword",
+                    "prerequisite",
+                    "combined"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "question_sha256": "c09d21032e09cfda25ecbb7a1ba1ae80047c035149b237c100c18818ade8530a",
+          "utterance_ids": {
+            "d0.md": "cd9581167f2a8c4b4cfe56ee54fca807131ab21d",
+            "d1.md": "8fbf45d1c413fee94ccd1dbf193014ca425c1918"
+          },
+          "sources": [
+            "d0.md",
+            "d1.md"
+          ],
+          "modes": {
+            "excerpts": {
+              "ranked": [
+                "d1.md",
+                "d0.md"
+              ],
+              "lost_complete_positive": true,
+              "missing_at_ranking": [],
+              "prerequisite_prepack": [
+                "d0.md"
+              ],
+              "packing": []
+            },
+            "rules_only": {
+              "ranked": [
+                "d1.md",
+                "d0.md"
+              ],
+              "lost_complete_positive": true,
+              "missing_at_ranking": [],
+              "prerequisite_prepack": [
+                "d0.md"
+              ],
+              "packing": []
+            }
+          },
+          "selection": [
+            {
+              "source": "d1.md",
+              "admitted_alone": true,
+              "isolated": [
+                {
+                  "selection": "subject",
+                  "anchors": [
+                    "state pension"
+                  ],
+                  "admitted": [
+                    "d1.md"
+                  ]
+                }
+              ],
+              "grouped": [
+                {
+                  "selection": "subject",
+                  "anchors": [
+                    "extra state pension"
+                  ],
+                  "admitted": [
+                    "d0.md"
+                  ]
+                }
+              ],
+              "sufficient": [
+                "d0.md"
+              ],
+              "necessary": [
+                "d0.md"
+              ],
+              "restored_without_sufficient": true,
+              "irrelevant_rivals": []
+            }
+          ]
+        }
+      ]
+    },
+    "test": {
+      "excerpts": {
+        "baseline_sha256": "a6affd6b3c43f1cf160ebee0113c7fe003a37a385ee3db5417e1c78cc1f323a2",
+        "traced_sha256": "47b100d72a936b52adfac59d179a5747c1e2e5a70508248b20c787af9f367e56",
+        "stages": {
+          "engine": {
+            "questions": {
+              "total": 170,
+              "missing_at_ranking": 12,
+              "first_incomplete_at_admission": 0,
+              "first_incomplete_at_packing": 9,
+              "complete": 149
+            },
+            "required_sources": {
+              "total": 251,
+              "missing_at_ranking": 13,
+              "rejected_after_ranking": 0,
+              "omitted_entirely": 17,
+              "partially_exported": 9,
+              "complete": 212
+            },
+            "packing_probes": {
+              "affected_questions": 11,
+              "affected_sources": 26,
+              "complete_alone": 26,
+              "complete_without_irrelevant": 0,
+              "restored_by_removing_one": 10
+            }
+          },
+          "multiword": {
+            "questions": {
+              "total": 170,
+              "missing_at_ranking": 12,
+              "first_incomplete_at_admission": 0,
+              "first_incomplete_at_packing": 9,
+              "complete": 149
+            },
+            "required_sources": {
+              "total": 251,
+              "missing_at_ranking": 13,
+              "rejected_after_ranking": 0,
+              "omitted_entirely": 17,
+              "partially_exported": 9,
+              "complete": 212
+            },
+            "packing_probes": {
+              "affected_questions": 11,
+              "affected_sources": 26,
+              "complete_alone": 26,
+              "complete_without_irrelevant": 0,
+              "restored_by_removing_one": 10
+            }
+          },
+          "prerequisite": {
+            "questions": {
+              "total": 170,
+              "missing_at_ranking": 12,
+              "first_incomplete_at_admission": 12,
+              "first_incomplete_at_packing": 6,
+              "complete": 140
+            },
+            "required_sources": {
+              "total": 251,
+              "missing_at_ranking": 13,
+              "rejected_after_ranking": 15,
+              "omitted_entirely": 16,
+              "partially_exported": 7,
+              "complete": 200
+            },
+            "packing_probes": {
+              "affected_questions": 9,
+              "affected_sources": 23,
+              "complete_alone": 23,
+              "complete_without_irrelevant": 0,
+              "restored_by_removing_one": 7
+            }
+          },
+          "combined": {
+            "questions": {
+              "total": 170,
+              "missing_at_ranking": 12,
+              "first_incomplete_at_admission": 12,
+              "first_incomplete_at_packing": 6,
+              "complete": 140
+            },
+            "required_sources": {
+              "total": 251,
+              "missing_at_ranking": 13,
+              "rejected_after_ranking": 15,
+              "omitted_entirely": 16,
+              "partially_exported": 7,
+              "complete": 200
+            },
+            "packing_probes": {
+              "affected_questions": 9,
+              "affected_sources": 23,
+              "complete_alone": 23,
+              "complete_without_irrelevant": 0,
+              "restored_by_removing_one": 7
+            }
+          }
+        }
+      },
+      "rules_only": {
+        "baseline_sha256": "cc5e251aded904c891849d7ffc5a18a3246f17023741615050e85c51c3678908",
+        "traced_sha256": "f0a4a1a515a37cbc32fca6878e2bca8b16c07eb9b72e2bd907efffc4d76fd936",
+        "stages": {
+          "engine": {
+            "questions": {
+              "total": 170,
+              "missing_at_ranking": 12,
+              "first_incomplete_at_admission": 0,
+              "first_incomplete_at_packing": 2,
+              "complete": 156
+            },
+            "required_sources": {
+              "total": 251,
+              "missing_at_ranking": 13,
+              "rejected_after_ranking": 0,
+              "omitted_entirely": 13,
+              "partially_exported": 0,
+              "complete": 225
+            },
+            "packing_probes": {
+              "affected_questions": 3,
+              "affected_sources": 13,
+              "complete_alone": 13,
+              "complete_without_irrelevant": 0,
+              "restored_by_removing_one": 3
+            }
+          },
+          "multiword": {
+            "questions": {
+              "total": 170,
+              "missing_at_ranking": 12,
+              "first_incomplete_at_admission": 0,
+              "first_incomplete_at_packing": 2,
+              "complete": 156
+            },
+            "required_sources": {
+              "total": 251,
+              "missing_at_ranking": 13,
+              "rejected_after_ranking": 0,
+              "omitted_entirely": 13,
+              "partially_exported": 0,
+              "complete": 225
+            },
+            "packing_probes": {
+              "affected_questions": 3,
+              "affected_sources": 13,
+              "complete_alone": 13,
+              "complete_without_irrelevant": 0,
+              "restored_by_removing_one": 3
+            }
+          },
+          "prerequisite": {
+            "questions": {
+              "total": 170,
+              "missing_at_ranking": 12,
+              "first_incomplete_at_admission": 12,
+              "first_incomplete_at_packing": 2,
+              "complete": 144
+            },
+            "required_sources": {
+              "total": 251,
+              "missing_at_ranking": 13,
+              "rejected_after_ranking": 15,
+              "omitted_entirely": 13,
+              "partially_exported": 0,
+              "complete": 210
+            },
+            "packing_probes": {
+              "affected_questions": 3,
+              "affected_sources": 13,
+              "complete_alone": 13,
+              "complete_without_irrelevant": 0,
+              "restored_by_removing_one": 3
+            }
+          },
+          "combined": {
+            "questions": {
+              "total": 170,
+              "missing_at_ranking": 12,
+              "first_incomplete_at_admission": 12,
+              "first_incomplete_at_packing": 2,
+              "complete": 144
+            },
+            "required_sources": {
+              "total": 251,
+              "missing_at_ranking": 13,
+              "rejected_after_ranking": 15,
+              "omitted_entirely": 13,
+              "partially_exported": 0,
+              "complete": 210
+            },
+            "packing_probes": {
+              "affected_questions": 3,
+              "affected_sources": 13,
+              "complete_alone": 13,
+              "complete_without_irrelevant": 0,
+              "restored_by_removing_one": 3
+            }
+          }
+        }
+      },
+      "competition": {
+        "displaced_sources": 15,
+        "sufficient_pairs": 21,
+        "irrelevant_rivals_in_pairs": 1,
+        "restored_by_removing_one": 9,
+        "restored_without_sufficient": 15
+      },
+      "failures": [
+        {
+          "question_sha256": "092e305628ffecbd1d9862879a3d015d00ecbf0815211572a91e290bba314f66",
+          "utterance_ids": {
+            "d0.md": "fadb991bcefdf1b63535177080ac21c28d69c00f",
+            "d1.md": "30be6898b2a70844d1faf707f6c48a9ce7219e00",
+            "d2.md": "ede32ff09a90bf2c9b00aba9e29fbf03a37ecd4e",
+            "d3.md": "06d64d17ae44fc852485643c80012d54028e6791"
+          },
+          "sources": [
+            "d0.md",
+            "d1.md",
+            "d3.md"
+          ],
+          "modes": {
+            "excerpts": {
+              "ranked": [
+                "d0.md",
+                "d1.md",
+                "d3.md"
+              ],
+              "lost_complete_positive": true,
+              "missing_at_ranking": [],
+              "prerequisite_prepack": [
+                "d0.md",
+                "d1.md"
+              ],
+              "packing": []
+            },
+            "rules_only": {
+              "ranked": [
+                "d0.md",
+                "d1.md",
+                "d3.md"
+              ],
+              "lost_complete_positive": true,
+              "missing_at_ranking": [],
+              "prerequisite_prepack": [
+                "d0.md",
+                "d1.md"
+              ],
+              "packing": []
+            }
+          },
+          "selection": [
+            {
+              "source": "d3.md",
+              "admitted_alone": true,
+              "isolated": [
+                {
+                  "selection": "subject",
+                  "anchors": [
+                    "send"
+                  ],
+                  "admitted": [
+                    "d3.md"
+                  ]
+                }
+              ],
+              "grouped": [
+                {
+                  "selection": "subject",
+                  "anchors": [
+                    "send dispute form"
+                  ],
+                  "admitted": [
+                    "d0.md",
+                    "d1.md"
+                  ]
+                }
+              ],
+              "sufficient": [
+                "d0.md",
+                "d1.md"
+              ],
+              "necessary": [],
+              "restored_without_sufficient": true,
+              "irrelevant_rivals": []
+            }
+          ]
+        },
+        {
+          "question_sha256": "e15b94f353ace73237fbe1a74a9d6ee500fc6fa96274c030d5bac8524f7c4dd6",
+          "utterance_ids": {
+            "d0.md": "093041b438bbacc87c0462cb37f8695fe27fcc8f",
+            "d1.md": "33c58dd8e5e9a49c7c1bac499b23fa5a5a2a26d2"
+          },
+          "sources": [
+            "d1.md"
+          ],
+          "modes": {
+            "excerpts": {
+              "ranked": [],
+              "lost_complete_positive": false,
+              "missing_at_ranking": [
+                "d1.md"
+              ],
+              "prerequisite_prepack": [],
+              "packing": []
+            },
+            "rules_only": {
+              "ranked": [],
+              "lost_complete_positive": false,
+              "missing_at_ranking": [
+                "d1.md"
+              ],
+              "prerequisite_prepack": [],
+              "packing": []
+            }
+          }
+        },
+        {
+          "question_sha256": "e9220bb87385bc2bae8d685a0a59e9119d204bf9b16b5afd369b3daeaa9d9272",
+          "utterance_ids": {
+            "d0.md": "09dd268b54f14000b61f2e44c46bacc03df5e10d",
+            "d1.md": "c21fe96c1026ac3c388201d42c23ae6963617d10",
+            "d2.md": "6245c139172ea6856e78ea945cb7950d7892dc2d"
+          },
+          "sources": [
+            "d0.md",
+            "d2.md"
+          ],
+          "modes": {
+            "excerpts": {
+              "ranked": [
+                "d0.md"
+              ],
+              "lost_complete_positive": false,
+              "missing_at_ranking": [
+                "d2.md"
+              ],
+              "prerequisite_prepack": [
+                "d0.md"
+              ],
+              "packing": []
+            },
+            "rules_only": {
+              "ranked": [
+                "d0.md"
+              ],
+              "lost_complete_positive": false,
+              "missing_at_ranking": [
+                "d2.md"
+              ],
+              "prerequisite_prepack": [
+                "d0.md"
+              ],
+              "packing": []
+            }
+          }
+        },
+        {
+          "question_sha256": "4f839abb73f7b142496a0224566dc863e940fae6d76667c9c0e9e23151075653",
+          "utterance_ids": {
+            "d0.md": "d0df46e5e38f8cb146481119e6607d7c5d14d75b",
+            "d1.md": "10fc025e3a2e8f241de4d97e3c398c0f1a09a59b",
+            "d2.md": "1526108eb2c56c0c791be1253c46790240f3d299"
+          },
+          "sources": [
+            "d1.md"
+          ],
+          "modes": {
+            "excerpts": {
+              "ranked": [
+                "d0.md"
+              ],
+              "lost_complete_positive": false,
+              "missing_at_ranking": [
+                "d1.md"
+              ],
+              "prerequisite_prepack": [
+                "d0.md"
+              ],
+              "packing": []
+            },
+            "rules_only": {
+              "ranked": [
+                "d0.md"
+              ],
+              "lost_complete_positive": false,
+              "missing_at_ranking": [
+                "d1.md"
+              ],
+              "prerequisite_prepack": [
+                "d0.md"
+              ],
+              "packing": []
+            }
+          }
+        },
+        {
+          "question_sha256": "042ce1b329e0954f04c608dcc458d5f85f8f974c83d36fc9269c3c815b9351d5",
+          "utterance_ids": {
+            "d0.md": "3322936aed7d36e95750f34624c16e1a92546592",
+            "d1.md": "7b93919306b4347dba2d6b94792ceb39c579bc56",
+            "d2.md": "623b7408a1b7ef7320dc542c8748d2d162cd13cd",
+            "d3.md": "8ee732a5ef142c7e9479bbe839d41c0769712b37",
+            "d4.md": "a69ca59cea0ee182d725a9a90a479db5f216cd31",
+            "d5.md": "5b1f6eda756d0c5bc9a072f5adf3c06ee0399540",
+            "d6.md": "9c1fc7a26d376939dd23a253d69992a07295663a",
+            "d7.md": "d2f72d20e1547beb15b1a3f1edc8e032b0c6c446",
+            "d8.md": "8ecbf18e3238f8791f0598d991a3691e4f7adcfb",
+            "d9.md": "11e6f6bd378f22e68e4b12cceeb76fce6d1546f3",
+            "d10.md": "3b6ca592075ddd39a35c3d063c63fb50787e9a93",
+            "d11.md": "b7954824b792e2059d01a7723c50750e71f0990e",
+            "d12.md": "f693b9d76c94b63a85cea9b20d817a5906c17b05",
+            "d13.md": "86de923f6946d32b3154078325e89769c6857831",
+            "d14.md": "ebedf976763248752ebd2bf0110363d0d0b7cacf",
+            "d15.md": "1c6284e0b553430f4131e4a8d1876ed44050325e",
+            "d16.md": "c3c3eb67555fe793d5bb637e2c063a561e723bda"
+          },
+          "sources": [
+            "d0.md",
+            "d1.md",
+            "d2.md",
+            "d3.md",
+            "d4.md",
+            "d5.md",
+            "d6.md",
+            "d7.md",
+            "d8.md",
+            "d9.md",
+            "d10.md",
+            "d11.md",
+            "d12.md",
+            "d13.md",
+            "d14.md",
+            "d15.md",
+            "d16.md"
+          ],
+          "modes": {
+            "excerpts": {
+              "ranked": [
+                "d12.md",
+                "d4.md",
+                "d7.md",
+                "d11.md",
+                "d13.md",
+                "d2.md",
+                "d1.md",
+                "d6.md",
+                "d14.md",
+                "d10.md",
+                "d16.md",
+                "d15.md",
+                "d3.md",
+                "d9.md",
+                "d0.md"
+              ],
+              "lost_complete_positive": false,
+              "missing_at_ranking": [
+                "d5.md",
+                "d8.md"
+              ],
+              "prerequisite_prepack": [
+                "d0.md",
+                "d1.md",
+                "d10.md",
+                "d11.md",
+                "d12.md",
+                "d13.md",
+                "d14.md",
+                "d15.md",
+                "d16.md",
+                "d2.md",
+                "d3.md",
+                "d4.md",
+                "d6.md",
+                "d7.md",
+                "d9.md"
+              ],
+              "packing": [
+                {
+                  "source": "d0.md",
+                  "partial": false,
+                  "complete_alone": true,
+                  "complete_without_irrelevant": false,
+                  "restored_by_removing_one": [],
+                  "strategies": [
+                    "engine",
+                    "multiword",
+                    "prerequisite",
+                    "combined"
+                  ]
+                },
+                {
+                  "source": "d1.md",
+                  "partial": false,
+                  "complete_alone": true,
+                  "complete_without_irrelevant": false,
+                  "restored_by_removing_one": [],
+                  "strategies": [
+                    "engine",
+                    "multiword",
+                    "prerequisite",
+                    "combined"
+                  ]
+                },
+                {
+                  "source": "d2.md",
+                  "partial": false,
+                  "complete_alone": true,
+                  "complete_without_irrelevant": false,
+                  "restored_by_removing_one": [
+                    "d4.md"
+                  ],
+                  "strategies": [
+                    "engine",
+                    "multiword",
+                    "prerequisite",
+                    "combined"
+                  ]
+                },
+                {
+                  "source": "d3.md",
+                  "partial": false,
+                  "complete_alone": true,
+                  "complete_without_irrelevant": false,
+                  "restored_by_removing_one": [],
+                  "strategies": [
+                    "engine",
+                    "multiword",
+                    "prerequisite",
+                    "combined"
+                  ]
+                },
+                {
+                  "source": "d6.md",
+                  "partial": false,
+                  "complete_alone": true,
+                  "complete_without_irrelevant": false,
+                  "restored_by_removing_one": [],
+                  "strategies": [
+                    "engine",
+                    "multiword",
+                    "prerequisite",
+                    "combined"
+                  ]
+                },
+                {
+                  "source": "d9.md",
+                  "partial": false,
+                  "complete_alone": true,
+                  "complete_without_irrelevant": false,
+                  "restored_by_removing_one": [],
+                  "strategies": [
+                    "engine",
+                    "multiword",
+                    "prerequisite",
+                    "combined"
+                  ]
+                },
+                {
+                  "source": "d10.md",
+                  "partial": false,
+                  "complete_alone": true,
+                  "complete_without_irrelevant": false,
+                  "restored_by_removing_one": [],
+                  "strategies": [
+                    "engine",
+                    "multiword",
+                    "prerequisite",
+                    "combined"
+                  ]
+                },
+                {
+                  "source": "d14.md",
+                  "partial": false,
+                  "complete_alone": true,
+                  "complete_without_irrelevant": false,
+                  "restored_by_removing_one": [],
+                  "strategies": [
+                    "engine",
+                    "multiword",
+                    "prerequisite",
+                    "combined"
+                  ]
+                },
+                {
+                  "source": "d15.md",
+                  "partial": false,
+                  "complete_alone": true,
+                  "complete_without_irrelevant": false,
+                  "restored_by_removing_one": [],
+                  "strategies": [
+                    "engine",
+                    "multiword",
+                    "prerequisite",
+                    "combined"
+                  ]
+                },
+                {
+                  "source": "d16.md",
+                  "partial": false,
+                  "complete_alone": true,
+                  "complete_without_irrelevant": false,
+                  "restored_by_removing_one": [],
+                  "strategies": [
+                    "engine",
+                    "multiword",
+                    "prerequisite",
+                    "combined"
+                  ]
+                },
+                {
+                  "source": "d13.md",
+                  "partial": true,
+                  "complete_alone": true,
+                  "complete_without_irrelevant": false,
+                  "restored_by_removing_one": [
+                    "d11.md",
+                    "d12.md",
+                    "d4.md",
+                    "d7.md"
+                  ],
+                  "strategies": [
+                    "engine",
+                    "multiword",
+                    "prerequisite",
+                    "combined"
+                  ]
+                }
+              ]
+            },
+            "rules_only": {
+              "ranked": [
+                "d4.md",
+                "d12.md",
+                "d13.md",
+                "d3.md",
+                "d1.md",
+                "d11.md",
+                "d16.md",
+                "d14.md",
+                "d10.md",
+                "d2.md",
+                "d7.md",
+                "d6.md",
+                "d0.md",
+                "d15.md",
+                "d9.md"
+              ],
+              "lost_complete_positive": false,
+              "missing_at_ranking": [
+                "d5.md",
+                "d8.md"
+              ],
+              "prerequisite_prepack": [
+                "d0.md",
+                "d1.md",
+                "d10.md",
+                "d11.md",
+                "d12.md",
+                "d13.md",
+                "d14.md",
+                "d15.md",
+                "d16.md",
+                "d2.md",
+                "d3.md",
+                "d4.md",
+                "d6.md",
+                "d7.md",
+                "d9.md"
+              ],
+              "packing": [
+                {
+                  "source": "d0.md",
+                  "partial": false,
+                  "complete_alone": true,
+                  "complete_without_irrelevant": false,
+                  "restored_by_removing_one": [],
+                  "strategies": [
+                    "engine",
+                    "multiword",
+                    "prerequisite",
+                    "combined"
+                  ]
+                },
+                {
+                  "source": "d1.md",
+                  "partial": false,
+                  "complete_alone": true,
+                  "complete_without_irrelevant": false,
+                  "restored_by_removing_one": [
+                    "d12.md",
+                    "d13.md",
+                    "d3.md",
+                    "d4.md"
+                  ],
+                  "strategies": [
+                    "engine",
+                    "multiword",
+                    "prerequisite",
+                    "combined"
+                  ]
+                },
+                {
+                  "source": "d2.md",
+                  "partial": false,
+                  "complete_alone": true,
+                  "complete_without_irrelevant": false,
+                  "restored_by_removing_one": [],
+                  "strategies": [
+                    "engine",
+                    "multiword",
+                    "prerequisite",
+                    "combined"
+                  ]
+                },
+                {
+                  "source": "d6.md",
+                  "partial": false,
+                  "complete_alone": true,
+                  "complete_without_irrelevant": false,
+                  "restored_by_removing_one": [],
+                  "strategies": [
+                    "engine",
+                    "multiword",
+                    "prerequisite",
+                    "combined"
+                  ]
+                },
+                {
+                  "source": "d7.md",
+                  "partial": false,
+                  "complete_alone": true,
+                  "complete_without_irrelevant": false,
+                  "restored_by_removing_one": [],
+                  "strategies": [
+                    "engine",
+                    "multiword",
+                    "prerequisite",
+                    "combined"
+                  ]
+                },
+                {
+                  "source": "d9.md",
+                  "partial": false,
+                  "complete_alone": true,
+                  "complete_without_irrelevant": false,
+                  "restored_by_removing_one": [],
+                  "strategies": [
+                    "engine",
+                    "multiword",
+                    "prerequisite",
+                    "combined"
+                  ]
+                },
+                {
+                  "source": "d10.md",
+                  "partial": false,
+                  "complete_alone": true,
+                  "complete_without_irrelevant": false,
+                  "restored_by_removing_one": [],
+                  "strategies": [
+                    "engine",
+                    "multiword",
+                    "prerequisite",
+                    "combined"
+                  ]
+                },
+                {
+                  "source": "d11.md",
+                  "partial": false,
+                  "complete_alone": true,
+                  "complete_without_irrelevant": false,
+                  "restored_by_removing_one": [
+                    "d3.md"
+                  ],
+                  "strategies": [
+                    "engine",
+                    "multiword",
+                    "prerequisite",
+                    "combined"
+                  ]
+                },
+                {
+                  "source": "d14.md",
+                  "partial": false,
+                  "complete_alone": true,
+                  "complete_without_irrelevant": false,
+                  "restored_by_removing_one": [],
+                  "strategies": [
+                    "engine",
+                    "multiword",
+                    "prerequisite",
+                    "combined"
+                  ]
+                },
+                {
+                  "source": "d15.md",
+                  "partial": false,
+                  "complete_alone": true,
+                  "complete_without_irrelevant": false,
+                  "restored_by_removing_one": [],
+                  "strategies": [
+                    "engine",
+                    "multiword",
+                    "prerequisite",
+                    "combined"
+                  ]
+                },
+                {
+                  "source": "d16.md",
+                  "partial": false,
+                  "complete_alone": true,
+                  "complete_without_irrelevant": false,
+                  "restored_by_removing_one": [],
+                  "strategies": [
+                    "engine",
+                    "multiword",
+                    "prerequisite",
+                    "combined"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "question_sha256": "f032ef0765f109a09d3caa620432197b4382509a5f024a4fc973f3413786ec2e",
+          "utterance_ids": {
+            "d0.md": "1abe6384e0a8eaa7ea99a0485bba490da086a144",
+            "d1.md": "a8f0c98c11cbc59ddc582f9a7ae0e0291ddd8c2b"
+          },
+          "sources": [
+            "d0.md",
+            "d1.md"
+          ],
+          "modes": {
+            "excerpts": {
+              "ranked": [
+                "d0.md"
+              ],
+              "lost_complete_positive": false,
+              "missing_at_ranking": [
+                "d1.md"
+              ],
+              "prerequisite_prepack": [
+                "d0.md"
+              ],
+              "packing": []
+            },
+            "rules_only": {
+              "ranked": [
+                "d0.md"
+              ],
+              "lost_complete_positive": false,
+              "missing_at_ranking": [
+                "d1.md"
+              ],
+              "prerequisite_prepack": [
+                "d0.md"
+              ],
+              "packing": []
+            }
+          }
+        },
+        {
+          "question_sha256": "1b3a643f13ccdaec3d7659afedf7f0282fbb4f37c9ce85dc8c2565b80f6947ab",
+          "utterance_ids": {
+            "d0.md": "8f040b65c1180a04d2c211ccfa3a66cea03b85ee",
+            "d1.md": "1b9c54c9ca4445112b4f5249466020219f17b50b",
+            "d2.md": "5be1631f51dab752a6f86658a49ca22e6423c97c",
+            "d3.md": "e14f75aefb71d323c71cdd6e583ee02033439c6a"
+          },
+          "sources": [
+            "d1.md",
+            "d2.md"
+          ],
+          "modes": {
+            "excerpts": {
+              "ranked": [
+                "d2.md",
+                "d0.md"
+              ],
+              "lost_complete_positive": false,
+              "missing_at_ranking": [
+                "d1.md"
+              ],
+              "prerequisite_prepack": [
+                "d2.md"
+              ],
+              "packing": []
+            },
+            "rules_only": {
+              "ranked": [
+                "d2.md",
+                "d0.md"
+              ],
+              "lost_complete_positive": false,
+              "missing_at_ranking": [
+                "d1.md"
+              ],
+              "prerequisite_prepack": [
+                "d2.md"
+              ],
+              "packing": []
+            }
+          }
+        },
+        {
+          "question_sha256": "9b0c3fcd2831bd4a10944974084b1e1ac75329de07dcbf502dd895140be5735a",
+          "utterance_ids": {
+            "d0.md": "8acff6c769f4307212417f9c0a443de434573a6c",
+            "d1.md": "8064defd8cdb5f75a2cd091cfda03a44f3d3901b",
+            "d2.md": "1c437e8d5e11cdf00ebe30e1005dcdbfce310650",
+            "d3.md": "ce599dbf6d274374eea7ca3735021ee161a5a97c",
+            "d4.md": "2c2b7eb7d2a2d05bd9f95ba77592ae00238944cb",
+            "d5.md": "b8269413b4365424e018f824fe03664f8e89853c",
+            "d6.md": "4fb4f0aa4d3745e8d86312ca640d6ef32af60807",
+            "d7.md": "ec07369176566ddbc93ccb6581c91c0f409f2c6a"
+          },
+          "sources": [
+            "d0.md",
+            "d1.md",
+            "d2.md",
+            "d6.md",
+            "d7.md"
+          ],
+          "modes": {
+            "excerpts": {
+              "ranked": [
+                "d1.md",
+                "d6.md",
+                "d2.md",
+                "d0.md",
+                "d7.md"
+              ],
+              "lost_complete_positive": false,
+              "missing_at_ranking": [],
+              "prerequisite_prepack": [
+                "d0.md",
+                "d1.md",
+                "d2.md",
+                "d6.md",
+                "d7.md"
+              ],
+              "packing": [
+                {
+                  "source": "d7.md",
+                  "partial": false,
+                  "complete_alone": true,
+                  "complete_without_irrelevant": false,
+                  "restored_by_removing_one": [],
+                  "strategies": [
+                    "engine",
+                    "multiword",
+                    "prerequisite",
+                    "combined"
+                  ]
+                }
+              ]
+            },
+            "rules_only": {
+              "ranked": [
+                "d2.md",
+                "d0.md",
+                "d1.md",
+                "d6.md",
+                "d7.md"
+              ],
+              "lost_complete_positive": false,
+              "missing_at_ranking": [],
+              "prerequisite_prepack": [
+                "d0.md",
+                "d1.md",
+                "d2.md",
+                "d6.md",
+                "d7.md"
+              ],
+              "packing": [
+                {
+                  "source": "d7.md",
+                  "partial": false,
+                  "complete_alone": true,
+                  "complete_without_irrelevant": false,
+                  "restored_by_removing_one": [],
+                  "strategies": [
+                    "engine",
+                    "multiword",
+                    "prerequisite",
+                    "combined"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "question_sha256": "6a16f821c70412589b258482d82d3241fd368e1dae0b1db34a79516536396cb5",
+          "utterance_ids": {
+            "d0.md": "c254ba55758b1e721cf7cbf15c0e83def4853f91",
+            "d1.md": "219361ec9a327fb65cb59ca8110edb8e1c13b635",
+            "d2.md": "dd8a0692af95805aa69e219e5ddeaa2eb3c2d1a3"
+          },
+          "sources": [
+            "d0.md",
+            "d1.md",
+            "d2.md"
+          ],
+          "modes": {
+            "excerpts": {
+              "ranked": [
+                "d2.md",
+                "d1.md",
+                "d0.md"
+              ],
+              "lost_complete_positive": false,
+              "missing_at_ranking": [],
+              "prerequisite_prepack": [
+                "d0.md",
+                "d1.md",
+                "d2.md"
+              ],
+              "packing": [
+                {
+                  "source": "d0.md",
+                  "partial": true,
+                  "complete_alone": true,
+                  "complete_without_irrelevant": false,
+                  "restored_by_removing_one": [
+                    "d1.md",
+                    "d2.md"
+                  ],
+                  "strategies": [
+                    "engine",
+                    "multiword",
+                    "prerequisite",
+                    "combined"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "question_sha256": "e45ef52a00f75355b3552b046c1c3c38821b557a19ff1a2d3c7228c5e482e42c",
+          "utterance_ids": {
+            "d0.md": "5cfc18088e58b2970c82cbb1996d5a61485f28e6",
+            "d1.md": "91b97e8f13b4b6ae158b9ed5c2757615a554eb6a",
+            "d2.md": "67689f68ed02a979165daf3b8d67a28abd2256dc",
+            "d3.md": "23e428fa8d0f3072f99ec5abd86e3021e03751cd"
+          },
+          "sources": [
+            "d1.md",
+            "d2.md",
+            "d3.md"
+          ],
+          "modes": {
+            "excerpts": {
+              "ranked": [
+                "d1.md",
+                "d2.md",
+                "d3.md",
+                "d0.md"
+              ],
+              "lost_complete_positive": false,
+              "missing_at_ranking": [],
+              "prerequisite_prepack": [
+                "d1.md",
+                "d2.md",
+                "d3.md"
+              ],
+              "packing": [
+                {
+                  "source": "d3.md",
+                  "partial": true,
+                  "complete_alone": true,
+                  "complete_without_irrelevant": false,
+                  "restored_by_removing_one": [],
+                  "strategies": [
+                    "engine",
+                    "multiword",
+                    "prerequisite",
+                    "combined"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "question_sha256": "5666590927a0449f6ac0bb65007ff9fe6eb5fc604168eab27385fd39527159ac",
+          "utterance_ids": {
+            "d0.md": "87ad6194dcf0028c5a58b0f758351235a5f62994",
+            "d1.md": "779fd6c7a20ac78c7f05324d79187d85e47e64ce",
+            "d2.md": "2c60ed882e81c639863f8d2ae91123e5cb8750c3",
+            "d3.md": "70403b73bb7f644b7d826b10e6162cb9887f8be3",
+            "d4.md": "2ac3bbe94df02665a8ac07b9916541b5fae58950",
+            "d5.md": "3adb294784be01911f802e83162422553679025a",
+            "d6.md": "42c45ea952080359d2713559cdf5e5a89995b197"
+          },
+          "sources": [
+            "d0.md",
+            "d1.md",
+            "d2.md",
+            "d4.md"
+          ],
+          "modes": {
+            "excerpts": {
+              "ranked": [
+                "d4.md",
+                "d1.md",
+                "d0.md",
+                "d2.md"
+              ],
+              "lost_complete_positive": false,
+              "missing_at_ranking": [],
+              "prerequisite_prepack": [
+                "d0.md",
+                "d1.md",
+                "d2.md",
+                "d4.md"
+              ],
+              "packing": [
+                {
+                  "source": "d2.md",
+                  "partial": false,
+                  "complete_alone": true,
+                  "complete_without_irrelevant": false,
+                  "restored_by_removing_one": [],
+                  "strategies": [
+                    "engine",
+                    "multiword",
+                    "prerequisite",
+                    "combined"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "question_sha256": "dc6d8c25aa2bd735649a43b9c13716dcba7adf2ca73602881bea739725afc00a",
+          "utterance_ids": {
+            "d0.md": "965ac69678b24a43984d5935966fa89c7388d3bb",
+            "d1.md": "4eddf159099e697e7fa49c09dd03c94faa63ab1c",
+            "d2.md": "2ef87ee53911f09431fbfae6026b14acc02560bc",
+            "d3.md": "5d37595530bc31ee9340e3bba4946e0b8573c8fb"
+          },
+          "sources": [
+            "d0.md",
+            "d1.md",
+            "d2.md",
+            "d3.md"
+          ],
+          "modes": {
+            "excerpts": {
+              "ranked": [
+                "d0.md",
+                "d1.md",
+                "d2.md",
+                "d3.md"
+              ],
+              "lost_complete_positive": false,
+              "missing_at_ranking": [],
+              "prerequisite_prepack": [
+                "d1.md"
+              ],
+              "packing": [
+                {
+                  "source": "d3.md",
+                  "partial": true,
+                  "complete_alone": true,
+                  "complete_without_irrelevant": false,
+                  "restored_by_removing_one": [
+                    "d0.md",
+                    "d2.md"
+                  ],
+                  "strategies": [
+                    "engine",
+                    "multiword"
+                  ]
+                }
+              ]
+            },
+            "rules_only": {
+              "ranked": [
+                "d1.md",
+                "d0.md",
+                "d2.md",
+                "d3.md"
+              ],
+              "lost_complete_positive": true,
+              "missing_at_ranking": [],
+              "prerequisite_prepack": [
+                "d1.md"
+              ],
+              "packing": []
+            }
+          },
+          "selection": [
+            {
+              "source": "d0.md",
+              "admitted_alone": true,
+              "isolated": [
+                {
+                  "selection": "subject",
+                  "anchors": [
+                    "purchase",
+                    "marijuana"
+                  ],
+                  "admitted": [
+                    "d0.md"
+                  ]
+                }
+              ],
+              "grouped": [
+                {
+                  "selection": "subject",
+                  "anchors": [
+                    "purchase amount"
+                  ],
+                  "admitted": [
+                    "d1.md"
+                  ]
+                }
+              ],
+              "sufficient": [
+                "d1.md"
+              ],
+              "necessary": [
+                "d1.md"
+              ],
+              "restored_without_sufficient": true,
+              "irrelevant_rivals": []
+            },
+            {
+              "source": "d2.md",
+              "admitted_alone": true,
+              "isolated": [
+                {
+                  "selection": "subject",
+                  "anchors": [
+                    "marijuana"
+                  ],
+                  "admitted": [
+                    "d2.md"
+                  ]
+                }
+              ],
+              "grouped": [
+                {
+                  "selection": "subject",
+                  "anchors": [
+                    "purchase amount"
+                  ],
+                  "admitted": [
+                    "d1.md"
+                  ]
+                }
+              ],
+              "sufficient": [
+                "d0.md",
+                "d1.md"
+              ],
+              "necessary": [],
+              "restored_without_sufficient": true,
+              "irrelevant_rivals": []
+            },
+            {
+              "source": "d3.md",
+              "admitted_alone": true,
+              "isolated": [
+                {
+                  "selection": "subject",
+                  "anchors": [
+                    "marijuana"
+                  ],
+                  "admitted": [
+                    "d3.md"
+                  ]
+                }
+              ],
+              "grouped": [
+                {
+                  "selection": "subject",
+                  "anchors": [
+                    "purchase amount"
+                  ],
+                  "admitted": [
+                    "d1.md"
+                  ]
+                }
+              ],
+              "sufficient": [
+                "d0.md",
+                "d1.md"
+              ],
+              "necessary": [],
+              "restored_without_sufficient": true,
+              "irrelevant_rivals": []
+            }
+          ]
+        },
+        {
+          "question_sha256": "d4895c35342370478917fe83dcc2311f185ae94235f5c26e6ccb7f80c364d81e",
+          "utterance_ids": {
+            "d0.md": "34baa3155707b254324ca8da89c3320c1fb70e0e",
+            "d1.md": "7022a96e08a04b554ee922d347c3c88f5acaf454",
+            "d2.md": "9e31d27224b83d4216fee3afc9bac341a210531e",
+            "d3.md": "3472d36da36012138bb42e93ae328449c6a4914c",
+            "d4.md": "3431b9bb64c2be25b16791e66336b95562935ada",
+            "d5.md": "eb304d4b057f9d3dfcf3cba070dd29bda37a08a0"
+          },
+          "sources": [
+            "d1.md",
+            "d3.md",
+            "d5.md"
+          ],
+          "modes": {
+            "excerpts": {
+              "ranked": [
+                "d3.md",
+                "d1.md",
+                "d5.md",
+                "d4.md",
+                "d2.md"
+              ],
+              "lost_complete_positive": true,
+              "missing_at_ranking": [],
+              "prerequisite_prepack": [
+                "d3.md"
+              ],
+              "packing": []
+            },
+            "rules_only": {
+              "ranked": [
+                "d3.md",
+                "d1.md",
+                "d5.md",
+                "d4.md",
+                "d2.md"
+              ],
+              "lost_complete_positive": true,
+              "missing_at_ranking": [],
+              "prerequisite_prepack": [
+                "d3.md"
+              ],
+              "packing": []
+            }
+          },
+          "selection": [
+            {
+              "source": "d1.md",
+              "admitted_alone": true,
+              "isolated": [
+                {
+                  "selection": "subject",
+                  "anchors": [
+                    "apply",
+                    "getting"
+                  ],
+                  "admitted": [
+                    "d1.md"
+                  ]
+                }
+              ],
+              "grouped": [
+                {
+                  "selection": "subject",
+                  "anchors": [
+                    "apply",
+                    "other",
+                    "funding"
+                  ],
+                  "admitted": [
+                    "d3.md"
+                  ]
+                }
+              ],
+              "sufficient": [
+                "d3.md"
+              ],
+              "necessary": [
+                "d3.md"
+              ],
+              "restored_without_sufficient": true,
+              "irrelevant_rivals": []
+            },
+            {
+              "source": "d5.md",
+              "admitted_alone": true,
+              "isolated": [
+                {
+                  "selection": "subject",
+                  "anchors": [
+                    "apply"
+                  ],
+                  "admitted": [
+                    "d5.md"
+                  ]
+                }
+              ],
+              "grouped": [
+                {
+                  "selection": "subject",
+                  "anchors": [
+                    "apply",
+                    "other",
+                    "funding"
+                  ],
+                  "admitted": [
+                    "d3.md"
+                  ]
+                }
+              ],
+              "sufficient": [
+                "d1.md",
+                "d3.md"
+              ],
+              "necessary": [],
+              "restored_without_sufficient": true,
+              "irrelevant_rivals": []
+            }
+          ]
+        },
+        {
+          "question_sha256": "18b348faa2af90136aaac2ecd805a185157b942fc67d6a467c3db231b30d77fd",
+          "utterance_ids": {
+            "d0.md": "ca60fd2e96e49719afba02176326da8108db5386",
+            "d1.md": "6a1ceeacf0630f3cdf1886d3314cfb53c8cb15e2",
+            "d2.md": "85af4473ba2e32af4ba57257be40e6152d29deb3",
+            "d3.md": "9bd5bc5e0ed5817f9cf3a4b644095a41cc5c007f",
+            "d4.md": "db8f55a97e7f18bfd9da99789ef93727d5466f54",
+            "d5.md": "fde58b8e4054569530e54b5495b9a330ad7fedea",
+            "d6.md": "364489036783555753a22ca56d419081245fb627",
+            "d7.md": "bbbe16895cdd67bddb6d6917ecdd1a9a1ed68d10"
+          },
+          "sources": [
+            "d0.md",
+            "d2.md",
+            "d3.md",
+            "d4.md",
+            "d5.md",
+            "d6.md",
+            "d7.md"
+          ],
+          "modes": {
+            "excerpts": {
+              "ranked": [
+                "d5.md",
+                "d0.md",
+                "d2.md",
+                "d3.md",
+                "d4.md",
+                "d7.md",
+                "d6.md"
+              ],
+              "lost_complete_positive": false,
+              "missing_at_ranking": [],
+              "prerequisite_prepack": [
+                "d0.md",
+                "d2.md",
+                "d3.md",
+                "d4.md",
+                "d5.md",
+                "d6.md",
+                "d7.md"
+              ],
+              "packing": [
+                {
+                  "source": "d3.md",
+                  "partial": false,
+                  "complete_alone": true,
+                  "complete_without_irrelevant": false,
+                  "restored_by_removing_one": [],
+                  "strategies": [
+                    "engine",
+                    "multiword",
+                    "prerequisite",
+                    "combined"
+                  ]
+                },
+                {
+                  "source": "d4.md",
+                  "partial": false,
+                  "complete_alone": true,
+                  "complete_without_irrelevant": false,
+                  "restored_by_removing_one": [],
+                  "strategies": [
+                    "engine",
+                    "multiword",
+                    "prerequisite",
+                    "combined"
+                  ]
+                },
+                {
+                  "source": "d6.md",
+                  "partial": false,
+                  "complete_alone": true,
+                  "complete_without_irrelevant": false,
+                  "restored_by_removing_one": [],
+                  "strategies": [
+                    "engine",
+                    "multiword",
+                    "prerequisite",
+                    "combined"
+                  ]
+                },
+                {
+                  "source": "d7.md",
+                  "partial": false,
+                  "complete_alone": true,
+                  "complete_without_irrelevant": false,
+                  "restored_by_removing_one": [],
+                  "strategies": [
+                    "engine",
+                    "multiword",
+                    "prerequisite",
+                    "combined"
+                  ]
+                },
+                {
+                  "source": "d2.md",
+                  "partial": true,
+                  "complete_alone": true,
+                  "complete_without_irrelevant": false,
+                  "restored_by_removing_one": [
+                    "d0.md",
+                    "d5.md"
+                  ],
+                  "strategies": [
+                    "engine",
+                    "multiword",
+                    "prerequisite",
+                    "combined"
+                  ]
+                }
+              ]
+            },
+            "rules_only": {
+              "ranked": [
+                "d5.md",
+                "d0.md",
+                "d2.md",
+                "d3.md",
+                "d4.md",
+                "d7.md",
+                "d6.md"
+              ],
+              "lost_complete_positive": false,
+              "missing_at_ranking": [],
+              "prerequisite_prepack": [
+                "d0.md",
+                "d2.md",
+                "d3.md",
+                "d4.md",
+                "d5.md",
+                "d6.md",
+                "d7.md"
+              ],
+              "packing": [
+                {
+                  "source": "d6.md",
+                  "partial": false,
+                  "complete_alone": true,
+                  "complete_without_irrelevant": false,
+                  "restored_by_removing_one": [
+                    "d0.md",
+                    "d2.md",
+                    "d3.md",
+                    "d4.md",
+                    "d5.md",
+                    "d7.md"
+                  ],
+                  "strategies": [
+                    "engine",
+                    "multiword",
+                    "prerequisite",
+                    "combined"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "question_sha256": "2e2fae30fb72fb24710bf923558cfbddd4953cc182b76e84390551be8cd123fe",
+          "utterance_ids": {
+            "d0.md": "3cd01fd95fd4305f548c1ba476436609c0c89a47",
+            "d1.md": "627dcf8fe65e810e1ca61264b84dccd3bb2a2df9",
+            "d2.md": "dfd37dfc1a76afe273a7a329575ee4c2ee4ea233"
+          },
+          "sources": [
+            "d0.md",
+            "d2.md"
+          ],
+          "modes": {
+            "excerpts": {
+              "ranked": [
+                "d2.md",
+                "d0.md",
+                "d1.md"
+              ],
+              "lost_complete_positive": true,
+              "missing_at_ranking": [],
+              "prerequisite_prepack": [
+                "d2.md"
+              ],
+              "packing": []
+            },
+            "rules_only": {
+              "ranked": [
+                "d2.md",
+                "d0.md",
+                "d1.md"
+              ],
+              "lost_complete_positive": true,
+              "missing_at_ranking": [],
+              "prerequisite_prepack": [
+                "d2.md"
+              ],
+              "packing": []
+            }
+          },
+          "selection": [
+            {
+              "source": "d0.md",
+              "admitted_alone": true,
+              "isolated": [
+                {
+                  "selection": "subject",
+                  "anchors": [
+                    "change"
+                  ],
+                  "admitted": [
+                    "d0.md"
+                  ]
+                }
+              ],
+              "grouped": [
+                {
+                  "selection": "subject",
+                  "anchors": [
+                    "change",
+                    "get"
+                  ],
+                  "admitted": [
+                    "d2.md"
+                  ]
+                }
+              ],
+              "sufficient": [
+                "d1.md",
+                "d2.md"
+              ],
+              "necessary": [],
+              "restored_without_sufficient": true,
+              "irrelevant_rivals": [
+                "d1.md"
+              ]
+            }
+          ]
+        },
+        {
+          "question_sha256": "67c920e31569a8b008f5b2529924324acda0e6915f1d8472b43875b02c15b7d7",
+          "utterance_ids": {
+            "d0.md": "ae9a39e8c84a30815eb49e9f6f6e2f5842e84906",
+            "d1.md": "4178b0073a28f9edff67553dadb4f2da0fb61f6d",
+            "d2.md": "b3e1510dc438caaa1c41f6746accecbd4aafe8a7",
+            "d3.md": "69f4c69bb64fa4a503750860de444700e82dae0c",
+            "d4.md": "89467162ca390e48d769c7912ee6ba5d5e072f55"
+          },
+          "sources": [
+            "d0.md",
+            "d1.md",
+            "d2.md",
+            "d3.md",
+            "d4.md"
+          ],
+          "modes": {
+            "excerpts": {
+              "ranked": [
+                "d3.md",
+                "d1.md",
+                "d2.md",
+                "d0.md"
+              ],
+              "lost_complete_positive": false,
+              "missing_at_ranking": [
+                "d4.md"
+              ],
+              "prerequisite_prepack": [
+                "d0.md",
+                "d1.md",
+                "d2.md",
+                "d3.md"
+              ],
+              "packing": [
+                {
+                  "source": "d0.md",
+                  "partial": true,
+                  "complete_alone": true,
+                  "complete_without_irrelevant": false,
+                  "restored_by_removing_one": [
+                    "d2.md"
+                  ],
+                  "strategies": [
+                    "engine",
+                    "multiword",
+                    "prerequisite",
+                    "combined"
+                  ]
+                }
+              ]
+            },
+            "rules_only": {
+              "ranked": [
+                "d3.md",
+                "d1.md",
+                "d2.md",
+                "d0.md"
+              ],
+              "lost_complete_positive": false,
+              "missing_at_ranking": [
+                "d4.md"
+              ],
+              "prerequisite_prepack": [
+                "d0.md",
+                "d1.md",
+                "d2.md",
+                "d3.md"
+              ],
+              "packing": []
+            }
+          }
+        },
+        {
+          "question_sha256": "94714a17bf47250d88d5a4a775b0e54f6325f55d1db43fd6e2470141779210f2",
+          "utterance_ids": {
+            "d0.md": "cfe12dd7edb6ee43cc6f8c1a95177daafe9374c0",
+            "d1.md": "451f923007f0a16faa35b22f540fe8db4dcf4ed6"
+          },
+          "sources": [
+            "d0.md",
+            "d1.md"
+          ],
+          "modes": {
+            "excerpts": {
+              "ranked": [
+                "d1.md",
+                "d0.md"
+              ],
+              "lost_complete_positive": true,
+              "missing_at_ranking": [],
+              "prerequisite_prepack": [
+                "d1.md"
+              ],
+              "packing": []
+            },
+            "rules_only": {
+              "ranked": [
+                "d1.md",
+                "d0.md"
+              ],
+              "lost_complete_positive": true,
+              "missing_at_ranking": [],
+              "prerequisite_prepack": [
+                "d1.md"
+              ],
+              "packing": []
+            }
+          },
+          "selection": [
+            {
+              "source": "d0.md",
+              "admitted_alone": true,
+              "isolated": [
+                {
+                  "selection": "subject",
+                  "anchors": [
+                    "national minimum wage"
+                  ],
+                  "admitted": [
+                    "d0.md"
+                  ]
+                }
+              ],
+              "grouped": [
+                {
+                  "selection": "subject",
+                  "anchors": [
+                    "get national minimum wage"
+                  ],
+                  "admitted": [
+                    "d1.md"
+                  ]
+                }
+              ],
+              "sufficient": [
+                "d1.md"
+              ],
+              "necessary": [
+                "d1.md"
+              ],
+              "restored_without_sufficient": true,
+              "irrelevant_rivals": []
+            }
+          ]
+        },
+        {
+          "question_sha256": "8999026584f4eee2ad893f43728020c5b3ab2a17ad25a27e50808d5922f7f9e2",
+          "utterance_ids": {
+            "d0.md": "bddbebc284cff54371a5ee7b668c282ce5e41adf",
+            "d1.md": "4aa34d5d3fe896c5a24fc7ef5325fb07847df52a",
+            "d2.md": "f6b5809ada8f9947647efdd694d604885bd85a96"
+          },
+          "sources": [
+            "d0.md",
+            "d2.md"
+          ],
+          "modes": {
+            "excerpts": {
+              "ranked": [
+                "d0.md",
+                "d2.md"
+              ],
+              "lost_complete_positive": true,
+              "missing_at_ranking": [],
+              "prerequisite_prepack": [
+                "d0.md"
+              ],
+              "packing": []
+            },
+            "rules_only": {
+              "ranked": [
+                "d0.md",
+                "d2.md"
+              ],
+              "lost_complete_positive": true,
+              "missing_at_ranking": [],
+              "prerequisite_prepack": [
+                "d0.md"
+              ],
+              "packing": []
+            }
+          },
+          "selection": [
+            {
+              "source": "d2.md",
+              "admitted_alone": true,
+              "isolated": [
+                {
+                  "selection": "subject",
+                  "anchors": [
+                    "benefit cap"
+                  ],
+                  "admitted": [
+                    "d2.md"
+                  ]
+                }
+              ],
+              "grouped": [
+                {
+                  "selection": "subject",
+                  "anchors": [
+                    "benefit cap limit amount"
+                  ],
+                  "admitted": [
+                    "d0.md"
+                  ]
+                }
+              ],
+              "sufficient": [
+                "d0.md"
+              ],
+              "necessary": [
+                "d0.md"
+              ],
+              "restored_without_sufficient": true,
+              "irrelevant_rivals": []
+            }
+          ]
+        },
+        {
+          "question_sha256": "418d7ec1de8186ae37f77522d8f0d04dc7317daf630f2dd801bf6b43e6372319",
+          "utterance_ids": {
+            "d0.md": "e94a47f571193d52d2c681184391ef7bf5239fc6",
+            "d1.md": "51b7d6c8eb608898dc0c6b9c9273a55dea28fd5e"
+          },
+          "sources": [
+            "d0.md",
+            "d1.md"
+          ],
+          "modes": {
+            "excerpts": {
+              "ranked": [
+                "d1.md"
+              ],
+              "lost_complete_positive": false,
+              "missing_at_ranking": [
+                "d0.md"
+              ],
+              "prerequisite_prepack": [
+                "d1.md"
+              ],
+              "packing": []
+            },
+            "rules_only": {
+              "ranked": [
+                "d1.md"
+              ],
+              "lost_complete_positive": false,
+              "missing_at_ranking": [
+                "d0.md"
+              ],
+              "prerequisite_prepack": [
+                "d1.md"
+              ],
+              "packing": []
+            }
+          }
+        },
+        {
+          "question_sha256": "ca31369679ad66b0e08c1f32a74048ec853bf3edda35ff585b5aed15e4ad54dc",
+          "utterance_ids": {
+            "d0.md": "79bbb158bf1c33ce06e63dd0cc90a12e35c13454",
+            "d1.md": "5683f1f75d70c2e216824c65da595c4ae120dfc0"
+          },
+          "sources": [
+            "d0.md",
+            "d1.md"
+          ],
+          "modes": {
+            "excerpts": {
+              "ranked": [
+                "d0.md",
+                "d1.md"
+              ],
+              "lost_complete_positive": true,
+              "missing_at_ranking": [],
+              "prerequisite_prepack": [
+                "d0.md"
+              ],
+              "packing": []
+            },
+            "rules_only": {
+              "ranked": [
+                "d0.md",
+                "d1.md"
+              ],
+              "lost_complete_positive": true,
+              "missing_at_ranking": [],
+              "prerequisite_prepack": [
+                "d0.md"
+              ],
+              "packing": []
+            }
+          },
+          "selection": [
+            {
+              "source": "d1.md",
+              "admitted_alone": true,
+              "isolated": [
+                {
+                  "selection": "subject",
+                  "anchors": [
+                    "plants",
+                    "marijuana"
+                  ],
+                  "admitted": [
+                    "d1.md"
+                  ]
+                }
+              ],
+              "grouped": [
+                {
+                  "selection": "subject",
+                  "anchors": [
+                    "grow",
+                    "plants",
+                    "marijuana"
+                  ],
+                  "admitted": [
+                    "d0.md"
+                  ]
+                }
+              ],
+              "sufficient": [
+                "d0.md"
+              ],
+              "necessary": [
+                "d0.md"
+              ],
+              "restored_without_sufficient": true,
+              "irrelevant_rivals": []
+            }
+          ]
+        },
+        {
+          "question_sha256": "9c643b25dd29b8c798b8114467fdadfe6a53b80c7beefe73eecad6ac69638b53",
+          "utterance_ids": {
+            "d0.md": "5a5c56ffc6b20b0cbd1d3c74aa3fe3602990d4a9"
+          },
+          "sources": [
+            "d0.md"
+          ],
+          "modes": {
+            "excerpts": {
+              "ranked": [],
+              "lost_complete_positive": false,
+              "missing_at_ranking": [
+                "d0.md"
+              ],
+              "prerequisite_prepack": [],
+              "packing": []
+            },
+            "rules_only": {
+              "ranked": [],
+              "lost_complete_positive": false,
+              "missing_at_ranking": [
+                "d0.md"
+              ],
+              "prerequisite_prepack": [],
+              "packing": []
+            }
+          }
+        },
+        {
+          "question_sha256": "6effffa980fc1ba76baf5dc9ef6a5a5b55ad43bff49a286e877b5f52b1e1e702",
+          "utterance_ids": {
+            "d0.md": "6cb3b382bd83dd525c1f5c3fe1253bb75e4035a0",
+            "d1.md": "6abddac15af6f66e696596b37de3b138910399f5",
+            "d2.md": "5ac0c62236a641ec91a113ae52fb0c3eceb3c393"
+          },
+          "sources": [
+            "d0.md",
+            "d2.md"
+          ],
+          "modes": {
+            "excerpts": {
+              "ranked": [
+                "d0.md",
+                "d2.md"
+              ],
+              "lost_complete_positive": true,
+              "missing_at_ranking": [],
+              "prerequisite_prepack": [
+                "d0.md"
+              ],
+              "packing": []
+            },
+            "rules_only": {
+              "ranked": [
+                "d0.md",
+                "d2.md"
+              ],
+              "lost_complete_positive": true,
+              "missing_at_ranking": [],
+              "prerequisite_prepack": [
+                "d0.md"
+              ],
+              "packing": []
+            }
+          },
+          "selection": [
+            {
+              "source": "d2.md",
+              "admitted_alone": true,
+              "isolated": [
+                {
+                  "selection": "subject",
+                  "anchors": [
+                    "headlights"
+                  ],
+                  "admitted": [
+                    "d2.md"
+                  ]
+                }
+              ],
+              "grouped": [
+                {
+                  "selection": "subject",
+                  "anchors": [
+                    "turn headlight"
+                  ],
+                  "admitted": [
+                    "d0.md"
+                  ]
+                }
+              ],
+              "sufficient": [
+                "d0.md"
+              ],
+              "necessary": [
+                "d0.md"
+              ],
+              "restored_without_sufficient": true,
+              "irrelevant_rivals": []
+            }
+          ]
+        },
+        {
+          "question_sha256": "c27b46fda97491656b6cac8a2fc779b7b1c2f3d4c0fa8e66da7cba859c06a44e",
+          "utterance_ids": {
+            "d0.md": "98a04bc60298002f2ef16bc32e7cecebe751bdf1",
+            "d1.md": "6c50df4c65cfcfce679d62a2d23e55526d5c1a6a"
+          },
+          "sources": [
+            "d0.md",
+            "d1.md"
+          ],
+          "modes": {
+            "excerpts": {
+              "ranked": [
+                "d0.md"
+              ],
+              "lost_complete_positive": false,
+              "missing_at_ranking": [
+                "d1.md"
+              ],
+              "prerequisite_prepack": [
+                "d0.md"
+              ],
+              "packing": []
+            },
+            "rules_only": {
+              "ranked": [
+                "d0.md"
+              ],
+              "lost_complete_positive": false,
+              "missing_at_ranking": [
+                "d1.md"
+              ],
+              "prerequisite_prepack": [
+                "d0.md"
+              ],
+              "packing": []
+            }
+          }
+        },
+        {
+          "question_sha256": "6cad951b14547d67792fec61505d557d0f2a8e350ae3ef74830eecf8585b95e9",
+          "utterance_ids": {
+            "d0.md": "807d544b7ecc0b6582f075e8bd5b09c23b7eb8af",
+            "d1.md": "791fff01e613ad1b67fbe87c008ed18105bc234a"
+          },
+          "sources": [
+            "d0.md",
+            "d1.md"
+          ],
+          "modes": {
+            "excerpts": {
+              "ranked": [
+                "d0.md"
+              ],
+              "lost_complete_positive": false,
+              "missing_at_ranking": [
+                "d1.md"
+              ],
+              "prerequisite_prepack": [
+                "d0.md"
+              ],
+              "packing": []
+            },
+            "rules_only": {
+              "ranked": [
+                "d0.md"
+              ],
+              "lost_complete_positive": false,
+              "missing_at_ranking": [
+                "d1.md"
+              ],
+              "prerequisite_prepack": [
+                "d0.md"
+              ],
+              "packing": []
+            }
+          }
+        },
+        {
+          "question_sha256": "d503c3bb1c921b2fe4b62afe05bc8e34acc301ad9a6eb3286f61e4655a27dec0",
+          "utterance_ids": {
+            "d0.md": "f9e12a0249668e5cd677f4ddfb85da2d59f7def6",
+            "d1.md": "bd0a3c0a9f28c036421c1eaa8029b6f2dc06ae9e",
+            "d2.md": "7fa8100f5aaa6de9053c5a2b2585ca6a86d5f909",
+            "d3.md": "bd92715cc3f8f5759bb22b830ffa6506e1d784fe"
+          },
+          "sources": [
+            "d1.md",
+            "d2.md",
+            "d3.md"
+          ],
+          "modes": {
+            "excerpts": {
+              "ranked": [
+                "d3.md",
+                "d1.md"
+              ],
+              "lost_complete_positive": false,
+              "missing_at_ranking": [
+                "d2.md"
+              ],
+              "prerequisite_prepack": [
+                "d1.md",
+                "d3.md"
+              ],
+              "packing": []
+            },
+            "rules_only": {
+              "ranked": [
+                "d3.md",
+                "d1.md"
+              ],
+              "lost_complete_positive": false,
+              "missing_at_ranking": [
+                "d2.md"
+              ],
+              "prerequisite_prepack": [
+                "d1.md",
+                "d3.md"
+              ],
+              "packing": []
+            }
+          }
+        },
+        {
+          "question_sha256": "21f4a3869d16565843a62c07c6d844ba1e1ab1766ccac70559860fbc58af64dd",
+          "utterance_ids": {
+            "d0.md": "faf6482e03a0fe018ecaebfade52bf614e564dc0",
+            "d1.md": "8323273e7518a7db39dd580286299a80b4641efb",
+            "d2.md": "ceb43c94f44eb02b2c3eae3da71c79bdb556d7ee",
+            "d3.md": "f62762ac69d18e01879e2c29260fb8ebb5c67742"
+          },
+          "sources": [
+            "d1.md",
+            "d2.md",
+            "d3.md"
+          ],
+          "modes": {
+            "excerpts": {
+              "ranked": [
+                "d2.md",
+                "d1.md",
+                "d3.md"
+              ],
+              "lost_complete_positive": false,
+              "missing_at_ranking": [],
+              "prerequisite_prepack": [
+                "d1.md",
+                "d2.md"
+              ],
+              "packing": [
+                {
+                  "source": "d3.md",
+                  "partial": false,
+                  "complete_alone": true,
+                  "complete_without_irrelevant": false,
+                  "restored_by_removing_one": [
+                    "d1.md",
+                    "d2.md"
+                  ],
+                  "strategies": [
+                    "engine",
+                    "multiword"
+                  ]
+                },
+                {
+                  "source": "d1.md",
+                  "partial": true,
+                  "complete_alone": true,
+                  "complete_without_irrelevant": false,
+                  "restored_by_removing_one": [
+                    "d2.md"
+                  ],
+                  "strategies": [
+                    "engine",
+                    "multiword",
+                    "prerequisite",
+                    "combined"
+                  ]
+                }
+              ]
+            },
+            "rules_only": {
+              "ranked": [
+                "d2.md",
+                "d1.md",
+                "d3.md"
+              ],
+              "lost_complete_positive": true,
+              "missing_at_ranking": [],
+              "prerequisite_prepack": [
+                "d1.md",
+                "d2.md"
+              ],
+              "packing": []
+            }
+          },
+          "selection": [
+            {
+              "source": "d3.md",
+              "admitted_alone": true,
+              "isolated": [
+                {
+                  "selection": "subject",
+                  "anchors": [
+                    "marijuana"
+                  ],
+                  "admitted": [
+                    "d3.md"
+                  ]
+                }
+              ],
+              "grouped": [
+                {
+                  "selection": "subject",
+                  "anchors": [
+                    "possess",
+                    "marijuana"
+                  ],
+                  "admitted": [
+                    "d1.md",
+                    "d2.md"
+                  ]
+                }
+              ],
+              "sufficient": [
+                "d1.md",
+                "d2.md"
+              ],
+              "necessary": [],
+              "restored_without_sufficient": true,
+              "irrelevant_rivals": []
+            }
+          ]
+        },
+        {
+          "question_sha256": "5e9b5978b29b445da3c3eb936e955e3cd25cd749aef20ec8e09ebce332e67d6f",
+          "utterance_ids": {
+            "d0.md": "dd4dfac50c9cedcb6266bc5c281723ca39f5e654",
+            "d1.md": "8e5488b60affa39ff3c5caf2762263e72f6f42fb"
+          },
+          "sources": [
+            "d0.md",
+            "d1.md"
+          ],
+          "modes": {
+            "excerpts": {
+              "ranked": [
+                "d0.md",
+                "d1.md"
+              ],
+              "lost_complete_positive": true,
+              "missing_at_ranking": [],
+              "prerequisite_prepack": [
+                "d0.md"
+              ],
+              "packing": []
+            },
+            "rules_only": {
+              "ranked": [
+                "d0.md",
+                "d1.md"
+              ],
+              "lost_complete_positive": true,
+              "missing_at_ranking": [],
+              "prerequisite_prepack": [
+                "d0.md"
+              ],
+              "packing": []
+            }
+          },
+          "selection": [
+            {
+              "source": "d1.md",
+              "admitted_alone": true,
+              "isolated": [
+                {
+                  "selection": "subject",
+                  "anchors": [
+                    "make",
+                    "while"
+                  ],
+                  "admitted": [
+                    "d1.md"
+                  ]
+                }
+              ],
+              "grouped": [
+                {
+                  "selection": "subject",
+                  "anchors": [
+                    "while behind wheel vehicle"
+                  ],
+                  "admitted": [
+                    "d0.md"
+                  ]
+                }
+              ],
+              "sufficient": [
+                "d0.md"
+              ],
+              "necessary": [
+                "d0.md"
+              ],
+              "restored_without_sufficient": true,
+              "irrelevant_rivals": []
+            }
+          ]
+        },
+        {
+          "question_sha256": "237e1e64e40dbb1ac3a65148de6ffeeaae00ad6b19e9eca7151cd1e12da6fb88",
+          "utterance_ids": {
+            "d0.md": "c7781eb46e4f8d0d24a55c44bfbd9b496a42a6d9",
+            "d1.md": "a8b0916bbc084bddb1fb2c6ae729f6eb5ccf5f08",
+            "d2.md": "903c3a5dc9a7bcb7fd5d6e93228a219d885bf205",
+            "d3.md": "95e52fef53921ba4dfca4cf304cb7230bed218ab"
+          },
+          "sources": [
+            "d0.md",
+            "d2.md"
+          ],
+          "modes": {
+            "excerpts": {
+              "ranked": [
+                "d0.md",
+                "d2.md"
+              ],
+              "lost_complete_positive": false,
+              "missing_at_ranking": [],
+              "prerequisite_prepack": [
+                "d0.md"
+              ],
+              "packing": [
+                {
+                  "source": "d2.md",
+                  "partial": true,
+                  "complete_alone": true,
+                  "complete_without_irrelevant": false,
+                  "restored_by_removing_one": [
+                    "d0.md"
+                  ],
+                  "strategies": [
+                    "engine",
+                    "multiword"
+                  ]
+                }
+              ]
+            },
+            "rules_only": {
+              "ranked": [
+                "d0.md",
+                "d2.md"
+              ],
+              "lost_complete_positive": true,
+              "missing_at_ranking": [],
+              "prerequisite_prepack": [
+                "d0.md"
+              ],
+              "packing": []
+            }
+          },
+          "selection": [
+            {
+              "source": "d2.md",
+              "admitted_alone": true,
+              "isolated": [
+                {
+                  "selection": "subject",
+                  "anchors": [
+                    "jsa",
+                    "get"
+                  ],
+                  "admitted": [
+                    "d2.md"
+                  ]
+                }
+              ],
+              "grouped": [
+                {
+                  "selection": "subject",
+                  "anchors": [
+                    "jsa",
+                    "get",
+                    "abroad"
+                  ],
+                  "admitted": [
+                    "d0.md"
+                  ]
+                }
+              ],
+              "sufficient": [
+                "d0.md"
+              ],
+              "necessary": [
+                "d0.md"
+              ],
+              "restored_without_sufficient": true,
+              "irrelevant_rivals": []
+            }
+          ]
+        },
+        {
+          "question_sha256": "fc01305eaca4d60ba406c644a4338755e4c5a9086874e0b41c772257c6e2e1e2",
+          "utterance_ids": {
+            "d0.md": "99fdfa1e444b58098d99f363410e448daec45869",
+            "d1.md": "f2a994acc62309c68b62aa649a3fe3aa028d4f91"
+          },
+          "sources": [
+            "d0.md",
+            "d1.md"
+          ],
+          "modes": {
+            "excerpts": {
+              "ranked": [
+                "d1.md",
+                "d0.md"
+              ],
+              "lost_complete_positive": false,
+              "missing_at_ranking": [],
+              "prerequisite_prepack": [
+                "d0.md",
+                "d1.md"
+              ],
+              "packing": [
+                {
+                  "source": "d0.md",
+                  "partial": true,
+                  "complete_alone": true,
+                  "complete_without_irrelevant": false,
+                  "restored_by_removing_one": [
+                    "d1.md"
+                  ],
+                  "strategies": [
+                    "engine",
+                    "multiword",
+                    "prerequisite",
+                    "combined"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "question_sha256": "a4d8638617ab27e3992a1903f6f7bc57b0f99e407c1814cc0b49aa1d4b55934b",
+          "utterance_ids": {
+            "d0.md": "b6113a9da151051300ad0f8d6edd42fc3caf2ecd",
+            "d1.md": "e617dc7a55834c2b679d0968e574e838e03cdbc5"
+          },
+          "sources": [
+            "d0.md",
+            "d1.md"
+          ],
+          "modes": {
+            "excerpts": {
+              "ranked": [
+                "d1.md",
+                "d0.md"
+              ],
+              "lost_complete_positive": true,
+              "missing_at_ranking": [],
+              "prerequisite_prepack": [
+                "d1.md"
+              ],
+              "packing": []
+            },
+            "rules_only": {
+              "ranked": [
+                "d1.md",
+                "d0.md"
+              ],
+              "lost_complete_positive": true,
+              "missing_at_ranking": [],
+              "prerequisite_prepack": [
+                "d1.md"
+              ],
+              "packing": []
+            }
+          },
+          "selection": [
+            {
+              "source": "d0.md",
+              "admitted_alone": true,
+              "isolated": [
+                {
+                  "selection": "subject",
+                  "anchors": [
+                    "national",
+                    "living",
+                    "wage"
+                  ],
+                  "admitted": [
+                    "d0.md"
+                  ]
+                }
+              ],
+              "grouped": [
+                {
+                  "selection": "subject",
+                  "anchors": [
+                    "get national living wage"
+                  ],
+                  "admitted": [
+                    "d1.md"
+                  ]
+                }
+              ],
+              "sufficient": [
+                "d1.md"
+              ],
+              "necessary": [
+                "d1.md"
+              ],
+              "restored_without_sufficient": true,
+              "irrelevant_rivals": []
+            }
+          ]
+        }
+      ]
+    },
+    "train": {
+      "excerpts": {
+        "baseline_sha256": "3210845f29a442ff599f58c504c18df794a32a2e71295c88f2bb1fb190edeccd",
+        "traced_sha256": "0efd0feeea6c63f8123e3ec5b9b77706f21d3e580b1f07f8a100feb98a671535",
+        "stages": {
+          "engine": {
+            "questions": {
+              "total": 181,
+              "missing_at_ranking": 10,
+              "first_incomplete_at_admission": 0,
+              "first_incomplete_at_packing": 6,
+              "complete": 165
+            },
+            "required_sources": {
+              "total": 221,
+              "missing_at_ranking": 12,
+              "rejected_after_ranking": 0,
+              "omitted_entirely": 3,
+              "partially_exported": 5,
+              "complete": 201
+            },
+            "packing_probes": {
+              "affected_questions": 6,
+              "affected_sources": 8,
+              "complete_alone": 8,
+              "complete_without_irrelevant": 1,
+              "restored_by_removing_one": 7
+            }
+          },
+          "multiword": {
+            "questions": {
+              "total": 181,
+              "missing_at_ranking": 10,
+              "first_incomplete_at_admission": 0,
+              "first_incomplete_at_packing": 6,
+              "complete": 165
+            },
+            "required_sources": {
+              "total": 221,
+              "missing_at_ranking": 12,
+              "rejected_after_ranking": 0,
+              "omitted_entirely": 3,
+              "partially_exported": 5,
+              "complete": 201
+            },
+            "packing_probes": {
+              "affected_questions": 6,
+              "affected_sources": 8,
+              "complete_alone": 8,
+              "complete_without_irrelevant": 1,
+              "restored_by_removing_one": 7
+            }
+          },
+          "prerequisite": {
+            "questions": {
+              "total": 181,
+              "missing_at_ranking": 10,
+              "first_incomplete_at_admission": 6,
+              "first_incomplete_at_packing": 5,
+              "complete": 160
+            },
+            "required_sources": {
+              "total": 221,
+              "missing_at_ranking": 12,
+              "rejected_after_ranking": 11,
+              "omitted_entirely": 3,
+              "partially_exported": 4,
+              "complete": 191
+            },
+            "packing_probes": {
+              "affected_questions": 5,
+              "affected_sources": 7,
+              "complete_alone": 7,
+              "complete_without_irrelevant": 1,
+              "restored_by_removing_one": 6
+            }
+          },
+          "combined": {
+            "questions": {
+              "total": 181,
+              "missing_at_ranking": 10,
+              "first_incomplete_at_admission": 6,
+              "first_incomplete_at_packing": 5,
+              "complete": 160
+            },
+            "required_sources": {
+              "total": 221,
+              "missing_at_ranking": 12,
+              "rejected_after_ranking": 11,
+              "omitted_entirely": 3,
+              "partially_exported": 4,
+              "complete": 191
+            },
+            "packing_probes": {
+              "affected_questions": 5,
+              "affected_sources": 7,
+              "complete_alone": 7,
+              "complete_without_irrelevant": 1,
+              "restored_by_removing_one": 6
+            }
+          }
+        }
+      },
+      "rules_only": {
+        "baseline_sha256": "4e1e035158939a46e3c86ce07cdbb9a435f014bfd5e67906e3a16f71a38d6206",
+        "traced_sha256": "e70c0b88bd00b635ad69647422153e37100fe908921dd871a1ce3f24e5542181",
+        "stages": {
+          "engine": {
+            "questions": {
+              "total": 181,
+              "missing_at_ranking": 10,
+              "first_incomplete_at_admission": 0,
+              "first_incomplete_at_packing": 0,
+              "complete": 171
+            },
+            "required_sources": {
+              "total": 221,
+              "missing_at_ranking": 12,
+              "rejected_after_ranking": 0,
+              "omitted_entirely": 0,
+              "partially_exported": 0,
+              "complete": 209
+            },
+            "packing_probes": {
+              "affected_questions": 0,
+              "affected_sources": 0,
+              "complete_alone": 0,
+              "complete_without_irrelevant": 0,
+              "restored_by_removing_one": 0
+            }
+          },
+          "multiword": {
+            "questions": {
+              "total": 181,
+              "missing_at_ranking": 10,
+              "first_incomplete_at_admission": 0,
+              "first_incomplete_at_packing": 0,
+              "complete": 171
+            },
+            "required_sources": {
+              "total": 221,
+              "missing_at_ranking": 12,
+              "rejected_after_ranking": 0,
+              "omitted_entirely": 0,
+              "partially_exported": 0,
+              "complete": 209
+            },
+            "packing_probes": {
+              "affected_questions": 0,
+              "affected_sources": 0,
+              "complete_alone": 0,
+              "complete_without_irrelevant": 0,
+              "restored_by_removing_one": 0
+            }
+          },
+          "prerequisite": {
+            "questions": {
+              "total": 181,
+              "missing_at_ranking": 10,
+              "first_incomplete_at_admission": 6,
+              "first_incomplete_at_packing": 0,
+              "complete": 165
+            },
+            "required_sources": {
+              "total": 221,
+              "missing_at_ranking": 12,
+              "rejected_after_ranking": 11,
+              "omitted_entirely": 0,
+              "partially_exported": 0,
+              "complete": 198
+            },
+            "packing_probes": {
+              "affected_questions": 0,
+              "affected_sources": 0,
+              "complete_alone": 0,
+              "complete_without_irrelevant": 0,
+              "restored_by_removing_one": 0
+            }
+          },
+          "combined": {
+            "questions": {
+              "total": 181,
+              "missing_at_ranking": 10,
+              "first_incomplete_at_admission": 6,
+              "first_incomplete_at_packing": 0,
+              "complete": 165
+            },
+            "required_sources": {
+              "total": 221,
+              "missing_at_ranking": 12,
+              "rejected_after_ranking": 11,
+              "omitted_entirely": 0,
+              "partially_exported": 0,
+              "complete": 198
+            },
+            "packing_probes": {
+              "affected_questions": 0,
+              "affected_sources": 0,
+              "complete_alone": 0,
+              "complete_without_irrelevant": 0,
+              "restored_by_removing_one": 0
+            }
+          }
+        }
+      },
+      "competition": {
+        "displaced_sources": 8,
+        "sufficient_pairs": 9,
+        "irrelevant_rivals_in_pairs": 1,
+        "restored_by_removing_one": 7,
+        "restored_without_sufficient": 8
+      },
+      "failures": [
+        {
+          "question_sha256": "e4cbea96e6bcc9d390d88c3e08642159598f6f3ba37422d10ab3939c7156d812",
+          "utterance_ids": {
+            "d0.md": "10c5b2fc84e1affbb6b694895da17982d3563881",
+            "d1.md": "1d0f00ade50008d7dc75141f9d577ef5a680393a",
+            "d2.md": "020685cca83e3c97812c0c0e16e65b06dcd6f198",
+            "d3.md": "34890b985c2069606787013a27925451a84080db",
+            "d4.md": "18d48ca448b113245bf77221c55bbcb9b9a40efe",
+            "d5.md": "296ecb07f866cc53e9f1b113cbaa03e5dc5b60a7"
+          },
+          "sources": [
+            "d0.md",
+            "d2.md",
+            "d4.md"
+          ],
+          "modes": {
+            "excerpts": {
+              "ranked": [
+                "d4.md"
+              ],
+              "lost_complete_positive": false,
+              "missing_at_ranking": [
+                "d0.md",
+                "d2.md"
+              ],
+              "prerequisite_prepack": [
+                "d4.md"
+              ],
+              "packing": []
+            },
+            "rules_only": {
+              "ranked": [
+                "d4.md"
+              ],
+              "lost_complete_positive": false,
+              "missing_at_ranking": [
+                "d0.md",
+                "d2.md"
+              ],
+              "prerequisite_prepack": [
+                "d4.md"
+              ],
+              "packing": []
+            }
+          }
+        },
+        {
+          "question_sha256": "1788be98ce225ad64edf9e9113f7d17fff11c3c0e4b45c200479b85bb56f45f8",
+          "utterance_ids": {
+            "d0.md": "19249d46053ab5aac6196301acf7ebfb85834794",
+            "d1.md": "f564c4f001ed6d728d9a781aa30e176f93639d4f",
+            "d2.md": "09efbb0b3221556655413b7fcfec887aa43ca902"
+          },
+          "sources": [
+            "d1.md"
+          ],
+          "modes": {
+            "excerpts": {
+              "ranked": [],
+              "lost_complete_positive": false,
+              "missing_at_ranking": [
+                "d1.md"
+              ],
+              "prerequisite_prepack": [],
+              "packing": []
+            },
+            "rules_only": {
+              "ranked": [],
+              "lost_complete_positive": false,
+              "missing_at_ranking": [
+                "d1.md"
+              ],
+              "prerequisite_prepack": [],
+              "packing": []
+            }
+          }
+        },
+        {
+          "question_sha256": "3213be4575d2c9240dd56721c2c6125df092af690a5364c5aabbd76dbc469300",
+          "utterance_ids": {
+            "d0.md": "89161d8be9dd5db61e9fd75285bdadc0b8ad9470",
+            "d1.md": "0a20ee76c0dc420254913e389afc33b002acd6c8",
+            "d2.md": "4c13c56ecfbfe097acf501611fc50f918445df69",
+            "d3.md": "c052747d50045a2f0f98216f15cd438a440bfc98",
+            "d4.md": "0d683e8cef809f667d55ce0b3d92f33a692149e1",
+            "d5.md": "f11b09aa077105f4d3c474397d19474c0d09dd65",
+            "d6.md": "6ec6a2bae6cc2def343afe23068a55eecba8b7ad"
+          },
+          "sources": [
+            "d1.md",
+            "d6.md"
+          ],
+          "modes": {
+            "excerpts": {
+              "ranked": [
+                "d1.md",
+                "d5.md"
+              ],
+              "lost_complete_positive": false,
+              "missing_at_ranking": [
+                "d6.md"
+              ],
+              "prerequisite_prepack": [
+                "d5.md"
+              ],
+              "packing": []
+            },
+            "rules_only": {
+              "ranked": [
+                "d1.md",
+                "d5.md"
+              ],
+              "lost_complete_positive": false,
+              "missing_at_ranking": [
+                "d6.md"
+              ],
+              "prerequisite_prepack": [
+                "d5.md"
+              ],
+              "packing": []
+            }
+          },
+          "selection": [
+            {
+              "source": "d1.md",
+              "admitted_alone": true,
+              "isolated": [
+                {
+                  "selection": "subject",
+                  "anchors": [
+                    "visa"
+                  ],
+                  "admitted": [
+                    "d1.md"
+                  ]
+                }
+              ],
+              "grouped": [
+                {
+                  "selection": "subject",
+                  "anchors": [
+                    "student",
+                    "visa"
+                  ],
+                  "admitted": [
+                    "d5.md"
+                  ]
+                }
+              ],
+              "sufficient": [
+                "d5.md"
+              ],
+              "necessary": [
+                "d5.md"
+              ],
+              "restored_without_sufficient": true,
+              "irrelevant_rivals": [
+                "d5.md"
+              ]
+            }
+          ]
+        },
+        {
+          "question_sha256": "2ebfe814870305cb79112cdb23e144f7550b06a73992cee29c3534f16cf24f82",
+          "utterance_ids": {
+            "d0.md": "205b06f1f8a61e133a18e031fa3bbbe32ac715c2",
+            "d1.md": "95113c53064ba08af5706c16c68ab46121da9c67",
+            "d2.md": "4ba997193fd22fd2f61844b08dd81a0ddbceda41"
+          },
+          "sources": [
+            "d0.md",
+            "d1.md",
+            "d2.md"
+          ],
+          "modes": {
+            "excerpts": {
+              "ranked": [
+                "d2.md",
+                "d1.md",
+                "d0.md"
+              ],
+              "lost_complete_positive": true,
+              "missing_at_ranking": [],
+              "prerequisite_prepack": [],
+              "packing": []
+            },
+            "rules_only": {
+              "ranked": [
+                "d2.md",
+                "d1.md",
+                "d0.md"
+              ],
+              "lost_complete_positive": true,
+              "missing_at_ranking": [],
+              "prerequisite_prepack": [],
+              "packing": []
+            }
+          },
+          "selection": [
+            {
+              "source": "d0.md",
+              "admitted_alone": false
+            },
+            {
+              "source": "d1.md",
+              "admitted_alone": false
+            },
+            {
+              "source": "d2.md",
+              "admitted_alone": false
+            }
+          ]
+        },
+        {
+          "question_sha256": "cab69247a39ff4559457d2fc59255438dfbca9d6c4bc4ecb9546e4c8ff4caa8c",
+          "utterance_ids": {
+            "d0.md": "52785b1c88053571fa3305ed3b692f6978d17cc8",
+            "d1.md": "22dccbe1cc4687fb9ef3c2b06c3f145dc0645722",
+            "d2.md": "b6cf6ba858e2fc9169345329629fa2ded81c5fe3",
+            "d3.md": "20ee1b1c580352be0da43b48567aeb3c88d42bbf",
+            "d4.md": "c0efed57e279474d796e89726d78e006488acd63"
+          },
+          "sources": [
+            "d1.md",
+            "d2.md",
+            "d4.md"
+          ],
+          "modes": {
+            "excerpts": {
+              "ranked": [
+                "d2.md",
+                "d4.md"
+              ],
+              "lost_complete_positive": false,
+              "missing_at_ranking": [
+                "d1.md"
+              ],
+              "prerequisite_prepack": [
+                "d2.md",
+                "d4.md"
+              ],
+              "packing": []
+            },
+            "rules_only": {
+              "ranked": [
+                "d2.md",
+                "d4.md"
+              ],
+              "lost_complete_positive": false,
+              "missing_at_ranking": [
+                "d1.md"
+              ],
+              "prerequisite_prepack": [
+                "d2.md",
+                "d4.md"
+              ],
+              "packing": []
+            }
+          }
+        },
+        {
+          "question_sha256": "411581d1a2be36cac0ee4bad9962d26f8446e6707de176014e43cf47699c6489",
+          "utterance_ids": {
+            "d0.md": "cfef4892c5a2dfbe92a2db4eee23ed0d23c3fa43",
+            "d1.md": "22319a5de77041223ec422d2180e073288d94eb2",
+            "d2.md": "72e3ba17a81487221d4ed8a25f4f3c81ce49a6ab"
+          },
+          "sources": [
+            "d0.md",
+            "d1.md",
+            "d2.md"
+          ],
+          "modes": {
+            "excerpts": {
+              "ranked": [
+                "d1.md",
+                "d0.md",
+                "d2.md"
+              ],
+              "lost_complete_positive": false,
+              "missing_at_ranking": [],
+              "prerequisite_prepack": [
+                "d0.md",
+                "d1.md",
+                "d2.md"
+              ],
+              "packing": [
+                {
+                  "source": "d2.md",
+                  "partial": false,
+                  "complete_alone": true,
+                  "complete_without_irrelevant": false,
+                  "restored_by_removing_one": [
+                    "d0.md"
+                  ],
+                  "strategies": [
+                    "engine",
+                    "multiword",
+                    "prerequisite",
+                    "combined"
+                  ]
+                },
+                {
+                  "source": "d0.md",
+                  "partial": true,
+                  "complete_alone": true,
+                  "complete_without_irrelevant": false,
+                  "restored_by_removing_one": [
+                    "d1.md"
+                  ],
+                  "strategies": [
+                    "engine",
+                    "multiword",
+                    "prerequisite",
+                    "combined"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "question_sha256": "5b63be874abe20d5f4fffd56338df642ccd1c022aea4e6599bdec7662f75782e",
+          "utterance_ids": {
+            "d0.md": "d9d65f5561bcbb6c1ed42f7459b6506cea7e4035",
+            "d1.md": "229140c60961fb0005e512e0dafd6d6ab49fd6b0",
+            "d2.md": "b8fc801230181c43a5b941a5135f61a3f311a6f0",
+            "d3.md": "7342a638eba164bc2d4ee32d73785408cfb91704",
+            "d4.md": "80d683de2cd84e0b67392a926e7d33ab3c556ec9"
+          },
+          "sources": [
+            "d0.md",
+            "d1.md",
+            "d2.md"
+          ],
+          "modes": {
+            "excerpts": {
+              "ranked": [
+                "d0.md"
+              ],
+              "lost_complete_positive": false,
+              "missing_at_ranking": [
+                "d1.md",
+                "d2.md"
+              ],
+              "prerequisite_prepack": [
+                "d0.md"
+              ],
+              "packing": []
+            },
+            "rules_only": {
+              "ranked": [
+                "d0.md"
+              ],
+              "lost_complete_positive": false,
+              "missing_at_ranking": [
+                "d1.md",
+                "d2.md"
+              ],
+              "prerequisite_prepack": [
+                "d0.md"
+              ],
+              "packing": []
+            }
+          }
+        },
+        {
+          "question_sha256": "2ff7fb55ab6b5d8a4bf83a440df32b654d76a1a34b64d6111fc58135e3ae52e8",
+          "utterance_ids": {
+            "d0.md": "2f1b1d2e646c7f391b9a41ac93ef84111225829a",
+            "d1.md": "8add72b087a3b312c914bba1b4b21f24300df081",
+            "d2.md": "623eaee751e989446f388167431b1d61f2961dd6",
+            "d3.md": "26598f8fc763e6f3307825808ab8287bf9c54654",
+            "d4.md": "bf39afe763c4c0b2206eb788afe93f905437efd5"
+          },
+          "sources": [
+            "d1.md",
+            "d2.md",
+            "d3.md"
+          ],
+          "modes": {
+            "excerpts": {
+              "ranked": [
+                "d2.md",
+                "d3.md",
+                "d1.md",
+                "d4.md"
+              ],
+              "lost_complete_positive": false,
+              "missing_at_ranking": [],
+              "prerequisite_prepack": [
+                "d1.md",
+                "d2.md",
+                "d3.md"
+              ],
+              "packing": [
+                {
+                  "source": "d1.md",
+                  "partial": false,
+                  "complete_alone": true,
+                  "complete_without_irrelevant": false,
+                  "restored_by_removing_one": [
+                    "d2.md",
+                    "d3.md"
+                  ],
+                  "strategies": [
+                    "engine",
+                    "multiword",
+                    "prerequisite",
+                    "combined"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "question_sha256": "e9c21b12c5dbde5639513d54beacc179626c22765fa420982b6df806000848ac",
+          "utterance_ids": {
+            "d0.md": "d6c106853ef0cc4ca0e3f0c9e836a585a8305f3b",
+            "d1.md": "449827b3e221864c44d57c63392a2e888193b51b",
+            "d2.md": "268e1f5450ee05eb05cde190ccca99b8b2769535",
+            "d3.md": "ab69a8e6f157152f5db0c9c2da9a8a5304061f49",
+            "d4.md": "26a152b6ca4e5cd24ff6d4faf42f8d917f58a27d"
+          },
+          "sources": [
+            "d0.md",
+            "d2.md"
+          ],
+          "modes": {
+            "excerpts": {
+              "ranked": [
+                "d0.md",
+                "d2.md",
+                "d4.md"
+              ],
+              "lost_complete_positive": true,
+              "missing_at_ranking": [],
+              "prerequisite_prepack": [
+                "d0.md"
+              ],
+              "packing": []
+            },
+            "rules_only": {
+              "ranked": [
+                "d0.md",
+                "d2.md",
+                "d4.md"
+              ],
+              "lost_complete_positive": true,
+              "missing_at_ranking": [],
+              "prerequisite_prepack": [
+                "d0.md"
+              ],
+              "packing": []
+            }
+          },
+          "selection": [
+            {
+              "source": "d2.md",
+              "admitted_alone": true,
+              "isolated": [
+                {
+                  "selection": "subject",
+                  "anchors": [
+                    "benefit stop"
+                  ],
+                  "admitted": [
+                    "d2.md"
+                  ]
+                }
+              ],
+              "grouped": [
+                {
+                  "selection": "subject",
+                  "anchors": [
+                    "some benefit stop"
+                  ],
+                  "admitted": [
+                    "d0.md"
+                  ]
+                }
+              ],
+              "sufficient": [
+                "d0.md"
+              ],
+              "necessary": [
+                "d0.md"
+              ],
+              "restored_without_sufficient": true,
+              "irrelevant_rivals": []
+            }
+          ]
+        },
+        {
+          "question_sha256": "f329b70282cec43c7bd201208212e19d1205b821c4f343f061eddc71a65c6b72",
+          "utterance_ids": {
+            "d0.md": "26b085228435e338ed3903b62eafa2d36bb214dc",
+            "d1.md": "88193d7ae47237fd0432abbfc337127a2efeeebd",
+            "d2.md": "cec32381ee2f50deaaecb6542e24bd475aca3305"
+          },
+          "sources": [
+            "d1.md"
+          ],
+          "modes": {
+            "excerpts": {
+              "ranked": [
+                "d2.md"
+              ],
+              "lost_complete_positive": false,
+              "missing_at_ranking": [
+                "d1.md"
+              ],
+              "prerequisite_prepack": [
+                "d2.md"
+              ],
+              "packing": []
+            },
+            "rules_only": {
+              "ranked": [
+                "d2.md"
+              ],
+              "lost_complete_positive": false,
+              "missing_at_ranking": [
+                "d1.md"
+              ],
+              "prerequisite_prepack": [
+                "d2.md"
+              ],
+              "packing": []
+            }
+          }
+        },
+        {
+          "question_sha256": "2c317365bf4dfdc162fddd43321f87ca883b1acd65976afc2a14c15c92081f1f",
+          "utterance_ids": {
+            "d0.md": "3bcba4ba37b5024536a0dbc66f6ce7ee3815dd4e",
+            "d1.md": "f25b24fae1dd4e601e521945484e023a5e946a70",
+            "d2.md": "b57a25914153733cba9bb0c246d4cd94cb56e35f",
+            "d3.md": "294affbb012808b59eeb04ba3c47707eb21eaa68"
+          },
+          "sources": [
+            "d1.md",
+            "d3.md"
+          ],
+          "modes": {
+            "excerpts": {
+              "ranked": [
+                "d3.md"
+              ],
+              "lost_complete_positive": false,
+              "missing_at_ranking": [
+                "d1.md"
+              ],
+              "prerequisite_prepack": [
+                "d3.md"
+              ],
+              "packing": []
+            },
+            "rules_only": {
+              "ranked": [
+                "d3.md"
+              ],
+              "lost_complete_positive": false,
+              "missing_at_ranking": [
+                "d1.md"
+              ],
+              "prerequisite_prepack": [
+                "d3.md"
+              ],
+              "packing": []
+            }
+          }
+        },
+        {
+          "question_sha256": "b7d54e01e0a0313d92f89a60f7a4aeb874b5c9ee63f7a54bc8d5d195208d0ebd",
+          "utterance_ids": {
+            "d0.md": "737d96237b8e9b7cab1fdf6bb48c38874dffe08c",
+            "d1.md": "2a4e45aa5fee2ed0f32a1b58929ac85190bfa0a3",
+            "d2.md": "3b31e9932ee8109a4eacef594aaf4107b5441c0c",
+            "d3.md": "5eeebb5ad3085889d7e2a61820d7ebc0822a8121",
+            "d4.md": "38e27c2a61401222ea561fad8dcf59633a14382d",
+            "d5.md": "a75c4929968ae220f2b764a4d99a253679272415"
+          },
+          "sources": [
+            "d0.md",
+            "d4.md",
+            "d5.md"
+          ],
+          "modes": {
+            "excerpts": {
+              "ranked": [
+                "d4.md",
+                "d0.md",
+                "d5.md",
+                "d2.md"
+              ],
+              "lost_complete_positive": true,
+              "missing_at_ranking": [],
+              "prerequisite_prepack": [
+                "d0.md",
+                "d4.md"
+              ],
+              "packing": []
+            },
+            "rules_only": {
+              "ranked": [
+                "d4.md",
+                "d0.md",
+                "d5.md",
+                "d2.md"
+              ],
+              "lost_complete_positive": true,
+              "missing_at_ranking": [],
+              "prerequisite_prepack": [
+                "d0.md",
+                "d4.md"
+              ],
+              "packing": []
+            }
+          },
+          "selection": [
+            {
+              "source": "d5.md",
+              "admitted_alone": true,
+              "isolated": [
+                {
+                  "selection": "subject",
+                  "anchors": [
+                    "plant passport"
+                  ],
+                  "admitted": [
+                    "d5.md"
+                  ]
+                }
+              ],
+              "grouped": [
+                {
+                  "selection": "subject",
+                  "anchors": [
+                    "need plant passport"
+                  ],
+                  "admitted": [
+                    "d0.md",
+                    "d4.md"
+                  ]
+                }
+              ],
+              "sufficient": [
+                "d0.md",
+                "d4.md"
+              ],
+              "necessary": [],
+              "restored_without_sufficient": true,
+              "irrelevant_rivals": []
+            }
+          ]
+        },
+        {
+          "question_sha256": "9979fc01dc2739a2cc2f4746980570dab6b259839dd4ec953331dd01674b70b8",
+          "utterance_ids": {
+            "d0.md": "65fec36e9ce8938415e4a799fd7ebe43618d2c56",
+            "d1.md": "34dd5d2126a5d4d2b351e79eb2304f24fb1acaf9",
+            "d2.md": "7d37a14a8ef74996d490ca101e2917dec91cbabe"
+          },
+          "sources": [
+            "d2.md"
+          ],
+          "modes": {
+            "excerpts": {
+              "ranked": [],
+              "lost_complete_positive": false,
+              "missing_at_ranking": [
+                "d2.md"
+              ],
+              "prerequisite_prepack": [],
+              "packing": []
+            },
+            "rules_only": {
+              "ranked": [],
+              "lost_complete_positive": false,
+              "missing_at_ranking": [
+                "d2.md"
+              ],
+              "prerequisite_prepack": [],
+              "packing": []
+            }
+          }
+        },
+        {
+          "question_sha256": "463ea007b70efb7cba39b5c27a7fa2b654167d20154f5c999e9563ed9a51d206",
+          "utterance_ids": {
+            "d0.md": "d4e7aea8c0243f61cbcdb7ccfc37253f898eae9b",
+            "d1.md": "ed30ba90a0272f6c1859bb958081ec119761065d",
+            "d2.md": "b654809f9d2219e8706d259e670e95d1c45b8e08",
+            "d3.md": "6780759785d180b37db9eb124df1fdd3ff417fb8",
+            "d4.md": "361fd1d69c730651fcb7536bcf9d5de4b8a73d56",
+            "d5.md": "52db189aeeb626c7c59704929984e65791f8372d"
+          },
+          "sources": [
+            "d0.md",
+            "d1.md"
+          ],
+          "modes": {
+            "excerpts": {
+              "ranked": [
+                "d2.md",
+                "d0.md",
+                "d1.md"
+              ],
+              "lost_complete_positive": false,
+              "missing_at_ranking": [],
+              "prerequisite_prepack": [
+                "d0.md",
+                "d1.md",
+                "d2.md"
+              ],
+              "packing": [
+                {
+                  "source": "d1.md",
+                  "partial": true,
+                  "complete_alone": true,
+                  "complete_without_irrelevant": true,
+                  "restored_by_removing_one": [
+                    "d0.md",
+                    "d2.md"
+                  ],
+                  "strategies": [
+                    "engine",
+                    "multiword",
+                    "prerequisite",
+                    "combined"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "question_sha256": "80095e2deec7d2035a31a3cf6e4e754ce44b510565cfa66677d91eb6195cff45",
+          "utterance_ids": {
+            "d0.md": "36de7bc2943404871ad90026b5af0fe62d75027c",
+            "d1.md": "4323a4e17ea01386f4ffb5d399aeceaa5b9666d0",
+            "d2.md": "7ed5438fcd01f53a0dc88ba8ff50ec6af55fee4f",
+            "d3.md": "c823e001b57b13fcfb0616a66e16f9c3014ae3ce"
+          },
+          "sources": [
+            "d1.md",
+            "d2.md",
+            "d3.md"
+          ],
+          "modes": {
+            "excerpts": {
+              "ranked": [
+                "d2.md",
+                "d3.md",
+                "d1.md"
+              ],
+              "lost_complete_positive": false,
+              "missing_at_ranking": [],
+              "prerequisite_prepack": [
+                "d1.md",
+                "d2.md",
+                "d3.md"
+              ],
+              "packing": [
+                {
+                  "source": "d1.md",
+                  "partial": true,
+                  "complete_alone": true,
+                  "complete_without_irrelevant": false,
+                  "restored_by_removing_one": [
+                    "d2.md",
+                    "d3.md"
+                  ],
+                  "strategies": [
+                    "engine",
+                    "multiword",
+                    "prerequisite",
+                    "combined"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "question_sha256": "dd0cca57d0c57be3c01c9b5e09a7125d200ec3df25fa23f25dbf1985d9ea7078",
+          "utterance_ids": {
+            "d0.md": "49916e5334df5adeaf19c1b756daed6a2cae188b",
+            "d1.md": "73c5901f18e6794495fe026577e238fc575e6a39",
+            "d2.md": "c8d45ed129076a6c9cd1f632f79f9ae599ff71c4"
+          },
+          "sources": [
+            "d0.md",
+            "d2.md"
+          ],
+          "modes": {
+            "excerpts": {
+              "ranked": [
+                "d2.md",
+                "d0.md"
+              ],
+              "lost_complete_positive": true,
+              "missing_at_ranking": [],
+              "prerequisite_prepack": [
+                "d2.md"
+              ],
+              "packing": []
+            },
+            "rules_only": {
+              "ranked": [
+                "d2.md",
+                "d0.md"
+              ],
+              "lost_complete_positive": true,
+              "missing_at_ranking": [],
+              "prerequisite_prepack": [
+                "d2.md"
+              ],
+              "packing": []
+            }
+          },
+          "selection": [
+            {
+              "source": "d0.md",
+              "admitted_alone": true,
+              "isolated": [
+                {
+                  "selection": "subject",
+                  "anchors": [
+                    "visit"
+                  ],
+                  "admitted": [
+                    "d0.md"
+                  ]
+                }
+              ],
+              "grouped": [
+                {
+                  "selection": "subject",
+                  "anchors": [
+                    "become resident again"
+                  ],
+                  "admitted": [
+                    "d2.md"
+                  ]
+                }
+              ],
+              "sufficient": [
+                "d2.md"
+              ],
+              "necessary": [
+                "d2.md"
+              ],
+              "restored_without_sufficient": true,
+              "irrelevant_rivals": []
+            }
+          ]
+        },
+        {
+          "question_sha256": "166d6a06ed426a75aacf4a3dca721aea8aae745127b02ab68341ee716e622518",
+          "utterance_ids": {
+            "d0.md": "8e1d86eb5cee3307d61b898dba0ad1dfa7f06eff",
+            "d1.md": "56e4f1b2da31d4400bea5419639431102bc5a334",
+            "d2.md": "4d22db33c279253fe0e46089a531133cad6e8918"
+          },
+          "sources": [
+            "d1.md",
+            "d2.md"
+          ],
+          "modes": {
+            "excerpts": {
+              "ranked": [
+                "d2.md",
+                "d1.md"
+              ],
+              "lost_complete_positive": true,
+              "missing_at_ranking": [],
+              "prerequisite_prepack": [
+                "d2.md"
+              ],
+              "packing": []
+            },
+            "rules_only": {
+              "ranked": [
+                "d2.md",
+                "d1.md"
+              ],
+              "lost_complete_positive": true,
+              "missing_at_ranking": [],
+              "prerequisite_prepack": [
+                "d2.md"
+              ],
+              "packing": []
+            }
+          },
+          "selection": [
+            {
+              "source": "d1.md",
+              "admitted_alone": true,
+              "isolated": [
+                {
+                  "selection": "subject",
+                  "anchors": [
+                    "appeal"
+                  ],
+                  "admitted": [
+                    "d1.md"
+                  ]
+                }
+              ],
+              "grouped": [
+                {
+                  "selection": "subject",
+                  "anchors": [
+                    "permission appeal"
+                  ],
+                  "admitted": [
+                    "d2.md"
+                  ]
+                }
+              ],
+              "sufficient": [
+                "d2.md"
+              ],
+              "necessary": [
+                "d2.md"
+              ],
+              "restored_without_sufficient": true,
+              "irrelevant_rivals": []
+            }
+          ]
+        },
+        {
+          "question_sha256": "412ae64687eb78d0a9e070a852519f01eacab9c3f042899de8a9b80386c40750",
+          "utterance_ids": {
+            "d0.md": "62c9bb0421925653307cc2e48e83401a84529344",
+            "d1.md": "f7feeb4c08b6841c4e6c28a1a9aee21d900ef35e",
+            "d2.md": "57d2f7e84467b9099f6ba99d68ce9fedb7838dbb",
+            "d3.md": "59d7b04317d4b70345f8ee71212bea4ef3019d9d",
+            "d4.md": "c6cff9311b8016f11672428edfd5ffdc1bec5bc2"
+          },
+          "sources": [
+            "d0.md",
+            "d1.md",
+            "d3.md",
+            "d4.md"
+          ],
+          "modes": {
+            "excerpts": {
+              "ranked": [
+                "d0.md",
+                "d3.md",
+                "d4.md",
+                "d1.md"
+              ],
+              "lost_complete_positive": false,
+              "missing_at_ranking": [],
+              "prerequisite_prepack": [
+                "d0.md"
+              ],
+              "packing": [
+                {
+                  "source": "d1.md",
+                  "partial": true,
+                  "complete_alone": true,
+                  "complete_without_irrelevant": false,
+                  "restored_by_removing_one": [
+                    "d0.md",
+                    "d3.md",
+                    "d4.md"
+                  ],
+                  "strategies": [
+                    "engine",
+                    "multiword"
+                  ]
+                }
+              ]
+            },
+            "rules_only": {
+              "ranked": [
+                "d0.md",
+                "d3.md",
+                "d4.md",
+                "d1.md"
+              ],
+              "lost_complete_positive": true,
+              "missing_at_ranking": [],
+              "prerequisite_prepack": [
+                "d0.md"
+              ],
+              "packing": []
+            }
+          },
+          "selection": [
+            {
+              "source": "d1.md",
+              "admitted_alone": true,
+              "isolated": [
+                {
+                  "selection": "subject",
+                  "anchors": [
+                    "bereavement"
+                  ],
+                  "admitted": [
+                    "d1.md"
+                  ]
+                }
+              ],
+              "grouped": [
+                {
+                  "selection": "subject",
+                  "anchors": [
+                    "claim bereavement benefit"
+                  ],
+                  "admitted": [
+                    "d0.md"
+                  ]
+                }
+              ],
+              "sufficient": [
+                "d0.md"
+              ],
+              "necessary": [
+                "d0.md"
+              ],
+              "restored_without_sufficient": true,
+              "irrelevant_rivals": []
+            },
+            {
+              "source": "d3.md",
+              "admitted_alone": true,
+              "isolated": [
+                {
+                  "selection": "subject",
+                  "anchors": [
+                    "bereavement"
+                  ],
+                  "admitted": [
+                    "d3.md"
+                  ]
+                }
+              ],
+              "grouped": [
+                {
+                  "selection": "subject",
+                  "anchors": [
+                    "claim bereavement benefit"
+                  ],
+                  "admitted": [
+                    "d0.md"
+                  ]
+                }
+              ],
+              "sufficient": [
+                "d0.md"
+              ],
+              "necessary": [
+                "d0.md"
+              ],
+              "restored_without_sufficient": true,
+              "irrelevant_rivals": []
+            },
+            {
+              "source": "d4.md",
+              "admitted_alone": true,
+              "isolated": [
+                {
+                  "selection": "subject",
+                  "anchors": [
+                    "bereavement"
+                  ],
+                  "admitted": [
+                    "d4.md"
+                  ]
+                }
+              ],
+              "grouped": [
+                {
+                  "selection": "subject",
+                  "anchors": [
+                    "claim bereavement benefit"
+                  ],
+                  "admitted": [
+                    "d0.md"
+                  ]
+                }
+              ],
+              "sufficient": [
+                "d0.md"
+              ],
+              "necessary": [
+                "d0.md"
+              ],
+              "restored_without_sufficient": true,
+              "irrelevant_rivals": []
+            }
+          ]
+        },
+        {
+          "question_sha256": "f4867f3c8e71c913655417731ea01e6c6219610b4e117ac1a20854dbf57ac7af",
+          "utterance_ids": {
+            "d0.md": "fd5c6b8d3133a5c13fa4ee2811d9ffa977d9d77a",
+            "d1.md": "7a91b768a150e26f0f24f3abc610b0b5a33c858d",
+            "d2.md": "ff199444c588b5bbb7bca259f95ce0e758e010ec",
+            "d3.md": "9be1f84dc46800af32661c24c355893dfee148e2",
+            "d4.md": "6203740d6444940e127091406534bed9b3f42b93",
+            "d5.md": "94e1ac19e529a98a03bcc523342d9f1ad9ba3669",
+            "d6.md": "66da96db25a9cbb109b39529de9d377467ea2733",
+            "d7.md": "bcbff9bfbc0ff5957668f00b55ffc6b4862b659f"
+          },
+          "sources": [
+            "d0.md",
+            "d3.md",
+            "d6.md",
+            "d7.md"
+          ],
+          "modes": {
+            "excerpts": {
+              "ranked": [
+                "d6.md",
+                "d3.md",
+                "d7.md",
+                "d0.md"
+              ],
+              "lost_complete_positive": false,
+              "missing_at_ranking": [],
+              "prerequisite_prepack": [
+                "d0.md",
+                "d3.md",
+                "d6.md",
+                "d7.md"
+              ],
+              "packing": [
+                {
+                  "source": "d0.md",
+                  "partial": false,
+                  "complete_alone": true,
+                  "complete_without_irrelevant": false,
+                  "restored_by_removing_one": [],
+                  "strategies": [
+                    "engine",
+                    "multiword",
+                    "prerequisite",
+                    "combined"
+                  ]
+                },
+                {
+                  "source": "d7.md",
+                  "partial": true,
+                  "complete_alone": true,
+                  "complete_without_irrelevant": false,
+                  "restored_by_removing_one": [
+                    "d3.md",
+                    "d6.md"
+                  ],
+                  "strategies": [
+                    "engine",
+                    "multiword",
+                    "prerequisite",
+                    "combined"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "question_sha256": "f4fca263615dd7b9ac3f61d3b47b6bd49ae1e66e70b3adcf6e91c2878bb04aed",
+          "utterance_ids": {
+            "d0.md": "75f985f9a3e56ccc29370eda1fb0e96b51ebc7ad",
+            "d1.md": "8d368bf4b4057b8a35cea68b8323aee3045b76c4",
+            "d2.md": "c7ad59c4030378da817b903726f945a955352b9a",
+            "d3.md": "74fcebdfd43b506d08a8385109280d33d4aebe47",
+            "d4.md": "9942d4cdbd1801fb80aecbf81bff5c3fe87f507a",
+            "d5.md": "7d1e2f9d63e9e95b160cf827958229a2745a9784"
+          },
+          "sources": [
+            "d0.md",
+            "d1.md"
+          ],
+          "modes": {
+            "excerpts": {
+              "ranked": [
+                "d1.md"
+              ],
+              "lost_complete_positive": false,
+              "missing_at_ranking": [
+                "d0.md"
+              ],
+              "prerequisite_prepack": [
+                "d1.md"
+              ],
+              "packing": []
+            },
+            "rules_only": {
+              "ranked": [
+                "d1.md"
+              ],
+              "lost_complete_positive": false,
+              "missing_at_ranking": [
+                "d0.md"
+              ],
+              "prerequisite_prepack": [
+                "d1.md"
+              ],
+              "packing": []
+            }
+          }
+        },
+        {
+          "question_sha256": "cf7f039853a9dee467482f90317fb0fd4154ec5df63e4a8e635762a03b4197b8",
+          "utterance_ids": {
+            "d0.md": "c17b7c4900f6d947529aa55c715b5bc0db580323",
+            "d1.md": "ae57828485f5695a238830fd9c5da981296e4a11"
+          },
+          "sources": [
+            "d1.md"
+          ],
+          "modes": {
+            "excerpts": {
+              "ranked": [],
+              "lost_complete_positive": false,
+              "missing_at_ranking": [
+                "d1.md"
+              ],
+              "prerequisite_prepack": [],
+              "packing": []
+            },
+            "rules_only": {
+              "ranked": [],
+              "lost_complete_positive": false,
+              "missing_at_ranking": [
+                "d1.md"
+              ],
+              "prerequisite_prepack": [],
+              "packing": []
+            }
+          }
+        }
+      ]
+    }
+  }
+}
