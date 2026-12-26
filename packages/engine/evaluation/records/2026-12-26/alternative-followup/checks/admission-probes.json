@@ -1,0 +1,38 @@
+{
+  "protocol": "scope-permission-admission-probes-v1",
+  "limitations": "Same-author admission judgments after both candidates were committed. Gerund and noun readings are intended interpretations. These cases do not establish human agreement or transfer.",
+  "documents": [
+    { "name": "ticket.md", "text": "Staff must stamp the blue ticket before entry or after departure, provided that the beacon flashes and the horn sounds or the barrier jams." },
+    { "name": "label.md", "text": "Staff must print the red label before testing if alarms sound or gates close or after cleaning if the belt slips." },
+    { "name": "booth.md", "text": "Staff must close the photo booth after cleaning or servicing, provided that smoke alarms sound or exit doors jam." },
+    { "name": "cage.md", "text": "Staff must lock the equipment cage after collecting the helmets and boxing gloves." },
+    { "name": "counter.md", "text": "Staff must clear the ticket counter after counting the stamps and sealing paper bags." },
+    { "name": "shelf.md", "text": "Staff must wipe the tool shelf before moving the mallet and sanding block holder." },
+    { "name": "access.md", "text": "You need permission to edit:\n\n1. survey maps\n2. access logs after closing" },
+    { "name": "edit-grant.md", "text": "Members may edit access logs after closing." },
+    { "name": "publish.md", "text": "You must obtain permission to publish:\n- survey maps" },
+    { "name": "shipping.md", "text": "You need permission to ship:\n* brass gauges\n* spare\n  valve covers" },
+    { "name": "reading.md", "text": "You need permission to read:\n- summaries of incident reports\n\nYou need permission to copy:\n- incident reports" },
+    { "name": "equipment.md", "text": "# Exporting pumps and valves\n\nYou need permission to export:\n* valves" }
+  ],
+  "rows": [
+    { "id": "choice-with-two-conjuncts", "query": "Before entry, explain the requirement to stamp the blue ticket if the beacon flashes and if the horn sounds.", "expected_sources": ["ticket.md"] },
+    { "id": "other-choice-on-other-time", "query": "After departure, explain the requirement to stamp the blue ticket if the barrier jams.", "expected_sources": ["ticket.md"] },
+    { "id": "mixed-choice-fragments", "query": "After departure, explain the requirement to stamp the blue ticket if the horn sounds and if the barrier jams.", "expected_sources": [] },
+    { "id": "first-branch-local-choice", "query": "Before testing, explain the requirement to print the red label if gates close.", "expected_sources": ["label.md"] },
+    { "id": "choice-not-on-later-branch", "query": "After cleaning, explain the requirement to print the red label if alarms sound.", "expected_sources": [] },
+    { "id": "plural-subject-modifiers", "query": "After servicing, explain the requirement to close the photo booth if exit doors jam.", "expected_sources": ["booth.md"] },
+    { "id": "equipment-plural-noun", "query": "Explain the requirement to lock the equipment cage after boxing the gloves.", "expected_sources": [] },
+    { "id": "modified-bare-plural-event", "query": "Explain the requirement to clear the ticket counter after sealing the paper bags.", "expected_sources": ["counter.md"] },
+    { "id": "longer-compound", "query": "Explain the requirement to wipe the tool shelf before sanding the block holder.", "expected_sources": [] },
+    { "id": "numbered-list-condition", "query": "Do I need permission to edit access logs after closing?", "expected_sources": ["access.md"] },
+    { "id": "condition-not-on-first-item", "query": "Do I need permission to edit survey maps after closing?", "expected_sources": [] },
+    { "id": "separate-grant", "query": "Explain the permission to edit access logs after closing.", "expected_sources": ["edit-grant.md"] },
+    { "id": "alternate-requirement-verb", "query": "Do I need permission to publish survey maps?", "expected_sources": ["publish.md"] },
+    { "id": "wrapped-object", "query": "Do I need permission to ship spare valve covers?", "expected_sources": ["shipping.md"] },
+    { "id": "later-list", "query": "Do I need permission to copy incident reports?", "expected_sources": ["reading.md"] },
+    { "id": "nested-noun-is-not-the-object", "query": "Do I need permission to read incident reports?", "expected_sources": [] },
+    { "id": "title-is-not-list-evidence", "query": "Do I need permission to export pumps?", "expected_sources": [] },
+    { "id": "unlisted-action", "query": "Do I need permission to import valves?", "expected_sources": [] }
+  ]
+}
