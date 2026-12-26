@@ -1,0 +1,31 @@
+{
+  "protocol": "scope-prerequisite-admission-probes-v1",
+  "limitations": "Same-author exact-source judgments prepared after committing the candidate. These probes check admission before packing and do not establish independent transfer.",
+  "documents": [
+    { "name": "entry-log.md", "text": "Staff must update the entry log before loading if the scale jams or after weighing if the switch sticks, provided that the light flashes." },
+    { "name": "entry-card.md", "text": "Staff must update the entry card after weighing or unloading, provided that the switch sticks or the light flashes." },
+    { "name": "track-log.md", "text": "Staff must update the track log before testing or after cleaning, provided that sensors fail and doors lock." },
+    { "name": "stock-room.md", "text": "Staff must close the stock room after storing a hammer and packing tape." },
+    { "name": "loading-bay.md", "text": "Staff must close the loading bay after collecting the cartons and sealing boxes." },
+    { "name": "wash-room.md", "text": "Staff must close the wash room before moving the brush and washing machine parts." },
+    { "name": "west-bench.md", "text": "Staff must clear the west bench after rinsing both bowls and drying both trays." },
+    { "name": "ticket.md", "text": "Staff must sign the ticket before packing or after weighing, provided that the printer jams and the terminal is locked." },
+    { "name": "branch-log.md", "text": "Staff must update the branch log before loading or after weighing if the switch sticks." }
+  ],
+  "rows": [
+    { "id": "first-local-plus-shared", "query": "Before loading, explain the requirement to update the entry log if the scale jams and if the light flashes.", "expected_sources": ["entry-log.md"] },
+    { "id": "second-local-plus-shared", "query": "After weighing, explain the requirement to update the entry log if the switch sticks and if the light flashes.", "expected_sources": ["entry-log.md"] },
+    { "id": "local-condition-does-not-transfer", "query": "Before loading, explain the requirement to update the entry log if the switch sticks and if the light flashes.", "expected_sources": [] },
+    { "id": "first-disjunctive-prerequisite", "query": "After weighing, explain the requirement to update the entry card if the switch sticks.", "expected_sources": ["entry-card.md"] },
+    { "id": "second-disjunctive-prerequisite", "query": "After unloading, explain the requirement to update the entry card if the light flashes.", "expected_sources": ["entry-card.md"] },
+    { "id": "disjunction-is-not-a-conjunction", "query": "After unloading, explain the requirement to update the entry card if the switch sticks and if the light flashes.", "expected_sources": [] },
+    { "id": "plural-prerequisites-without-determiners", "query": "Before testing, explain the requirement to update the track log if sensors fail and if doors lock.", "expected_sources": ["track-log.md"] },
+    { "id": "indefinite-object-list", "query": "Explain the requirement to close the stock room after packing the tape.", "expected_sources": [] },
+    { "id": "bare-plural-object-of-second-event", "query": "Explain the requirement to close the loading bay after sealing the boxes.", "expected_sources": ["loading-bay.md"] },
+    { "id": "compound-noun-with-two-modifiers", "query": "Explain the requirement to close the wash room before washing the machine parts.", "expected_sources": [] },
+    { "id": "repeated-determiner-signals-event", "query": "Explain the requirement to clear the west bench after rinsing both bowls and after drying both trays.", "expected_sources": ["west-bench.md"] },
+    { "id": "mixed-active-and-passive-condition", "query": "Before packing, explain the requirement to sign the ticket if the printer jams and if the terminal is locked.", "expected_sources": ["ticket.md"] },
+    { "id": "unpunctuated-local-condition", "query": "Before loading, explain the requirement to update the branch log if the switch sticks.", "expected_sources": [] },
+    { "id": "unpunctuated-local-positive", "query": "After weighing, explain the requirement to update the branch log if the switch sticks.", "expected_sources": ["branch-log.md"] }
+  ]
+}
