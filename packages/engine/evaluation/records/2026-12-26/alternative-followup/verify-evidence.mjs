@@ -8,8 +8,8 @@ import { subjectAdmission } from "../../../../dist/src/evaluation/scope-subject.
 import { digest, key, modes, repeats, reportDigest, sha, stable, verifyComparison } from "../prerequisite-followup/scope-evidence.mjs";
 
 const [directory, flag, ...extra] = process.argv.slice(2);
-assert(directory && (!flag || flag === "--record") && !extra.length,
-  "Usage: node verify-evidence.mjs <seventeen-corpus directory> [--record]");
+assert(directory && (!flag || flag === "--record" || flag === "--recovered") && !extra.length,
+  "Usage: node verify-evidence.mjs <seventeen-corpus directory> [--record|--recovered]");
 const file = (name) => new URL(name, import.meta.url);
 const json = async (path) => JSON.parse(await readFile(path, "utf8"));
 const composition = await json(file("../../2026-12-01/composition-followup/run.json"));
@@ -25,6 +25,7 @@ const extensions = {
 const record = { protocol: "scope-permission-v1", fixtures: ["0c80e9d", "834d2ed"], candidates: ["c82b485", "d969061"],
   probe_revision: "4c89f8f", corpora: {}, historical_reports_verified: 0 };
 const evidence = [];
+const recovery = flag === "--recovered" ? await json(file("checks/scope-packing.json")) : undefined;
 
 function probe({ id, query, expected_sources }, documents) {
   return { id, expected_sources, ...Object.fromEntries(scopes.map((scope) =>
@@ -47,6 +48,7 @@ for (const corpus of [...Object.keys(prior.corpora), ...Object.keys(extensions)]
   const read = (name) => json(join(directory, corpus, name));
   const protocol = await read("protocol.json");
   const { cases, documents, fixture_sha256 } = protocol;
+  if (recovery) assert.equal(protocol.artifacts["../context/packing.js"], recovery.packer_sha256[1]);
   assert.equal(protocol.corpus, corpus);
   assert.equal(protocol.repeats, repeats.length);
   assert.equal(fixture_sha256, digest({ documents, cases }));
@@ -102,9 +104,22 @@ for (const corpus of [...Object.keys(prior.corpora), ...Object.keys(extensions)]
 
 const jsonl = evidence.map((row) => JSON.stringify(row)).join("\n") + "\n";
 record.evidence_sha256 = sha(jsonl);
-for (const [name, contents] of [["run.json", JSON.stringify(record, null, 2) + "\n"], ["permission-evidence.jsonl", jsonl]]) {
-  if (flag) await writeFile(file(name), contents, { flag: "wx" });
-  else assert.equal(await readFile(file(name), "utf8"), contents);
+if (flag === "--record") {
+  await writeFile(file("run.json"), JSON.stringify(record, null, 2) + "\n", { flag: "wx" });
+  await writeFile(file("permission-evidence.jsonl"), jsonl, { flag: "wx" });
+} else {
+  const expected = await json(file("run.json"));
+  if (recovery) {
+    // Only the recorded packer build changes. Every report digest, fixture,
+    // admission decision, score and exported quotation must still match.
+    for (const name of Object.keys(extensions)) {
+      const artifacts = expected.corpora[name].artifacts;
+      assert.equal(artifacts["../context/packing.js"], recovery.packer_sha256[0]);
+      artifacts["../context/packing.js"] = recovery.packer_sha256[1];
+    }
+  }
+  assert.deepEqual(record, expected);
+  assert.equal(await readFile(file("permission-evidence.jsonl"), "utf8"), jsonl);
 }
 const corpora = Object.values(record.corpora);
 const total = (value) => corpora.reduce((sum, corpus) => sum + value(corpus), 0);

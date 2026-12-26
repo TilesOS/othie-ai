@@ -1,0 +1,10 @@
+{
+  "protocol": "scope-excerpt-recovery-v1",
+  "unchanged_reports": 289,
+  "changed_reports": [],
+  "changed_rows": 0,
+  "packer_sha256": [
+    "b51c5f4ea71722936864f8c18d1c23759f176f884dbda7cca50255b0f82302ee",
+    "68a99b6c1bfb7d7c7bc782440a01475bd8385fba2792c4d24f238374774f24cc"
+  ]
+}
