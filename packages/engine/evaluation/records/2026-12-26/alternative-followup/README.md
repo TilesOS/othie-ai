@@ -97,3 +97,31 @@ sources together. Report previously complete questions lost, exact
 positives gained and lost, additional source memberships and no-ops.
 The test failures above and the three training permission pairs were
 known during design.
+
+### Permission and per-source results
+
+The [comparison](probe-sharc-permission.mjs) preserves all original grouped
+row hashes and gets identical results in both question orders. On the
+single pairs, neither dev nor test exercises structured matching. The
+training subset has three structured pairs for one question. Permission
+requirements recover two relevant snippets. The remaining list says
+“medicines” where the request says “drug.” A matching document heading
+does not establish which objects its permission list covers. The third
+snippet is missing before packing in both modes. The combined filter
+retains 208/221 positives and rejects 316/356 irrelevant pairs, against
+206 and 316 for prerequisite with the same filter. The multiword filter
+alone retains 209 and rejects 316. No requested trigger is exercised.
+[Single and grouped decisions](checks/sharc-permission.json)
+
+| Test comparison with multiword filter | Complete positives | Exact positives | Additional positive sources | No-ops |
+| --- | ---: | ---: | ---: | ---: |
+| Grouped excerpts | 140/170 | 139/170 | 1 | 234/275 |
+| Per-source excerpts | 149/170 | 131/170 | 21 | 234/275 |
+| Grouped rules | 144/170 | 143/170 | 1 | 234/275 |
+| Per-source rules | 156/170 | 138/170 | 21 | 234/275 |
+
+Per-source selection restores nine and twelve complete positives,
+respectively. It gains seven and ten exact positives while losing 15
+in each mode. The dev and test evidence matches the multiword filter
+alone. On the training subset it loses the permission question compared
+with that filter. Removing competition alone does not solve precision.
